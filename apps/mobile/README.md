@@ -1,21 +1,21 @@
 # Pocket Tools Mobile
 
-Pocket Tools Mobile is an Expo SDK 57 Android development build with custom QuickJS-NG and notification native modules. It cannot run in Expo Go.
+Pocket Tools Mobile is an Expo SDK 58 Android development build with custom QuickJS-NG and notification native modules. It cannot run in Expo Go.
 
 The host is mini-app agnostic. Bundled reference scripts are seeded into SQLite once; bundled and pasted tools then use the same installed-source runtime, storage, renderer, lifecycle, output, and notification path.
 
 ## Requirements
 
 - Node.js 24.16 or newer
-- pnpm 11.17.0 through Corepack
-- Android Studio with Android SDK Platform 36 and Build Tools 36.0.0
+- pnpm 12.28.0 through Corepack
+- Android Studio with Android SDK Platform 37 and Build Tools 37.0.0
 - Android NDK 27.1.12297006
 - CMake 3.22.1
 - JDK 17
 - Android 7.0 / API 24 or newer for installation
 - an ABI-compatible connected device or emulator for runtime validation
 
-Pocket Tools release builds support `armeabi-v7a`, `arm64-v8a`, `x86`, and `x86_64`. Expo SDK 57 currently resolves `minSdk` 24, `compileSdk` 36, and `targetSdk` 36.
+Pocket Tools release builds support `armeabi-v7a`, `arm64-v8a`, `x86`, and `x86_64`. Expo SDK 58 currently resolves `minSdk` 24, `compileSdk` 37, and `targetSdk` 36.
 
 ## Run the development build
 

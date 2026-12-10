@@ -11,26 +11,26 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@expo/ui": "~57.0.7",
+    "@expo/ui": "~58.1.1",
     "@pocket-tools/notifications-runtime": "workspace:*",
     "@pocket-tools/quickjs-runtime": "workspace:*",
     "@pocket-tools/sdk-contract": "workspace:*",
-    "@react-native-vector-icons/lucide": "13.1.2",
-    "expo": "~57.0.9",
-    "expo-build-properties": "~57.0.8",
-    "expo-clipboard": "~57.0.1",
-    "expo-dev-client": "~57.0.10",
-    "expo-font": "~57.0.1",
-    "expo-modules-core": "~57.0.8",
-    "expo-sqlite": "~57.0.1",
-    "expo-status-bar": "~57.0.1",
-    "react": "19.2.3",
-    "react-native": "0.86.2",
-    "react-native-safe-area-context": "~5.7.0"
+    "@react-native-vector-icons/lucide": "14.0.0",
+    "expo": "~58.1.2",
+    "expo-build-properties": "~58.0.12",
+    "expo-clipboard": "~58.0.4",
+    "expo-dev-client": "~58.0.22",
+    "expo-font": "~58.0.12",
+    "expo-modules-core": "~58.2.1",
+    "expo-sqlite": "~58.0.18",
+    "expo-status-bar": "~58.0.6",
+    "react": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-safe-area-context": "~5.11.1"
   },
   "devDependencies": {
-    "@types/node": "26.1.2",
-    "@types/react": "~19.2.2",
-    "typescript": "7.0.2"
+    "@types/node": "26.6.11",
+    "@types/react": "~19.3.3",
+    "typescript": "6.0.3"
   }
 }

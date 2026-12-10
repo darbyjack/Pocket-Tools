@@ -228,7 +228,7 @@ export const pages = [
     slug: "development/android",
     title: "Android development",
     description:
-      "Set up Expo SDK 57, build ABI-specific APKs, and run connected Android validation.",
+      "Set up Expo SDK 58, build ABI-specific APKs, and run connected Android validation.",
     group: "development",
     order: 20,
   },

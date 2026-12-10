@@ -38,14 +38,14 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
           ref: main
-      - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
-          version: 11.17.0
+          version: 12.28.0
           run_install: false
-      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           cache: pnpm
-          node-version: 24.18.0
+          node-version: 26.14.0
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
       - name: Run repository gate
@@ -91,15 +91,15 @@ jobs:
         with:
           persist-credentials: false
           ref: ${{ needs.validate.outputs.source }}
-      - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
-          version: 11.17.0
+          version: 12.28.0
           run_install: false
-      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           cache: pnpm
-          node-version: 24.18.0
-      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+          node-version: 26.14.0
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           cache: gradle
           distribution: temurin
@@ -111,8 +111,8 @@ jobs:
           sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           test -x "$sdkmanager"
           "$sdkmanager" --install \
-            "platforms;android-36" \
-            "build-tools;36.0.0" \
+            "platforms;android-37" \
+            "build-tools;37.0.0" \
             "cmake;3.22.1" \
             "ndk;27.1.12297006"
       - name: Install dependencies
@@ -122,7 +122,7 @@ jobs:
           CI: "true"
           TAG: ${{ needs.validate.outputs.tag }}
         run: pnpm release:android:build --tag "$TAG" --abi "${{ matrix.abi }}"
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           compression-level: 0
           if-no-files-found: error
@@ -144,10 +144,10 @@ jobs:
         with:
           persist-credentials: false
           ref: ${{ needs.validate.outputs.source }}
-      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 24.18.0
-      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+          node-version: 26.14.0
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           merge-multiple: true
           path: release-work/intermediate/${{ needs.validate.outputs.version }}
@@ -164,7 +164,7 @@ jobs:
             --tag "$TAG" \
             --directory "release-work/intermediate/$VERSION" \
             --source "$SOURCE"
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           compression-level: 0
           if-no-files-found: error
@@ -185,15 +185,15 @@ jobs:
         with:
           persist-credentials: false
           ref: ${{ needs.validate.outputs.source }}
-      - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
-          version: 11.17.0
+          version: 12.28.0
           run_install: false
-      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           cache: pnpm
-          node-version: 24.18.0
-      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+          node-version: 26.14.0
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           cache: gradle
           distribution: temurin
@@ -204,10 +204,10 @@ jobs:
           set -euo pipefail
           sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           test -x "$sdkmanager"
-          "$sdkmanager" --install "platforms;android-36" "build-tools;36.0.0"
+          "$sdkmanager" --install "platforms;android-37" "build-tools;37.0.0"
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: unsigned-release-${{ needs.validate.outputs.tag }}
           path: release-work/intermediate/${{ needs.validate.outputs.version }}
@@ -274,7 +274,7 @@ jobs:
             --publication "$publication"
 
           pnpm release:verify --tag "$TAG" --directory "$staging"
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           compression-level: 0
           if-no-files-found: error
@@ -300,11 +300,11 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: signed-release-${{ needs.validate.outputs.tag }}
           path: .
-      - uses: actions/attest-build-provenance@0f67c3f4856b2e3261c31976d6725780e5e4c373 # v4.1.1
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-path: release-staging/${{ needs.validate.outputs.tag }}/*.apk
 
@@ -329,10 +329,10 @@ jobs:
         with:
           persist-credentials: false
           ref: ${{ needs.validate.outputs.source }}
-      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 24.18.0
-      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+          node-version: 26.14.0
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: signed-release-${{ needs.validate.outputs.tag }}
           path: .

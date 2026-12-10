@@ -37,7 +37,7 @@ test("keeps the dependency-free classifier from requiring pnpm", async () => {
 
   assert.match(
     classify,
-    /uses: actions\/setup-node@[0-9a-f]{40} # v5\n        with:\n          node-version: 24\.18\.0\n          package-manager-cache: false/u,
+    /uses: actions\/setup-node@[0-9a-f]{40} # v7.2.0\n        with:\n          node-version: 26\.14\.0\n          package-manager-cache: false/u,
   );
   assert.doesNotMatch(classify, /uses: pnpm\/action-setup/u);
 });

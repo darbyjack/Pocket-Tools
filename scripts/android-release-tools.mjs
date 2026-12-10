@@ -7,7 +7,7 @@ export const TEST_SIGNING_ALIAS = "pocket-tools-test-release";
 export const TEST_SIGNING_SUBJECT = "CN=Pocket Tools Test Release";
 export const KEYSTORE_PASSWORD_ENV = "ANDROID_RELEASE_KEYSTORE_PASSWORD";
 export const KEY_PASSWORD_ENV = "ANDROID_RELEASE_KEY_PASSWORD";
-export const DEFAULT_BUILD_TOOLS_VERSION = "36.0.0";
+export const DEFAULT_BUILD_TOOLS_VERSION = "37.0.0";
 
 const BUILD_TOOLS_VERSION_PATTERN = /^(\d+)\.(\d+)\.(\d+)$/;
 const SHA256_FINGERPRINT_PATTERN = /^[0-9a-f]{64}$/;

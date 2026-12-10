@@ -6,6 +6,14 @@
     {
       "ecosystem": "npm",
       "name": "@babel/code-frame",
+      "version": "7.29.17",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40babel/code-frame@7.29.17"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@babel/code-frame",
       "version": "7.29.7",
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
@@ -26,6 +34,14 @@
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
       "purl": "pkg:npm/%40babel/core@7.29.7"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@babel/generator",
+      "version": "7.29.17",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40babel/generator@7.29.17"
     },
     {
       "ecosystem": "npm",
@@ -74,6 +90,14 @@
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
       "purl": "pkg:npm/%40babel/helper-define-polyfill-provider@0.6.8"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@babel/helper-globals",
+      "version": "7.29.17",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40babel/helper-globals@7.29.17"
     },
     {
       "ecosystem": "npm",
@@ -150,10 +174,26 @@
     {
       "ecosystem": "npm",
       "name": "@babel/helper-string-parser",
+      "version": "7.29.17",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40babel/helper-string-parser@7.29.17"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@babel/helper-string-parser",
       "version": "7.29.7",
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
       "purl": "pkg:npm/%40babel/helper-string-parser@7.29.7"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@babel/helper-validator-identifier",
+      "version": "7.29.17",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40babel/helper-validator-identifier@7.29.17"
     },
     {
       "ecosystem": "npm",
@@ -186,6 +226,14 @@
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
       "purl": "pkg:npm/%40babel/helpers@7.29.7"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@babel/parser",
+      "version": "7.29.18",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40babel/parser@7.29.18"
     },
     {
       "ecosystem": "npm",
@@ -510,6 +558,14 @@
     {
       "ecosystem": "npm",
       "name": "@babel/template",
+      "version": "7.29.17",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40babel/template@7.29.17"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@babel/template",
       "version": "7.29.7",
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
@@ -518,10 +574,26 @@
     {
       "ecosystem": "npm",
       "name": "@babel/traverse",
+      "version": "7.29.18",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40babel/traverse@7.29.18"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@babel/traverse",
       "version": "7.29.8",
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
       "purl": "pkg:npm/%40babel/traverse@7.29.8"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@babel/types",
+      "version": "7.29.18",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40babel/types@7.29.18"
     },
     {
       "ecosystem": "npm",
@@ -541,11 +613,27 @@
     },
     {
       "ecosystem": "npm",
+      "name": "@expo/cli",
+      "version": "58.1.24",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40expo/cli@58.1.24"
+    },
+    {
+      "ecosystem": "npm",
       "name": "@expo/code-signing-certificates",
       "version": "0.0.6",
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
       "purl": "pkg:npm/%40expo/code-signing-certificates@0.0.6"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@expo/code-signing-certificates",
+      "version": "0.0.7",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40expo/code-signing-certificates@0.0.7"
     },
     {
       "ecosystem": "npm",
@@ -557,11 +645,27 @@
     },
     {
       "ecosystem": "npm",
+      "name": "@expo/config-plugins",
+      "version": "58.0.14",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40expo/config-plugins@58.0.14"
+    },
+    {
+      "ecosystem": "npm",
       "name": "@expo/config-types",
       "version": "57.0.2",
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
       "purl": "pkg:npm/%40expo/config-types@57.0.2"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@expo/config-types",
+      "version": "58.0.3",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40expo/config-types@58.0.3"
     },
     {
       "ecosystem": "npm",
@@ -573,11 +677,27 @@
     },
     {
       "ecosystem": "npm",
+      "name": "@expo/config",
+      "version": "58.0.13",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40expo/config@58.0.13"
+    },
+    {
+      "ecosystem": "npm",
       "name": "@expo/devcert",
       "version": "1.2.1",
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
       "purl": "pkg:npm/%40expo/devcert@1.2.1"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@expo/devcert",
+      "version": "1.2.2",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40expo/devcert@1.2.2"
     },
     {
       "ecosystem": "npm",
@@ -589,6 +709,14 @@
     },
     {
       "ecosystem": "npm",
+      "name": "@expo/devtools",
+      "version": "58.0.2",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40expo/devtools@58.0.2"
+    },
+    {
+      "ecosystem": "npm",
       "name": "@expo/dom-webview",
       "version": "57.0.1",
       "declaredLicense": "MIT",
@@ -597,11 +725,27 @@
     },
     {
       "ecosystem": "npm",
+      "name": "@expo/dom-webview",
+      "version": "58.0.2",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40expo/dom-webview@58.0.2"
+    },
+    {
+      "ecosystem": "npm",
       "name": "@expo/env",
       "version": "2.4.2",
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
       "purl": "pkg:npm/%40expo/env@2.4.2"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@expo/env",
+      "version": "2.6.0",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40expo/env@2.6.0"
     },
     {
       "ecosystem": "npm",
@@ -621,11 +765,27 @@
     },
     {
       "ecosystem": "npm",
+      "name": "@expo/fingerprint",
+      "version": "0.22.0",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40expo/fingerprint@0.22.0"
+    },
+    {
+      "ecosystem": "npm",
       "name": "@expo/image-utils",
       "version": "0.11.4",
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
       "purl": "pkg:npm/%40expo/image-utils@0.11.4"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@expo/image-utils",
+      "version": "0.12.7",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40expo/image-utils@0.12.7"
     },
     {
       "ecosystem": "npm",
@@ -637,11 +797,27 @@
     },
     {
       "ecosystem": "npm",
+      "name": "@expo/inline-modules",
+      "version": "0.2.11",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40expo/inline-modules@0.2.11"
+    },
+    {
+      "ecosystem": "npm",
       "name": "@expo/json-file",
       "version": "11.0.1",
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
       "purl": "pkg:npm/%40expo/json-file@11.0.1"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@expo/json-file",
+      "version": "11.2.1",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40expo/json-file@11.2.1"
     },
     {
       "ecosystem": "npm",
@@ -653,11 +829,35 @@
     },
     {
       "ecosystem": "npm",
+      "name": "@expo/local-build-cache-provider",
+      "version": "58.0.13",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40expo/local-build-cache-provider@58.0.13"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@expo/log-box-utils",
+      "version": "58.0.2",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40expo/log-box-utils@58.0.2"
+    },
+    {
+      "ecosystem": "npm",
       "name": "@expo/log-box",
       "version": "57.0.2",
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
       "purl": "pkg:npm/%40expo/log-box@57.0.2"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@expo/log-box",
+      "version": "58.0.16",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40expo/log-box@58.0.16"
     },
     {
       "ecosystem": "npm",
@@ -669,11 +869,27 @@
     },
     {
       "ecosystem": "npm",
+      "name": "@expo/metro-config",
+      "version": "58.0.26",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40expo/metro-config@58.0.26"
+    },
+    {
+      "ecosystem": "npm",
       "name": "@expo/metro-file-map",
       "version": "57.0.1",
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
       "purl": "pkg:npm/%40expo/metro-file-map@57.0.1"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@expo/metro-file-map",
+      "version": "58.0.9",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40expo/metro-file-map@58.0.9"
     },
     {
       "ecosystem": "npm",
@@ -685,6 +901,14 @@
     },
     {
       "ecosystem": "npm",
+      "name": "@expo/metro",
+      "version": "58.1.0",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40expo/metro@58.1.0"
+    },
+    {
+      "ecosystem": "npm",
       "name": "@expo/osascript",
       "version": "2.7.1",
       "declaredLicense": "MIT",
@@ -693,11 +917,43 @@
     },
     {
       "ecosystem": "npm",
+      "name": "@expo/osascript",
+      "version": "2.8.1",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40expo/osascript@2.8.1"
+    },
+    {
+      "ecosystem": "npm",
       "name": "@expo/package-manager",
       "version": "1.13.1",
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
       "purl": "pkg:npm/%40expo/package-manager@1.13.1"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@expo/package-manager",
+      "version": "1.14.2",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40expo/package-manager@1.14.2"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@expo/platforms",
+      "version": "58.0.1",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40expo/platforms@58.0.1"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@expo/plist",
+      "version": "0.10.2",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40expo/plist@0.10.2"
     },
     {
       "ecosystem": "npm",
@@ -717,11 +973,27 @@
     },
     {
       "ecosystem": "npm",
+      "name": "@expo/prebuild-config",
+      "version": "58.0.21",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40expo/prebuild-config@58.0.21"
+    },
+    {
+      "ecosystem": "npm",
       "name": "@expo/require-utils",
       "version": "57.0.4",
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
       "purl": "pkg:npm/%40expo/require-utils@57.0.4"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@expo/require-utils",
+      "version": "58.0.6",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40expo/require-utils@58.0.6"
     },
     {
       "ecosystem": "npm",
@@ -733,6 +1005,14 @@
     },
     {
       "ecosystem": "npm",
+      "name": "@expo/router-server",
+      "version": "58.0.26",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40expo/router-server@58.0.26"
+    },
+    {
+      "ecosystem": "npm",
       "name": "@expo/schema-utils",
       "version": "57.0.2",
       "declaredLicense": "MIT",
@@ -741,11 +1021,27 @@
     },
     {
       "ecosystem": "npm",
+      "name": "@expo/schema-utils",
+      "version": "58.0.3",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40expo/schema-utils@58.0.3"
+    },
+    {
+      "ecosystem": "npm",
       "name": "@expo/sdk-runtime-versions",
       "version": "1.0.0",
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
       "purl": "pkg:npm/%40expo/sdk-runtime-versions@1.0.0"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@expo/sdk-runtime-versions",
+      "version": "1.0.1",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40expo/sdk-runtime-versions@1.0.1"
     },
     {
       "ecosystem": "npm",
@@ -766,10 +1062,10 @@
     {
       "ecosystem": "npm",
       "name": "@expo/ui",
-      "version": "57.0.8",
+      "version": "58.1.1",
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
-      "purl": "pkg:npm/%40expo/ui@57.0.8"
+      "purl": "pkg:npm/%40expo/ui@58.1.1"
     },
     {
       "ecosystem": "npm",
@@ -781,11 +1077,27 @@
     },
     {
       "ecosystem": "npm",
+      "name": "@expo/ws-tunnel",
+      "version": "2.1.1",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40expo/ws-tunnel@2.1.1"
+    },
+    {
+      "ecosystem": "npm",
       "name": "@expo/xcpretty",
       "version": "4.4.4",
       "declaredLicense": "BSD-3-Clause",
       "concludedLicense": "BSD-3-Clause",
       "purl": "pkg:npm/%40expo/xcpretty@4.4.4"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@expo/xcpretty",
+      "version": "4.4.7",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40expo/xcpretty@4.4.7"
     },
     {
       "ecosystem": "npm",
@@ -877,147 +1189,35 @@
     },
     {
       "ecosystem": "npm",
-      "name": "@radix-ui/primitive",
-      "version": "1.1.7",
+      "name": "@oxc-project/types",
+      "version": "0.154.0",
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
-      "purl": "pkg:npm/%40radix-ui/primitive@1.1.7"
-    },
-    {
-      "ecosystem": "npm",
-      "name": "@radix-ui/react-compose-refs",
-      "version": "1.1.5",
-      "declaredLicense": "MIT",
-      "concludedLicense": "MIT",
-      "purl": "pkg:npm/%40radix-ui/react-compose-refs@1.1.5"
-    },
-    {
-      "ecosystem": "npm",
-      "name": "@radix-ui/react-context",
-      "version": "1.2.2",
-      "declaredLicense": "MIT",
-      "concludedLicense": "MIT",
-      "purl": "pkg:npm/%40radix-ui/react-context@1.2.2"
-    },
-    {
-      "ecosystem": "npm",
-      "name": "@radix-ui/react-dialog",
-      "version": "1.1.23",
-      "declaredLicense": "MIT",
-      "concludedLicense": "MIT",
-      "purl": "pkg:npm/%40radix-ui/react-dialog@1.1.23"
-    },
-    {
-      "ecosystem": "npm",
-      "name": "@radix-ui/react-dismissable-layer",
-      "version": "1.1.19",
-      "declaredLicense": "MIT",
-      "concludedLicense": "MIT",
-      "purl": "pkg:npm/%40radix-ui/react-dismissable-layer@1.1.19"
-    },
-    {
-      "ecosystem": "npm",
-      "name": "@radix-ui/react-focus-guards",
-      "version": "1.1.6",
-      "declaredLicense": "MIT",
-      "concludedLicense": "MIT",
-      "purl": "pkg:npm/%40radix-ui/react-focus-guards@1.1.6"
-    },
-    {
-      "ecosystem": "npm",
-      "name": "@radix-ui/react-focus-scope",
-      "version": "1.1.16",
-      "declaredLicense": "MIT",
-      "concludedLicense": "MIT",
-      "purl": "pkg:npm/%40radix-ui/react-focus-scope@1.1.16"
-    },
-    {
-      "ecosystem": "npm",
-      "name": "@radix-ui/react-id",
-      "version": "1.1.4",
-      "declaredLicense": "MIT",
-      "concludedLicense": "MIT",
-      "purl": "pkg:npm/%40radix-ui/react-id@1.1.4"
-    },
-    {
-      "ecosystem": "npm",
-      "name": "@radix-ui/react-portal",
-      "version": "1.1.17",
-      "declaredLicense": "MIT",
-      "concludedLicense": "MIT",
-      "purl": "pkg:npm/%40radix-ui/react-portal@1.1.17"
-    },
-    {
-      "ecosystem": "npm",
-      "name": "@radix-ui/react-presence",
-      "version": "1.1.10",
-      "declaredLicense": "MIT",
-      "concludedLicense": "MIT",
-      "purl": "pkg:npm/%40radix-ui/react-presence@1.1.10"
-    },
-    {
-      "ecosystem": "npm",
-      "name": "@radix-ui/react-primitive",
-      "version": "2.1.10",
-      "declaredLicense": "MIT",
-      "concludedLicense": "MIT",
-      "purl": "pkg:npm/%40radix-ui/react-primitive@2.1.10"
-    },
-    {
-      "ecosystem": "npm",
-      "name": "@radix-ui/react-slot",
-      "version": "1.3.3",
-      "declaredLicense": "MIT",
-      "concludedLicense": "MIT",
-      "purl": "pkg:npm/%40radix-ui/react-slot@1.3.3"
-    },
-    {
-      "ecosystem": "npm",
-      "name": "@radix-ui/react-use-callback-ref",
-      "version": "1.1.4",
-      "declaredLicense": "MIT",
-      "concludedLicense": "MIT",
-      "purl": "pkg:npm/%40radix-ui/react-use-callback-ref@1.1.4"
-    },
-    {
-      "ecosystem": "npm",
-      "name": "@radix-ui/react-use-controllable-state",
-      "version": "1.2.6",
-      "declaredLicense": "MIT",
-      "concludedLicense": "MIT",
-      "purl": "pkg:npm/%40radix-ui/react-use-controllable-state@1.2.6"
-    },
-    {
-      "ecosystem": "npm",
-      "name": "@radix-ui/react-use-effect-event",
-      "version": "0.0.5",
-      "declaredLicense": "MIT",
-      "concludedLicense": "MIT",
-      "purl": "pkg:npm/%40radix-ui/react-use-effect-event@0.0.5"
-    },
-    {
-      "ecosystem": "npm",
-      "name": "@radix-ui/react-use-layout-effect",
-      "version": "1.1.4",
-      "declaredLicense": "MIT",
-      "concludedLicense": "MIT",
-      "purl": "pkg:npm/%40radix-ui/react-use-layout-effect@1.1.4"
+      "purl": "pkg:npm/%40oxc-project/types@0.154.0"
     },
     {
       "ecosystem": "npm",
       "name": "@react-native-vector-icons/common",
-      "version": "13.0.1",
+      "version": "14.0.0",
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
-      "purl": "pkg:npm/%40react-native-vector-icons/common@13.0.1"
+      "purl": "pkg:npm/%40react-native-vector-icons/common@14.0.0"
     },
     {
       "ecosystem": "npm",
       "name": "@react-native-vector-icons/lucide",
-      "version": "13.1.2",
+      "version": "14.0.0",
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
-      "purl": "pkg:npm/%40react-native-vector-icons/lucide@13.1.2"
+      "purl": "pkg:npm/%40react-native-vector-icons/lucide@14.0.0"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@react-native/asset-utils",
+      "version": "0.88.2",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40react-native/asset-utils@0.88.2"
     },
     {
       "ecosystem": "npm",
@@ -1037,11 +1237,27 @@
     },
     {
       "ecosystem": "npm",
+      "name": "@react-native/babel-plugin-codegen",
+      "version": "0.88.2",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40react-native/babel-plugin-codegen@0.88.2"
+    },
+    {
+      "ecosystem": "npm",
       "name": "@react-native/codegen",
       "version": "0.86.2",
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
       "purl": "pkg:npm/%40react-native/codegen@0.86.2"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@react-native/codegen",
+      "version": "0.88.2",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40react-native/codegen@0.88.2"
     },
     {
       "ecosystem": "npm",
@@ -1053,11 +1269,27 @@
     },
     {
       "ecosystem": "npm",
+      "name": "@react-native/community-cli-plugin",
+      "version": "0.88.2",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40react-native/community-cli-plugin@0.88.2"
+    },
+    {
+      "ecosystem": "npm",
       "name": "@react-native/debugger-frontend",
       "version": "0.86.2",
       "declaredLicense": "BSD-3-Clause",
       "concludedLicense": "BSD-3-Clause",
       "purl": "pkg:npm/%40react-native/debugger-frontend@0.86.2"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@react-native/debugger-frontend",
+      "version": "0.88.2",
+      "declaredLicense": "BSD-3-Clause",
+      "concludedLicense": "BSD-3-Clause",
+      "purl": "pkg:npm/%40react-native/debugger-frontend@0.88.2"
     },
     {
       "ecosystem": "npm",
@@ -1069,11 +1301,27 @@
     },
     {
       "ecosystem": "npm",
+      "name": "@react-native/debugger-shell",
+      "version": "0.88.2",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40react-native/debugger-shell@0.88.2"
+    },
+    {
+      "ecosystem": "npm",
       "name": "@react-native/dev-middleware",
       "version": "0.86.2",
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
       "purl": "pkg:npm/%40react-native/dev-middleware@0.86.2"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@react-native/dev-middleware",
+      "version": "0.88.2",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40react-native/dev-middleware@0.88.2"
     },
     {
       "ecosystem": "npm",
@@ -1085,11 +1333,27 @@
     },
     {
       "ecosystem": "npm",
+      "name": "@react-native/gradle-plugin",
+      "version": "0.88.2",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40react-native/gradle-plugin@0.88.2"
+    },
+    {
+      "ecosystem": "npm",
       "name": "@react-native/js-polyfills",
       "version": "0.86.2",
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
       "purl": "pkg:npm/%40react-native/js-polyfills@0.86.2"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@react-native/js-polyfills",
+      "version": "0.88.2",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40react-native/js-polyfills@0.88.2"
     },
     {
       "ecosystem": "npm",
@@ -1101,6 +1365,22 @@
     },
     {
       "ecosystem": "npm",
+      "name": "@react-native/normalize-colors",
+      "version": "0.88.1",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40react-native/normalize-colors@0.88.1"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@react-native/normalize-colors",
+      "version": "0.88.2",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40react-native/normalize-colors@0.88.2"
+    },
+    {
+      "ecosystem": "npm",
       "name": "@react-native/virtualized-lists",
       "version": "0.86.2",
       "declaredLicense": "MIT",
@@ -1109,11 +1389,59 @@
     },
     {
       "ecosystem": "npm",
+      "name": "@react-native/virtualized-lists",
+      "version": "0.88.2",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40react-native/virtualized-lists@0.88.2"
+    },
+    {
+      "ecosystem": "npm",
       "name": "@sinclair/typebox",
       "version": "0.27.12",
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
       "purl": "pkg:npm/%40sinclair/typebox@0.27.12"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@types/babel__core",
+      "version": "7.20.5",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40types/babel__core@7.20.5"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@types/babel__generator",
+      "version": "7.27.0",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40types/babel__generator@7.27.0"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@types/babel__template",
+      "version": "7.4.4",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40types/babel__template@7.4.4"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@types/babel__traverse",
+      "version": "7.28.0",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40types/babel__traverse@7.28.0"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@types/connect",
+      "version": "3.4.38",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40types/connect@3.4.38"
     },
     {
       "ecosystem": "npm",
@@ -1149,11 +1477,35 @@
     },
     {
       "ecosystem": "npm",
-      "name": "@types/react",
-      "version": "19.2.18",
+      "name": "@types/node",
+      "version": "26.6.11",
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
-      "purl": "pkg:npm/%40types/react@19.2.18"
+      "purl": "pkg:npm/%40types/node@26.6.11"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@types/react",
+      "version": "19.3.3",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40types/react@19.3.3"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@types/source-map",
+      "version": "0.5.2",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40types/source-map@0.5.2"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@types/ws",
+      "version": "7.4.7",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/%40types/ws@7.4.7"
     },
     {
       "ecosystem": "npm",
@@ -1198,10 +1550,18 @@
     {
       "ecosystem": "npm",
       "name": "@xmldom/xmldom",
-      "version": "0.9.10",
+      "version": "0.9.12",
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
-      "purl": "pkg:npm/%40xmldom/xmldom@0.9.10"
+      "purl": "pkg:npm/%40xmldom/xmldom@0.9.12"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "2g",
+      "version": "1.0.1",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/2g@1.0.1"
     },
     {
       "ecosystem": "npm",
@@ -1250,6 +1610,14 @@
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
       "purl": "pkg:npm/agent-cli-detector@0.1.4"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "agent-cli-detector",
+      "version": "0.1.8",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/agent-cli-detector@0.1.8"
     },
     {
       "ecosystem": "npm",
@@ -1325,14 +1693,6 @@
     },
     {
       "ecosystem": "npm",
-      "name": "aria-hidden",
-      "version": "1.2.6",
-      "declaredLicense": "MIT",
-      "concludedLicense": "MIT",
-      "purl": "pkg:npm/aria-hidden@1.2.6"
-    },
-    {
-      "ecosystem": "npm",
       "name": "asap",
       "version": "2.0.6",
       "declaredLicense": "MIT",
@@ -1389,6 +1749,14 @@
     },
     {
       "ecosystem": "npm",
+      "name": "babel-plugin-react-native-web",
+      "version": "0.21.4",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/babel-plugin-react-native-web@0.21.4"
+    },
+    {
+      "ecosystem": "npm",
       "name": "babel-plugin-syntax-hermes-parser",
       "version": "0.36.0",
       "declaredLicense": "MIT",
@@ -1418,6 +1786,14 @@
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
       "purl": "pkg:npm/babel-preset-expo@57.0.5"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "babel-preset-expo",
+      "version": "58.0.29",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/babel-preset-expo@58.0.29"
     },
     {
       "ecosystem": "npm",
@@ -1777,6 +2153,14 @@
     },
     {
       "ecosystem": "npm",
+      "name": "define-lazy-prop",
+      "version": "2.0.0",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/define-lazy-prop@2.0.0"
+    },
+    {
+      "ecosystem": "npm",
       "name": "depd",
       "version": "2.0.0",
       "declaredLicense": "MIT",
@@ -1798,14 +2182,6 @@
       "declaredLicense": "Apache-2.0",
       "concludedLicense": "Apache-2.0",
       "purl": "pkg:npm/detect-libc@2.1.2"
-    },
-    {
-      "ecosystem": "npm",
-      "name": "detect-node-es",
-      "version": "1.1.0",
-      "declaredLicense": "MIT",
-      "concludedLicense": "MIT",
-      "purl": "pkg:npm/detect-node-es@1.1.0"
     },
     {
       "ecosystem": "npm",
@@ -1929,19 +2305,27 @@
     },
     {
       "ecosystem": "npm",
-      "name": "expo-build-properties",
-      "version": "57.0.8",
+      "name": "expo-asset",
+      "version": "58.0.21",
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
-      "purl": "pkg:npm/expo-build-properties@57.0.8"
+      "purl": "pkg:npm/expo-asset@58.0.21"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "expo-build-properties",
+      "version": "58.0.12",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/expo-build-properties@58.0.12"
     },
     {
       "ecosystem": "npm",
       "name": "expo-clipboard",
-      "version": "57.0.1",
+      "version": "58.0.4",
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
-      "purl": "pkg:npm/expo-clipboard@57.0.1"
+      "purl": "pkg:npm/expo-clipboard@58.0.4"
     },
     {
       "ecosystem": "npm",
@@ -1953,35 +2337,43 @@
     },
     {
       "ecosystem": "npm",
-      "name": "expo-dev-client",
-      "version": "57.0.10",
+      "name": "expo-constants",
+      "version": "58.0.16",
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
-      "purl": "pkg:npm/expo-dev-client@57.0.10"
+      "purl": "pkg:npm/expo-constants@58.0.16"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "expo-dev-client",
+      "version": "58.0.22",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/expo-dev-client@58.0.22"
     },
     {
       "ecosystem": "npm",
       "name": "expo-dev-launcher",
-      "version": "57.0.10",
+      "version": "58.1.0",
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
-      "purl": "pkg:npm/expo-dev-launcher@57.0.10"
+      "purl": "pkg:npm/expo-dev-launcher@58.1.0"
     },
     {
       "ecosystem": "npm",
       "name": "expo-dev-menu-interface",
-      "version": "57.0.0",
+      "version": "58.0.2",
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
-      "purl": "pkg:npm/expo-dev-menu-interface@57.0.0"
+      "purl": "pkg:npm/expo-dev-menu-interface@58.0.2"
     },
     {
       "ecosystem": "npm",
       "name": "expo-dev-menu",
-      "version": "57.0.10",
+      "version": "58.0.13",
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
-      "purl": "pkg:npm/expo-dev-menu@57.0.10"
+      "purl": "pkg:npm/expo-dev-menu@58.0.13"
     },
     {
       "ecosystem": "npm",
@@ -1993,6 +2385,14 @@
     },
     {
       "ecosystem": "npm",
+      "name": "expo-file-system",
+      "version": "58.0.17",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/expo-file-system@58.0.17"
+    },
+    {
+      "ecosystem": "npm",
       "name": "expo-font",
       "version": "57.0.1",
       "declaredLicense": "MIT",
@@ -2001,11 +2401,19 @@
     },
     {
       "ecosystem": "npm",
-      "name": "expo-json-utils",
-      "version": "57.0.1",
+      "name": "expo-font",
+      "version": "58.0.12",
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
-      "purl": "pkg:npm/expo-json-utils@57.0.1"
+      "purl": "pkg:npm/expo-font@58.0.12"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "expo-json-utils",
+      "version": "58.0.1",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/expo-json-utils@58.0.1"
     },
     {
       "ecosystem": "npm",
@@ -2017,11 +2425,19 @@
     },
     {
       "ecosystem": "npm",
-      "name": "expo-manifests",
-      "version": "57.0.1",
+      "name": "expo-keep-awake",
+      "version": "58.0.4",
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
-      "purl": "pkg:npm/expo-manifests@57.0.1"
+      "purl": "pkg:npm/expo-keep-awake@58.0.4"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "expo-manifests",
+      "version": "58.0.1",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/expo-manifests@58.0.1"
     },
     {
       "ecosystem": "npm",
@@ -2033,11 +2449,35 @@
     },
     {
       "ecosystem": "npm",
+      "name": "expo-modules-autolinking",
+      "version": "58.1.0",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/expo-modules-autolinking@58.1.0"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "expo-modules-cli",
+      "version": "0.5.0",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/expo-modules-cli@0.5.0"
+    },
+    {
+      "ecosystem": "npm",
       "name": "expo-modules-core",
       "version": "57.0.8",
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
       "purl": "pkg:npm/expo-modules-core@57.0.8"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "expo-modules-core",
+      "version": "58.2.1",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/expo-modules-core@58.2.1"
     },
     {
       "ecosystem": "npm",
@@ -2049,6 +2489,22 @@
     },
     {
       "ecosystem": "npm",
+      "name": "expo-modules-jsi",
+      "version": "58.0.24",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/expo-modules-jsi@58.0.24"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "expo-modules-macros",
+      "version": "0.33.0",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/expo-modules-macros@0.33.0"
+    },
+    {
+      "ecosystem": "npm",
       "name": "expo-server",
       "version": "57.0.1",
       "declaredLicense": "MIT",
@@ -2057,27 +2513,35 @@
     },
     {
       "ecosystem": "npm",
-      "name": "expo-sqlite",
-      "version": "57.0.1",
+      "name": "expo-server",
+      "version": "58.1.1",
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
-      "purl": "pkg:npm/expo-sqlite@57.0.1"
+      "purl": "pkg:npm/expo-server@58.1.1"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "expo-sqlite",
+      "version": "58.0.18",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/expo-sqlite@58.0.18"
     },
     {
       "ecosystem": "npm",
       "name": "expo-status-bar",
-      "version": "57.0.1",
+      "version": "58.0.6",
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
-      "purl": "pkg:npm/expo-status-bar@57.0.1"
+      "purl": "pkg:npm/expo-status-bar@58.0.6"
     },
     {
       "ecosystem": "npm",
       "name": "expo-updates-interface",
-      "version": "57.0.1",
+      "version": "58.0.1",
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
-      "purl": "pkg:npm/expo-updates-interface@57.0.1"
+      "purl": "pkg:npm/expo-updates-interface@58.0.1"
     },
     {
       "ecosystem": "npm",
@@ -2086,6 +2550,14 @@
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
       "purl": "pkg:npm/expo@57.0.9"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "expo",
+      "version": "58.1.2",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/expo@58.1.2"
     },
     {
       "ecosystem": "npm",
@@ -2129,6 +2601,14 @@
     },
     {
       "ecosystem": "npm",
+      "name": "fetch-nodeshim",
+      "version": "0.4.11",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/fetch-nodeshim@0.4.11"
+    },
+    {
+      "ecosystem": "npm",
       "name": "fill-range",
       "version": "7.1.1",
       "declaredLicense": "MIT",
@@ -2158,6 +2638,54 @@
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
       "purl": "pkg:npm/flow-enums-runtime@0.0.6"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "flow-estree",
+      "version": "0.327.0",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/flow-estree@0.327.0"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "flow-estree",
+      "version": "0.336.0",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/flow-estree@0.336.0"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "flow-estree",
+      "version": "0.340.0",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/flow-estree@0.340.0"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "flow-parser",
+      "version": "0.327.0",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/flow-parser@0.327.0"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "flow-parser",
+      "version": "0.336.0",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/flow-parser@0.336.0"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "flow-parser",
+      "version": "0.340.0",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/flow-parser@0.340.0"
     },
     {
       "ecosystem": "npm",
@@ -2198,14 +2726,6 @@
       "declaredLicense": "ISC",
       "concludedLicense": "ISC",
       "purl": "pkg:npm/get-caller-file@2.0.5"
-    },
-    {
-      "ecosystem": "npm",
-      "name": "get-nonce",
-      "version": "1.0.1",
-      "declaredLicense": "MIT",
-      "concludedLicense": "MIT",
-      "purl": "pkg:npm/get-nonce@1.0.1"
     },
     {
       "ecosystem": "npm",
@@ -2262,6 +2782,14 @@
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
       "purl": "pkg:npm/hermes-compiler@250829098.0.16"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "hermes-compiler",
+      "version": "260318099.0.5",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/hermes-compiler@260318099.0.5"
     },
     {
       "ecosystem": "npm",
@@ -2645,11 +3173,43 @@
     },
     {
       "ecosystem": "npm",
+      "name": "metro-babel-transformer",
+      "version": "0.87.3",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/metro-babel-transformer@0.87.3"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "metro-babel-transformer",
+      "version": "0.88.1",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/metro-babel-transformer@0.88.1"
+    },
+    {
+      "ecosystem": "npm",
       "name": "metro-cache-key",
       "version": "0.84.4",
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
       "purl": "pkg:npm/metro-cache-key@0.84.4"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "metro-cache-key",
+      "version": "0.87.3",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/metro-cache-key@0.87.3"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "metro-cache-key",
+      "version": "0.88.1",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/metro-cache-key@0.88.1"
     },
     {
       "ecosystem": "npm",
@@ -2661,11 +3221,43 @@
     },
     {
       "ecosystem": "npm",
+      "name": "metro-cache",
+      "version": "0.87.3",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/metro-cache@0.87.3"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "metro-cache",
+      "version": "0.88.1",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/metro-cache@0.88.1"
+    },
+    {
+      "ecosystem": "npm",
       "name": "metro-config",
       "version": "0.84.4",
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
       "purl": "pkg:npm/metro-config@0.84.4"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "metro-config",
+      "version": "0.87.3",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/metro-config@0.87.3"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "metro-config",
+      "version": "0.88.1",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/metro-config@0.88.1"
     },
     {
       "ecosystem": "npm",
@@ -2677,11 +3269,43 @@
     },
     {
       "ecosystem": "npm",
+      "name": "metro-core",
+      "version": "0.87.3",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/metro-core@0.87.3"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "metro-core",
+      "version": "0.88.1",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/metro-core@0.88.1"
+    },
+    {
+      "ecosystem": "npm",
       "name": "metro-file-map",
       "version": "0.84.4",
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
       "purl": "pkg:npm/metro-file-map@0.84.4"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "metro-file-map",
+      "version": "0.87.3",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/metro-file-map@0.87.3"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "metro-file-map",
+      "version": "0.88.1",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/metro-file-map@0.88.1"
     },
     {
       "ecosystem": "npm",
@@ -2693,11 +3317,43 @@
     },
     {
       "ecosystem": "npm",
+      "name": "metro-minify-terser",
+      "version": "0.87.3",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/metro-minify-terser@0.87.3"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "metro-minify-terser",
+      "version": "0.88.1",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/metro-minify-terser@0.88.1"
+    },
+    {
+      "ecosystem": "npm",
       "name": "metro-resolver",
       "version": "0.84.4",
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
       "purl": "pkg:npm/metro-resolver@0.84.4"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "metro-resolver",
+      "version": "0.87.3",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/metro-resolver@0.87.3"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "metro-resolver",
+      "version": "0.88.1",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/metro-resolver@0.88.1"
     },
     {
       "ecosystem": "npm",
@@ -2709,11 +3365,43 @@
     },
     {
       "ecosystem": "npm",
+      "name": "metro-runtime",
+      "version": "0.87.3",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/metro-runtime@0.87.3"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "metro-runtime",
+      "version": "0.88.1",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/metro-runtime@0.88.1"
+    },
+    {
+      "ecosystem": "npm",
       "name": "metro-source-map",
       "version": "0.84.4",
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
       "purl": "pkg:npm/metro-source-map@0.84.4"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "metro-source-map",
+      "version": "0.87.3",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/metro-source-map@0.87.3"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "metro-source-map",
+      "version": "0.88.1",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/metro-source-map@0.88.1"
     },
     {
       "ecosystem": "npm",
@@ -2725,11 +3413,43 @@
     },
     {
       "ecosystem": "npm",
+      "name": "metro-symbolicate",
+      "version": "0.87.3",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/metro-symbolicate@0.87.3"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "metro-symbolicate",
+      "version": "0.88.1",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/metro-symbolicate@0.88.1"
+    },
+    {
+      "ecosystem": "npm",
       "name": "metro-transform-plugins",
       "version": "0.84.4",
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
       "purl": "pkg:npm/metro-transform-plugins@0.84.4"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "metro-transform-plugins",
+      "version": "0.87.3",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/metro-transform-plugins@0.87.3"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "metro-transform-plugins",
+      "version": "0.88.1",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/metro-transform-plugins@0.88.1"
     },
     {
       "ecosystem": "npm",
@@ -2741,11 +3461,43 @@
     },
     {
       "ecosystem": "npm",
+      "name": "metro-transform-worker",
+      "version": "0.87.3",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/metro-transform-worker@0.87.3"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "metro-transform-worker",
+      "version": "0.88.1",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/metro-transform-worker@0.88.1"
+    },
+    {
+      "ecosystem": "npm",
       "name": "metro",
       "version": "0.84.4",
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
       "purl": "pkg:npm/metro@0.84.4"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "metro",
+      "version": "0.87.3",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/metro@0.87.3"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "metro",
+      "version": "0.88.1",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/metro@0.88.1"
     },
     {
       "ecosystem": "npm",
@@ -2853,6 +3605,14 @@
     },
     {
       "ecosystem": "npm",
+      "name": "multitars",
+      "version": "1.0.3",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/multitars@1.0.3"
+    },
+    {
+      "ecosystem": "npm",
       "name": "nanoid",
       "version": "3.3.16",
       "declaredLicense": "MIT",
@@ -2913,6 +3673,14 @@
     },
     {
       "ecosystem": "npm",
+      "name": "noxcturnal",
+      "version": "0.2.2",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/noxcturnal@0.2.2"
+    },
+    {
+      "ecosystem": "npm",
       "name": "npm-package-arg",
       "version": "11.0.3",
       "declaredLicense": "ISC",
@@ -2934,6 +3702,22 @@
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
       "purl": "pkg:npm/ob1@0.84.4"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "ob1",
+      "version": "0.87.3",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/ob1@0.87.3"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "ob1",
+      "version": "0.88.1",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/ob1@0.88.1"
     },
     {
       "ecosystem": "npm",
@@ -2974,6 +3758,14 @@
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
       "purl": "pkg:npm/open@7.4.2"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "open",
+      "version": "8.4.2",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/open@8.4.2"
     },
     {
       "ecosystem": "npm",
@@ -3062,6 +3854,14 @@
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
       "purl": "pkg:npm/picomatch@4.0.5"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "picomatch",
+      "version": "4.0.7",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/picomatch@4.0.7"
     },
     {
       "ecosystem": "npm",
@@ -3178,10 +3978,10 @@
     {
       "ecosystem": "npm",
       "name": "react-native-safe-area-context",
-      "version": "5.7.0",
+      "version": "5.11.1",
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
-      "purl": "pkg:npm/react-native-safe-area-context@5.7.0"
+      "purl": "pkg:npm/react-native-safe-area-context@5.11.1"
     },
     {
       "ecosystem": "npm",
@@ -3193,6 +3993,14 @@
     },
     {
       "ecosystem": "npm",
+      "name": "react-native",
+      "version": "0.88.2",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/react-native@0.88.2"
+    },
+    {
+      "ecosystem": "npm",
       "name": "react-refresh",
       "version": "0.14.2",
       "declaredLicense": "MIT",
@@ -3201,35 +4009,11 @@
     },
     {
       "ecosystem": "npm",
-      "name": "react-remove-scroll-bar",
-      "version": "2.3.8",
-      "declaredLicense": "MIT",
-      "concludedLicense": "MIT",
-      "purl": "pkg:npm/react-remove-scroll-bar@2.3.8"
-    },
-    {
-      "ecosystem": "npm",
-      "name": "react-remove-scroll",
-      "version": "2.7.2",
-      "declaredLicense": "MIT",
-      "concludedLicense": "MIT",
-      "purl": "pkg:npm/react-remove-scroll@2.7.2"
-    },
-    {
-      "ecosystem": "npm",
-      "name": "react-style-singleton",
-      "version": "2.2.3",
-      "declaredLicense": "MIT",
-      "concludedLicense": "MIT",
-      "purl": "pkg:npm/react-style-singleton@2.2.3"
-    },
-    {
-      "ecosystem": "npm",
       "name": "react",
-      "version": "19.2.3",
+      "version": "19.3.0",
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
-      "purl": "pkg:npm/react@19.2.3"
+      "purl": "pkg:npm/react@19.3.0"
     },
     {
       "ecosystem": "npm",
@@ -3329,6 +4113,14 @@
     },
     {
       "ecosystem": "npm",
+      "name": "sandbox-cli-detector",
+      "version": "0.2.0",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/sandbox-cli-detector@0.2.0"
+    },
+    {
+      "ecosystem": "npm",
       "name": "sax",
       "version": "1.6.1",
       "declaredLicense": "BlueOak-1.0.0",
@@ -3342,6 +4134,14 @@
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
       "purl": "pkg:npm/scheduler@0.27.0"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "scheduler",
+      "version": "0.28.0",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/scheduler@0.28.0"
     },
     {
       "ecosystem": "npm",
@@ -3665,14 +4465,6 @@
     },
     {
       "ecosystem": "npm",
-      "name": "tslib",
-      "version": "2.8.1",
-      "declaredLicense": "0BSD",
-      "concludedLicense": "0BSD",
-      "purl": "pkg:npm/tslib@2.8.1"
-    },
-    {
-      "ecosystem": "npm",
       "name": "type-fest",
       "version": "0.21.3",
       "declaredLicense": "(MIT OR CC0-1.0)",
@@ -3710,6 +4502,14 @@
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
       "purl": "pkg:npm/undici-types@8.3.0"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "undici-types",
+      "version": "8.9.0",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/undici-types@8.9.0"
     },
     {
       "ecosystem": "npm",
@@ -3769,22 +4569,6 @@
     },
     {
       "ecosystem": "npm",
-      "name": "use-callback-ref",
-      "version": "1.3.3",
-      "declaredLicense": "MIT",
-      "concludedLicense": "MIT",
-      "purl": "pkg:npm/use-callback-ref@1.3.3"
-    },
-    {
-      "ecosystem": "npm",
-      "name": "use-sidecar",
-      "version": "1.1.3",
-      "declaredLicense": "MIT",
-      "concludedLicense": "MIT",
-      "purl": "pkg:npm/use-sidecar@1.1.3"
-    },
-    {
-      "ecosystem": "npm",
       "name": "utils-merge",
       "version": "1.0.1",
       "declaredLicense": "MIT",
@@ -3814,14 +4598,6 @@
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
       "purl": "pkg:npm/vary@1.1.2"
-    },
-    {
-      "ecosystem": "npm",
-      "name": "vaul",
-      "version": "1.1.2",
-      "declaredLicense": "MIT",
-      "concludedLicense": "MIT",
-      "purl": "pkg:npm/vaul@1.1.2"
     },
     {
       "ecosystem": "npm",
@@ -3865,6 +4641,14 @@
     },
     {
       "ecosystem": "npm",
+      "name": "whatwg-url-minimum",
+      "version": "0.2.0",
+      "declaredLicense": "MIT",
+      "concludedLicense": "MIT",
+      "purl": "pkg:npm/whatwg-url-minimum@0.2.0"
+    },
+    {
+      "ecosystem": "npm",
       "name": "which",
       "version": "2.0.2",
       "declaredLicense": "ISC",
@@ -3902,6 +4686,14 @@
       "declaredLicense": "Apache-2.0",
       "concludedLicense": "Apache-2.0",
       "purl": "pkg:npm/xcode@3.0.1"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "xcode",
+      "version": "4.0.0",
+      "declaredLicense": "Apache-2.0",
+      "concludedLicense": "Apache-2.0",
+      "purl": "pkg:npm/xcode@4.0.0"
     },
     {
       "ecosystem": "npm",

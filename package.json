@@ -49,13 +49,13 @@
     "validate:mini-app": "pnpm --dir packages/authoring-tools mini-app validate"
   },
   "devDependencies": {
-    "@types/node": "26.1.2",
-    "oxfmt": "0.61.0",
-    "oxlint": "1.76.0",
+    "@types/node": "26.6.11",
+    "oxfmt": "0.82.0",
+    "oxlint": "1.97.0",
     "typescript": "7.0.2"
   },
   "engines": {
     "node": ">=24.16.0"
   },
-  "packageManager": "pnpm@11.17.0"
+  "packageManager": "pnpm@12.28.0"
 }

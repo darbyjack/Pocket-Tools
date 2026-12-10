@@ -19,7 +19,7 @@ import {
 } from "./android-release-tools.mjs";
 
 const fingerprint = "ab".repeat(32);
-const badgingText = `package: name='com.darbyjack.pockettools' versionCode='1' versionName='0.1.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+const badgingText = `package: name='com.darbyjack.pockettools' versionCode='1' versionName='0.1.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='37' compileSdkVersionCodename='16'
 minSdkVersion:'24'
 targetSdkVersion:'36'
 application-label:'Pocket Tools'
@@ -37,7 +37,7 @@ test("parses package, SDK, ABI, and manifest flags from AAPT2 badging", () => {
     versionName: "0.1.0",
     versionCode: 1,
     minSdk: 24,
-    compileSdk: 36,
+    compileSdk: 37,
     targetSdk: 36,
     nativeAbis: ["arm64-v8a"],
     debuggable: false,
@@ -84,7 +84,7 @@ test("validates a release APK inspection", () => {
       versionName: "0.1.0",
       versionCode: 1,
       minSdk: 24,
-      compileSdk: 36,
+      compileSdk: 37,
       targetSdk: 36,
       abi: "arm64-v8a",
       certificateFingerprint: fingerprint,
@@ -114,7 +114,7 @@ test("rejects debug, multi-ABI, missing-library, and fingerprint drift", () => {
           versionName: "0.1.0",
           versionCode: 1,
           minSdk: 24,
-          compileSdk: 36,
+          compileSdk: 37,
           targetSdk: 36,
           abi: "arm64-v8a",
           certificateFingerprint: "cd".repeat(32),
@@ -147,7 +147,7 @@ test("uses environment-backed passwords for test-key and APK signing commands", 
   assert.equal(signArgs.at(-1), "aligned.apk");
 });
 
-test("pins Android SDK Build Tools 36.0.0 by default", async () => {
+test("pins Android SDK Build Tools 37.0.0 by default", async () => {
   const root = await mkdtemp(join(tmpdir(), "pocket-tools-android-tools-"));
   try {
     for (const version of ["36.0.0", "37.0.0"]) {
@@ -168,7 +168,7 @@ test("pins Android SDK Build Tools 36.0.0 by default", async () => {
       env: { ANDROID_SDK_ROOT: join(root, "sdk"), JAVA_HOME: join(root, "java"), PATH: "" },
       platform: "linux",
     });
-    assert.equal(tools.buildToolsVersion, "36.0.0");
+    assert.equal(tools.buildToolsVersion, "37.0.0");
   } finally {
     await rm(root, { recursive: true, force: true });
   }

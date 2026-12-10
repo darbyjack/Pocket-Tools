@@ -58,7 +58,7 @@ The version name and version code must agree with the release metadata.
 Locate `apksigner` in the Android SDK Build Tools directory and print the APK certificate:
 
 ```powershell
-& "$env:LOCALAPPDATA\Android\Sdk\build-tools\36.0.0\apksigner.bat" `
+& "$env:LOCALAPPDATA\Android\Sdk\build-tools\37.0.0\apksigner.bat" `
   verify `
   --verbose `
   --print-certs `

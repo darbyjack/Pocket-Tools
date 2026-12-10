@@ -6,7 +6,7 @@ export const RELEASE_CONTRACT_SCHEMA_VERSION = 1;
 export const RELEASE_METADATA_SCHEMA = "pocket-tools-release-metadata";
 export const RELEASE_PACKAGE_NAME = "com.darbyjack.pockettools";
 export const RELEASE_ABIS = ["armeabi-v7a", "arm64-v8a", "x86", "x86_64"];
-export const RELEASE_SDK_LEVELS = Object.freeze({ min: 24, compile: 36, target: 36 });
+export const RELEASE_SDK_LEVELS = Object.freeze({ min: 24, compile: 37, target: 36 });
 
 const TAG_PATTERN = /^v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-(alpha|beta|rc)\.([1-9]\d*))?$/;
 const SHA_PATTERN = /^[0-9a-f]{40}$/;

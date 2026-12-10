@@ -123,10 +123,10 @@ export default function App() {
 
   useEffect(() => {
     void Linking.getInitialURL().then((url) => {
-      if (url !== null) setPendingNotificationUrl(url);
+      if (url != null) setPendingNotificationUrl(url);
     });
     const subscription = Linking.addEventListener("url", ({ url }) => {
-      setPendingNotificationUrl(url);
+      setPendingNotificationUrl(url ?? null);
     });
     return () => subscription.remove();
   }, []);

@@ -59,7 +59,7 @@ switch (command) {
 }
 
 function createPnpmInventory() {
-  const args = ["licenses", "list", "--prod", "--json"];
+  const args = ["-r", "licenses", "list", "--prod", "--json"];
   const invocation = resolvePnpmInvocation(args);
   const result = spawnSync(invocation.executable, invocation.args, {
     cwd: repositoryRoot,
