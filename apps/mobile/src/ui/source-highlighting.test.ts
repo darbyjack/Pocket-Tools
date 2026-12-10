@@ -24,3 +24,9 @@ test("source line offsets and runtime stack locations are actionable only when v
   assert.equal(miniAppSourceLine("INSTALLATION_FAILED: no source location"), null);
   assert.equal(miniAppSourceLine("miniapp.js:0"), null);
 });
+
+test("unterminated escaped template text is scanned in one pass", () => {
+  const adversarial = `\`${"\\_".repeat(50_000)}`;
+  const tokens = tokenizeSourceLine(adversarial);
+  assert.deepEqual(tokens, [{ kind: "string", text: adversarial }]);
+});
