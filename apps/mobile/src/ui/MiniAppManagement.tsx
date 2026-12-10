@@ -131,6 +131,7 @@ function createStyles(colors: ThemeColors) {
       borderColor: colors.border,
       borderRadius: radii.button,
       borderWidth: 1,
+      minHeight: 48,
       paddingHorizontal: 13,
       paddingVertical: 9,
     },
