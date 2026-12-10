@@ -1,6 +1,6 @@
 import type * as SQLite from "expo-sqlite";
 
-export const CURRENT_DATABASE_SCHEMA_VERSION = 1;
+export const CURRENT_DATABASE_SCHEMA_VERSION = 2;
 
 export const DATABASE_SCHEMA_V1_SQL = `
   CREATE TABLE IF NOT EXISTS settings (
@@ -89,6 +89,15 @@ const migrations: readonly DatabaseMigration[] = [
     to: 1,
     async migrate(database) {
       await database.execAsync(DATABASE_SCHEMA_V1_SQL);
+    },
+  },
+  {
+    from: 1,
+    to: 2,
+    async migrate(database) {
+      await database.execAsync(
+        "ALTER TABLE installed_mini_apps ADD COLUMN is_pinned INTEGER NOT NULL DEFAULT 0 CHECK (is_pinned IN (0, 1))",
+      );
     },
   },
 ];

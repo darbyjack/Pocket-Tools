@@ -42,7 +42,7 @@ test("prepares the current schema before enabling normal database access", async
   await prepareDatabaseForApplication(database.asDatabase());
 
   assert.equal(database.userVersion, CURRENT_DATABASE_SCHEMA_VERSION);
-  assert.equal(database.transactionCount, 1);
+  assert.equal(database.transactionCount, CURRENT_DATABASE_SCHEMA_VERSION);
   const sql = database.executedSql.join("\n");
   assert.match(sql, /CREATE TABLE IF NOT EXISTS settings/);
   assert.match(sql, /PRAGMA journal_mode = WAL/);

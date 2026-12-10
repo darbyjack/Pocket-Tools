@@ -33,7 +33,7 @@ export const SDK_ACCEPTANCE_FIXTURES: readonly SdkAcceptanceFixture[] = [
   {
     id: "tip-splitter",
     name: "Tip Splitter",
-    sourcePath: "examples/tip-splitter.miniapp.js",
+    sourcePath: "apps/mobile/src/acceptance/fixtures/sdk10-tip-splitter.miniapp.js",
     sdkVersion: "1.0",
     mandatory: true,
     capabilities: ["install", "update", "rollback", "quickjs", "settings", "output", "ui"],
@@ -45,7 +45,7 @@ export const SDK_ACCEPTANCE_FIXTURES: readonly SdkAcceptanceFixture[] = [
   {
     id: "bathroom-pay",
     name: "Bathroom Pay",
-    sourcePath: "examples/bathroom-pay.miniapp.js",
+    sourcePath: "apps/mobile/src/acceptance/fixtures/sdk11-bathroom-pay.miniapp.js",
     sdkVersion: "1.1",
     mandatory: true,
     capabilities: [

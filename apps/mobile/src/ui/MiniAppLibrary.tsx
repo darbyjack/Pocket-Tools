@@ -1,4 +1,5 @@
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { useMemo, useState } from "react";
+import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 
 import type { InstalledMiniApp } from "../storage/database";
 import { MiniAppIcon } from "./HostIcon";
@@ -6,6 +7,7 @@ import { libraryItemAccessibilityLabel } from "./library-item-accessibility.ts";
 import { StatusBadge } from "./StatusBadge";
 import { ProductHeader } from "./ProductHeader";
 import { ScreenScrollView } from "./ScreenScrollView";
+import { filterLibraryApps, partitionLibraryApps } from "./library-search.ts";
 import { useThemeStyles } from "./ThemeProvider";
 import { radii, spacing, type ThemeColors } from "./theme";
 
@@ -14,6 +16,7 @@ export interface MiniAppLibraryProps {
   readonly activeTimerAppIds: ReadonlySet<string>;
   readonly onCreate: () => void;
   readonly onOpen: (app: InstalledMiniApp) => void;
+  readonly onTogglePinned: (app: InstalledMiniApp, isPinned: boolean) => void;
   readonly onSettings: () => void;
 }
 
@@ -22,9 +25,13 @@ export function MiniAppLibrary({
   activeTimerAppIds,
   onCreate,
   onOpen,
+  onTogglePinned,
   onSettings,
 }: MiniAppLibraryProps) {
   const styles = useThemeStyles(createStyles);
+  const [query, setQuery] = useState("");
+  const filteredApps = useMemo(() => filterLibraryApps(apps, query), [apps, query]);
+  const groups = partitionLibraryApps(filteredApps);
 
   return (
     <ScreenScrollView contentContainerStyle={styles.content}>
@@ -44,11 +51,85 @@ export function MiniAppLibrary({
           <Text style={styles.emptyText}>Add a tool or restore one from Settings.</Text>
         </View>
       ) : (
-        <View style={styles.list}>
-          {apps.map((app) => (
+        <>
+          <View style={styles.searchBox}>
+            <TextInput
+              accessibilityLabel="Search tools by name or description"
+              autoCapitalize="none"
+              autoCorrect={false}
+              onChangeText={setQuery}
+              placeholder="Search tools"
+              placeholderTextColor={styles.searchPlaceholder.color}
+              returnKeyType="search"
+              style={styles.searchInput}
+              value={query}
+            />
+            {query.length === 0 ? null : (
+              <Pressable
+                accessibilityLabel="Clear tool search"
+                accessibilityRole="button"
+                onPress={() => setQuery("")}
+                style={styles.clearSearch}
+              >
+                <Text style={styles.clearSearchText}>Clear</Text>
+              </Pressable>
+            )}
+          </View>
+          {filteredApps.length === 0 ? (
+            <View style={styles.emptyCard}>
+              <Text style={styles.emptyTitle}>No matching tools</Text>
+              <Text style={styles.emptyText}>Try another name or description.</Text>
+            </View>
+          ) : (
+            <View style={styles.sections}>
+              {groups.pinned.length === 0 ? null : (
+                <LibrarySection
+                  activeTimerAppIds={activeTimerAppIds}
+                  apps={groups.pinned}
+                  onOpen={onOpen}
+                  onTogglePinned={onTogglePinned}
+                  title="Pinned"
+                />
+              )}
+              {groups.other.length === 0 ? null : (
+                <LibrarySection
+                  activeTimerAppIds={activeTimerAppIds}
+                  apps={groups.other}
+                  onOpen={onOpen}
+                  onTogglePinned={onTogglePinned}
+                  title={groups.pinned.length > 0 ? "All tools" : undefined}
+                />
+              )}
+            </View>
+          )}
+        </>
+      )}
+    </ScreenScrollView>
+  );
+}
+
+function LibrarySection({
+  activeTimerAppIds,
+  apps,
+  onOpen,
+  onTogglePinned,
+  title,
+}: {
+  readonly activeTimerAppIds: ReadonlySet<string>;
+  readonly apps: readonly InstalledMiniApp[];
+  readonly onOpen: (app: InstalledMiniApp) => void;
+  readonly onTogglePinned: (app: InstalledMiniApp, isPinned: boolean) => void;
+  readonly title?: string | undefined;
+}) {
+  const styles = useThemeStyles(createStyles);
+  return (
+    <View style={styles.section}>
+      {title === undefined ? null : <Text style={styles.sectionTitle}>{title}</Text>}
+      <View style={styles.list}>
+        {apps.map((app) => (
+          <View key={app.id} style={styles.card}>
             <Pressable
               accessibilityRole="button"
-              key={app.id}
               onPress={() => onOpen(app)}
               accessibilityLabel={libraryItemAccessibilityLabel(
                 app.name,
@@ -56,7 +137,7 @@ export function MiniAppLibrary({
                 activeTimerAppIds.has(app.id),
               )}
               accessibilityHint="Opens this tool"
-              style={({ pressed }) => [styles.card, pressed ? styles.cardPressed : null]}
+              style={({ pressed }) => [styles.cardMain, pressed ? styles.cardPressed : null]}
             >
               <MiniAppIcon icon={app.icon} />
               <View style={styles.cardCopy}>
@@ -68,25 +149,29 @@ export function MiniAppLibrary({
                   <StatusBadge label="Timer running" tone="positive" />
                 ) : null}
               </View>
-              <Text
-                accessibilityElementsHidden
-                importantForAccessibility="no"
-                style={styles.chevron}
-              >
-                ›
+            </Pressable>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={app.isPinned ? `Unpin ${app.name}` : `Pin ${app.name}`}
+              accessibilityState={{ selected: app.isPinned }}
+              onPress={() => onTogglePinned(app, !app.isPinned)}
+              style={({ pressed }) => [styles.pinButton, pressed ? styles.cardPressed : null]}
+            >
+              <Text style={[styles.pinText, app.isPinned ? styles.pinTextActive : null]}>
+                {app.isPinned ? "Pinned" : "Pin"}
               </Text>
             </Pressable>
-          ))}
-        </View>
-      )}
-    </ScreenScrollView>
+          </View>
+        ))}
+      </View>
+    </View>
   );
 }
 
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
     content: {
-      gap: spacing.section,
+      gap: spacing.compact,
       padding: spacing.screen,
       paddingBottom: 48,
     },
@@ -128,7 +213,7 @@ function createStyles(colors: ThemeColors) {
       textAlign: "center",
     },
     list: {
-      gap: spacing.item,
+      gap: spacing.compact,
     },
     card: {
       alignItems: "center",
@@ -137,30 +222,96 @@ function createStyles(colors: ThemeColors) {
       borderRadius: radii.card,
       borderWidth: 1,
       flexDirection: "row",
-      gap: 16,
-      minHeight: 82,
-      padding: 18,
+      gap: spacing.compact,
+      minHeight: 64,
+      padding: 10,
+    },
+    cardMain: {
+      alignItems: "center",
+      borderRadius: radii.card,
+      flex: 1,
+      flexDirection: "row",
+      gap: spacing.compact,
+      minHeight: 48,
+      minWidth: 0,
     },
     cardPressed: {
       backgroundColor: colors.surfaceMuted,
     },
     cardCopy: {
       flex: 1,
-      gap: 5,
+      gap: 3,
+      minWidth: 0,
     },
     cardTitle: {
       color: colors.text,
-      fontSize: 18,
+      fontSize: 16,
       fontWeight: "800",
     },
     cardDescription: {
       color: colors.textMuted,
-      fontSize: 14,
-      lineHeight: 20,
+      fontSize: 13,
+      lineHeight: 18,
     },
-    chevron: {
+    searchBox: {
+      alignItems: "center",
+      backgroundColor: colors.surface,
+      borderColor: colors.border,
+      borderRadius: radii.card,
+      borderWidth: 1,
+      flexDirection: "row",
+      minHeight: 52,
+      paddingHorizontal: spacing.control,
+    },
+    searchInput: {
+      color: colors.text,
+      flex: 1,
+      fontSize: 16,
+      minHeight: 48,
+      minWidth: 0,
+      paddingVertical: 8,
+    },
+    searchPlaceholder: {
       color: colors.textMuted,
-      fontSize: 28,
+    },
+    clearSearch: {
+      alignItems: "center",
+      justifyContent: "center",
+      minHeight: 48,
+      minWidth: 48,
+      paddingHorizontal: 8,
+    },
+    clearSearchText: {
+      color: colors.brand,
+      fontSize: 14,
+      fontWeight: "700",
+    },
+    pinButton: {
+      alignItems: "center",
+      borderRadius: radii.pill,
+      justifyContent: "center",
+      minHeight: 48,
+      minWidth: 48,
+      paddingHorizontal: 8,
+    },
+    pinText: {
+      color: colors.textMuted,
+      fontSize: 12,
+      fontWeight: "700",
+    },
+    pinTextActive: {
+      color: colors.brand,
+    },
+    sections: {
+      gap: spacing.section,
+    },
+    section: {
+      gap: spacing.compact,
+    },
+    sectionTitle: {
+      color: colors.textMuted,
+      fontSize: 14,
+      fontWeight: "800",
     },
   });
 }

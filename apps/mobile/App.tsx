@@ -35,6 +35,7 @@ import {
   listInstalledMiniApps,
   rollbackInstalledMiniApp,
   seedBundledMiniAppsOnce,
+  setMiniAppPinned,
   type InstalledMiniApp,
 } from "./src/storage/database";
 import { stringifyHostBackup } from "./src/storage/host-backup";
@@ -335,6 +336,22 @@ export default function App() {
         onCreate={() => setRoute({ name: "editor", mode: "create", appId: null })}
         onOpen={(app) => setRoute({ name: "run", appId: app.id })}
         onSettings={() => setRoute({ name: "settings" })}
+        onTogglePinned={(app, isPinned) => {
+          void setMiniAppPinned(app.id, isPinned)
+            .then(() => {
+              setApps((current) =>
+                current.map((installed) =>
+                  installed.id === app.id ? { ...installed, isPinned } : installed,
+                ),
+              );
+            })
+            .catch((caught: unknown) => {
+              Alert.alert(
+                "Pin update failed",
+                caught instanceof Error ? caught.message : String(caught),
+              );
+            });
+        }}
       />
     );
   } else if (route.name === "settings") {

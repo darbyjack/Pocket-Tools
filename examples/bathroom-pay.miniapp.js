@@ -50,7 +50,7 @@ export default defineMiniApp({
     name: "Bathroom Pay",
     description: "Track bathroom-trip time and its gross pay equivalent.",
     icon: "timer",
-    sdkVersion: "1.1",
+    sdkVersion: "1.2",
   },
 
   settings: {
@@ -119,6 +119,7 @@ export default defineMiniApp({
                 label: "Gross earnings equivalent",
                 value: 0,
                 format: "money",
+                emphasis: "prominent",
                 ...(activeTrip === null
                   ? {}
                   : {
@@ -131,6 +132,8 @@ export default defineMiniApp({
               ui.button({
                 label: activeTrip === null ? "Start trip" : "End trip",
                 action: activeTrip === null ? "startTrip" : "endTrip",
+                tone: activeTrip === null ? "primary" : "secondary",
+                active: activeTrip !== null,
               }),
             ],
           }),
@@ -212,8 +215,12 @@ export default defineMiniApp({
               ui.select({ setting: "payType" }),
               ui.numberInput({ setting: "hourlyRate" }),
               ui.numberInput({ setting: "annualSalary" }),
-              ui.numberInput({ setting: "hoursPerWeek" }),
-              ui.numberInput({ setting: "weeksPerYear" }),
+              ui.row({
+                children: [
+                  ui.numberInput({ setting: "hoursPerWeek", step: 1 }),
+                  ui.numberInput({ setting: "weeksPerYear", step: 1 }),
+                ],
+              }),
             ],
           }),
         ],

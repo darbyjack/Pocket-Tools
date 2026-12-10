@@ -11,6 +11,11 @@ import {
 } from "./runtime/quickjs";
 import { validateSdkPageNode } from "./runtime/sdk12-multiline-ui";
 import {
+  inputPerformanceNow,
+  startInputPerformanceTrace,
+  type InputPerformanceTrace,
+} from "./runtime/input-performance";
+import {
   createSettingUpdateQueue,
   type SettingChangeOptions,
   type SettingUpdateQueue,
@@ -72,6 +77,7 @@ export function useMiniApp(
   const interactionRevision = useRef(0);
   const screenHistory = useRef<readonly ScreenLocation[]>([]);
   const settingUpdateQueueRef = useRef<SettingUpdateQueue | null>(null);
+  const pendingInputPerformanceCommit = useRef<InputPerformanceTrace | null>(null);
   if (settingUpdateQueueRef.current === null) {
     settingUpdateQueueRef.current = createSettingUpdateQueue();
   }
@@ -91,21 +97,26 @@ export function useMiniApp(
       currentInspection: MiniAppInspection,
       targetScreen: string,
       targetInput?: SerializableValue,
+      performanceTrace?: InputPerformanceTrace,
     ): Promise<RenderedMiniApp> => {
       if (source === null) throw new Error("No mini-app script is selected.");
       if (!currentInspection.screens.includes(targetScreen)) {
         throw new Error(`UNKNOWN_SCREEN: ${targetScreen}`);
       }
 
+      const snapshotStartedAt = inputPerformanceNow();
       const baseSnapshot = await loadRuntimeSnapshot(
         currentInspection,
         storageIdFor(currentInspection),
         "render",
         { screen: targetScreen },
       );
+      performanceTrace?.setSqliteMs(inputPerformanceNow() - snapshotStartedAt);
       const nextSnapshot: RuntimeSnapshot =
         targetInput === undefined ? baseSnapshot : { ...baseSnapshot, screenInput: targetInput };
+      const quickJsStartedAt = inputPerformanceNow();
       const response = await renderMiniApp(source, nextSnapshot);
+      performanceTrace?.setQuickJsMs(inputPerformanceNow() - quickJsStartedAt);
       if (response.value.page === undefined) {
         throw new Error("QuickJS did not return a page.");
       }
@@ -123,6 +134,13 @@ export function useMiniApp(
     if (snapshot === null) return;
     settingUpdateQueue.seed(snapshot.settings);
   }, [settingUpdateQueue, snapshot]);
+
+  useLayoutEffect(() => {
+    const trace = pendingInputPerformanceCommit.current;
+    if (trace === null) return;
+    pendingInputPerformanceCommit.current = null;
+    trace.commit();
+  }, [page, snapshot]);
 
   useEffect(() => {
     if (pendingFeedback === null) return;
@@ -334,15 +352,26 @@ export function useMiniApp(
       setPendingFeedback(null);
 
       try {
+        const performanceTrace = startInputPerformanceTrace();
         await settingUpdateQueue.schedule(
           name,
           value,
           {
-            persist: () => setSetting(inspection, storageIdFor(inspection), name, value),
+            persist: async () => {
+              performanceTrace.markDebounce();
+              const startedAt = inputPerformanceNow();
+              try {
+                await setSetting(inspection, storageIdFor(inspection), name, value);
+              } finally {
+                performanceTrace.setSqliteMs(inputPerformanceNow() - startedAt);
+              }
+            },
             render: async (isLatest) => {
               if (!isCurrent() || !isLatest()) return false;
-              const rendered = await render(inspection, screen, screenInput);
+              const rendered = await render(inspection, screen, screenInput, performanceTrace);
               if (!isCurrent() || !isLatest()) return false;
+              performanceTrace.markRenderComplete();
+              pendingInputPerformanceCommit.current = performanceTrace;
               setSnapshot(rendered.snapshot);
               setPage(rendered.page);
               return true;

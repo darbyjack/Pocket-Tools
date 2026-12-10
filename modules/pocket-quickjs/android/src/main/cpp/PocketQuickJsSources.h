@@ -79,7 +79,9 @@ inline constexpr char kRunner[] = R"POCKET_JS(
   const datePattern = /^(\d{4})-(\d{2})-(\d{2})$/;
   const dateTimePattern = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})\.(\d{3})Z$/;
   const systemFields = new Set(["id", "createdAt", "updatedAt"]);
-  const actionKeys = ["label", "action", "input", "intent", "disabled", "confirmation"];
+  const actionKeys = [
+    "label", "action", "input", "intent", "disabled", "confirmation", "tone", "active",
+  ];
 
   const isLeapYear = (year) => year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
   const daysInMonth = (year, month) => {
@@ -701,6 +703,23 @@ inline constexpr char kRunner[] = R"POCKET_JS(
     }
     if (control.disabled !== undefined && typeof control.disabled !== "boolean") {
       fail("INVALID_UI_TREE", `${path}.disabled must be a boolean.`);
+    }
+    if (control.tone !== undefined || control.active !== undefined) {
+      if (!supportsSdk12) {
+        fail("INVALID_UI_TREE", "Action tone and active state require SDK 1.2.");
+      }
+    }
+    if (
+      control.tone !== undefined &&
+      !["primary", "secondary", "tertiary", "destructive"].includes(control.tone)
+    ) {
+      fail("INVALID_UI_TREE", `${path}.tone must be primary, secondary, tertiary, or destructive.`);
+    }
+    if (control.active !== undefined && typeof control.active !== "boolean") {
+      fail("INVALID_UI_TREE", `${path}.active must be a boolean.`);
+    }
+    if (control.tone === "destructive" && control.intent !== "destructive") {
+      fail("INVALID_UI_TREE", `${path}.tone destructive requires destructive intent.`);
     }
     if (control.confirmation !== undefined) {
       if (!isPlainObject(control.confirmation)) {
