@@ -239,8 +239,8 @@ function createStyles(colors: ThemeColors) {
       color: colors.codeText,
       fontFamily: "monospace",
       fontSize: 12,
+      height: 420,
       lineHeight: 18,
-      minHeight: 420,
       padding: 14,
     },
     buttonRow: {
