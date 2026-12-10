@@ -57,6 +57,7 @@ import { MiniAppEditor } from "./src/ui/MiniAppEditor";
 import { MiniAppLibrary } from "./src/ui/MiniAppLibrary";
 import { MiniAppManagement } from "./src/ui/MiniAppManagement";
 import { NotificationSettings } from "./src/ui/NotificationSettings";
+import { responsiveLoadingTitleStyle } from "./src/ui/responsive-loading-title";
 import { ToolNotificationSettings } from "./src/ui/ToolNotificationSettings";
 import { useTheme, useThemeStyles } from "./src/ui/ThemeProvider";
 import { radii, type ThemeColors } from "./src/ui/theme";
@@ -487,6 +488,7 @@ function createStyles(colors: ThemeColors) {
     loadingText: {
       color: colors.textMuted,
       fontSize: 15,
+      ...responsiveLoadingTitleStyle,
     },
     errorContainer: {
       padding: 18,

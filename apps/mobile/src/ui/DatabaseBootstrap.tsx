@@ -5,6 +5,7 @@ import App from "../../App";
 import { getDatabase } from "../storage/database-connection";
 import { useTheme, useThemeStyles } from "./ThemeProvider";
 import { radii, type ThemeColors } from "./theme";
+import { responsiveLoadingTitleStyle } from "./responsive-loading-title";
 
 type BootstrapState =
   | { readonly status: "loading" }
@@ -77,6 +78,7 @@ function createStyles(colors: ThemeColors) {
       fontSize: 20,
       fontWeight: "700",
       color: colors.text,
+      ...responsiveLoadingTitleStyle,
     },
     message: {
       fontSize: 15,
