@@ -37,7 +37,7 @@ test("keeps the dependency-free classifier from requiring pnpm", async () => {
 
   assert.match(
     classify,
-    /uses: actions\/setup-node@[0-9a-f]{40} # v5\n        with:\n          node-version: 24\.18\.0\n          package-manager-cache: false/u,
+    /uses: actions\/setup-node@[0-9a-f]{40} # v7.2.0\n        with:\n          node-version: 26\.14\.0\n          package-manager-cache: false/u,
   );
   assert.doesNotMatch(classify, /uses: pnpm\/action-setup/u);
 });
@@ -89,6 +89,15 @@ test("pins the production signer and GitHub-hosted Android SDK manager", async (
     release.match(/sdkmanager="\$ANDROID_HOME\/cmdline-tools\/latest\/bin\/sdkmanager"/gu)?.length,
     2,
   );
+});
+
+test("installs the published API 37.2 package in Android build workflows", async () => {
+  const { ci, release } = await workflows();
+  const buildWorkflows = `${ci}\n${release}`;
+
+  assert.doesNotMatch(buildWorkflows, /platforms;android-37(?:\s|["\\])/u);
+  assert.equal(buildWorkflows.match(/platforms;android-37\.2/gu)?.length, 3);
+  assert.equal(buildWorkflows.match(/build-tools;37\.0\.0/gu)?.length, 3);
 });
 
 test("pins the permitted external actions to immutable commits", async () => {

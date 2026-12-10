@@ -10,7 +10,7 @@ Tracking issue: #114
 - Audited `main`: `c7861770b1bb6519d0393af9b42d49bb7f281c5d`
 - Audit generated: `2026-08-07T13:14:52.589Z`
 - Git: `2.54.0.windows.1`
-- Node.js: `v24.18.0`
+- Node.js: `v26.14.0`
 - Gitleaks: `8.30.0`
 - Scanner self-test: passed; repository scan completed
 - Remote-derived refs: 56

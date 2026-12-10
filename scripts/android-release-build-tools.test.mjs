@@ -207,7 +207,7 @@ test("validates unsigned package, SDK, ABI, and native libraries", () => {
       versionName: "0.1.0",
       versionCode: 1,
       minSdk: 24,
-      compileSdk: 36,
+      compileSdk: 37,
       targetSdk: 36,
       nativeAbis: ["arm64-v8a"],
       debuggable: false,

@@ -84,7 +84,7 @@ Each build validates synchronized source inputs, runs clean prebuild, verifies r
 
 ## Android signing and inspection
 
-The Android commands require a JDK through `JAVA_HOME` or `PATH` and Android SDK Build Tools 36.0.0 through `ANDROID_SDK_ROOT` or `ANDROID_HOME`.
+The Android commands require a JDK through `JAVA_HOME` or `PATH` and Android SDK Build Tools 37.0.0 through `ANDROID_SDK_ROOT` or `ANDROID_HOME`.
 
 Inspect the resolved toolchain:
 

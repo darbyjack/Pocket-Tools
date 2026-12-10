@@ -58,10 +58,10 @@ const identity = {
 };
 
 const toolchain = {
-  node: { actual: "v24.18.0", required: ">=24.16.0" },
-  packageManager: "pnpm@11.17.0",
-  expo: "~57.0.9",
-  reactNative: "0.86.2",
+  node: { actual: "v26.14.0", required: ">=24.16.0" },
+  packageManager: "pnpm@12.28.0",
+  expo: "~58.1.2",
+  reactNative: "0.88.2",
 };
 
 test("builds deterministic final APK, inspection, and input names", () => {
@@ -121,7 +121,7 @@ test("stages and independently verifies the exact nine release assets", async ()
     );
     assert.equal(metadata.apks.length, 4);
     assert.equal(metadata.signingCertificate.sha256, CERTIFICATE_SHA256);
-    assert.equal(metadata.toolchain.androidBuildTools, "36.0.0");
+    assert.equal(metadata.toolchain.androidBuildTools, "37.0.0");
   } finally {
     await rm(fixture.root, { recursive: true, force: true });
   }
@@ -185,12 +185,12 @@ async function createFixture() {
       JSON.stringify({
         abi,
         aligned: true,
-        buildToolsVersion: "36.0.0",
+        buildToolsVersion: "37.0.0",
         byteSize: bytes.byteLength,
         filename,
         nativeLibraries: ["libc++_shared.so", "libpocketquickjs.so"],
         packageName: identity.packageName,
-        sdk: { compile: 36, min: 24, target: 36 },
+        sdk: { compile: 37, min: 24, target: 36 },
         sha256: sha256(bytes),
         signer: {
           index: 1,

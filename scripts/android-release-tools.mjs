@@ -7,7 +7,7 @@ export const TEST_SIGNING_ALIAS = "pocket-tools-test-release";
 export const TEST_SIGNING_SUBJECT = "CN=Pocket Tools Test Release";
 export const KEYSTORE_PASSWORD_ENV = "ANDROID_RELEASE_KEYSTORE_PASSWORD";
 export const KEY_PASSWORD_ENV = "ANDROID_RELEASE_KEY_PASSWORD";
-export const DEFAULT_BUILD_TOOLS_VERSION = "36.0.0";
+export const DEFAULT_BUILD_TOOLS_VERSION = "37.0.0";
 
 const BUILD_TOOLS_VERSION_PATTERN = /^(\d+)\.(\d+)\.(\d+)$/;
 const SHA256_FINGERPRINT_PATTERN = /^[0-9a-f]{64}$/;
@@ -126,6 +126,7 @@ export function parseApksignerOutput(text) {
   const normalized = normalizeOutput(text);
   const signerSubjects = new Map();
   const signerFingerprints = new Map();
+  let modernSignerIndex = 0;
 
   for (const line of normalized.split("\n")) {
     let match = /^Signer #(\d+) certificate DN: (.+)$/.exec(line);
@@ -136,6 +137,17 @@ export function parseApksignerOutput(text) {
     match = /^Signer #(\d+) certificate SHA-256 digest: ([0-9A-Fa-f:]+)$/.exec(line);
     if (match) {
       signerFingerprints.set(Number(match[1]), normalizeFingerprint(match[2]));
+      continue;
+    }
+    match = /^V\d+(?:\.\d+)? Signer: certificate DN: (.+)$/.exec(line);
+    if (match) {
+      modernSignerIndex += 1;
+      signerSubjects.set(modernSignerIndex, match[1].trim());
+      continue;
+    }
+    match = /^V\d+(?:\.\d+)? Signer: certificate SHA-256 digest: ([0-9A-Fa-f:]+)$/.exec(line);
+    if (match && modernSignerIndex > 0) {
+      signerFingerprints.set(modernSignerIndex, normalizeFingerprint(match[1]));
     }
   }
 

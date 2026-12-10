@@ -76,8 +76,8 @@ The executable template in [the authoring guide](docs/AGENT_AUTHORING.md) is syn
 Requirements:
 
 - Node.js 24.16 or newer
-- pnpm 11.17.0 through Corepack
-- Android Studio with Android SDK Platform 36 and Build Tools 36.0.0
+- pnpm 12.28.0 through Corepack
+- Android Studio with Android SDK Platform 37 and Build Tools 37.0.0
 - Android NDK 27.1.12297006
 - CMake 3.22.1
 - JDK 17
