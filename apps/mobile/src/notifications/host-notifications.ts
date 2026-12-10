@@ -18,7 +18,10 @@ import {
   type NotificationRouteTarget,
 } from "./notification-routing.ts";
 import { getDatabase } from "../storage/database-connection.ts";
-import { withSerializedTransaction } from "../storage/database-transaction-queue.ts";
+import {
+  runSerializedWrite,
+  withSerializedTransaction,
+} from "../storage/database-transaction-queue.ts";
 import {
   completeNotificationCancellation,
   listNotificationRegistryEntries,
@@ -178,11 +181,13 @@ async function persistNativeResult(
     await completeNotificationCancellation(database, result.storageId, result.notificationId);
     return;
   }
-  await database.runAsync(
-    `DELETE FROM notification_registry
+  await runSerializedWrite(() =>
+    database.runAsync(
+      `DELETE FROM notification_registry
      WHERE storage_id = ? AND notification_id = ? AND desired = 1`,
-    result.storageId,
-    result.notificationId,
+      result.storageId,
+      result.notificationId,
+    ),
   );
 }
 

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import {
+  runSerializedWrite,
   withSerializedTransaction,
   type DatabaseTransactionClient,
 } from "./database-transaction-queue.ts";
@@ -49,4 +50,51 @@ test("a failed transaction does not block later transactions", async () => {
     /transaction failed/,
   );
   await withSerializedTransaction(database, async () => {});
+});
+
+test("standalone writes wait for an active transaction and recover after failure", async () => {
+  let transactionActive = false;
+  let releaseTransaction!: () => void;
+  const transactionGate = new Promise<void>((resolve) => {
+    releaseTransaction = resolve;
+  });
+  const database: DatabaseTransactionClient = {
+    async withTransactionAsync(task) {
+      transactionActive = true;
+      try {
+        await transactionGate;
+        await task();
+      } finally {
+        transactionActive = false;
+      }
+    },
+  };
+
+  const transaction = withSerializedTransaction(database, async () => {});
+  await new Promise((resolve) => setImmediate(resolve));
+  let writeRanInsideTransaction = false;
+  const write = runSerializedWrite(async () => {
+    writeRanInsideTransaction = transactionActive;
+  });
+  releaseTransaction();
+  await Promise.all([transaction, write]);
+
+  assert.equal(writeRanInsideTransaction, false);
+
+  await assert.rejects(
+    withSerializedTransaction(
+      {
+        async withTransactionAsync() {
+          throw new Error("transaction failed");
+        },
+      },
+      async () => {},
+    ),
+    /transaction failed/,
+  );
+  let ranAfterFailure = false;
+  await runSerializedWrite(async () => {
+    ranAfterFailure = true;
+  });
+  assert.equal(ranAfterFailure, true);
 });

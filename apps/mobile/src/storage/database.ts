@@ -10,7 +10,7 @@ import type {
 } from "../model";
 import { assertRecordId, assertRecordInput, assertSettingValue } from "../runtime/sdk-validation";
 import { getDatabase } from "./database-connection";
-import { withSerializedTransaction } from "./database-transaction-queue";
+import { runSerializedWrite, withSerializedTransaction } from "./database-transaction-queue";
 import { isPreviewStorageId, PREVIEW_STORAGE_PREFIX } from "./namespaces";
 
 const BUNDLED_SEED_KEY = "bundled-mini-apps-v1";
@@ -144,19 +144,21 @@ export async function installMiniApp(
   const database = await getDatabase();
   const timestamp = new Date().toISOString();
   try {
-    await database.runAsync(
-      `INSERT INTO installed_mini_apps (
+    await runSerializedWrite(() =>
+      database.runAsync(
+        `INSERT INTO installed_mini_apps (
          app_id, name, description, icon, active_source,
          last_known_good_source, installed_at, updated_at
        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-      appId,
-      inspection.manifest.name,
-      inspection.manifest.description ?? null,
-      inspection.manifest.icon ?? null,
-      source,
-      source,
-      timestamp,
-      timestamp,
+        appId,
+        inspection.manifest.name,
+        inspection.manifest.description ?? null,
+        inspection.manifest.icon ?? null,
+        source,
+        source,
+        timestamp,
+        timestamp,
+      ),
     );
   } catch (cause) {
     if ((await getInstalledMiniApp(appId)) !== null) {
@@ -193,18 +195,20 @@ export async function updateInstalledMiniApp(
   }
 
   const database = await getDatabase();
-  const result = await database.runAsync(
-    `UPDATE installed_mini_apps
+  const result = await runSerializedWrite(() =>
+    database.runAsync(
+      `UPDATE installed_mini_apps
      SET name = ?, description = ?, icon = ?, active_source = ?,
          last_known_good_source = ?, updated_at = ?
      WHERE app_id = ?`,
-    inspection.manifest.name,
-    inspection.manifest.description ?? null,
-    inspection.manifest.icon ?? null,
-    source,
-    current.activeSource,
-    new Date().toISOString(),
-    appId,
+      inspection.manifest.name,
+      inspection.manifest.description ?? null,
+      inspection.manifest.icon ?? null,
+      source,
+      current.activeSource,
+      new Date().toISOString(),
+      appId,
+    ),
   );
   if (result.changes !== 1) {
     throw new Error(`INSTALLATION_FAILED: ${appId} is not installed.`);
@@ -231,18 +235,20 @@ export async function rollbackInstalledMiniApp(
   }
 
   const database = await getDatabase();
-  const result = await database.runAsync(
-    `UPDATE installed_mini_apps
+  const result = await runSerializedWrite(() =>
+    database.runAsync(
+      `UPDATE installed_mini_apps
      SET name = ?, description = ?, icon = ?,
          active_source = ?, last_known_good_source = ?, updated_at = ?
      WHERE app_id = ?`,
-    inspection.manifest.name,
-    inspection.manifest.description ?? null,
-    inspection.manifest.icon ?? null,
-    current.lastKnownGoodSource,
-    current.activeSource,
-    new Date().toISOString(),
-    appId,
+      inspection.manifest.name,
+      inspection.manifest.description ?? null,
+      inspection.manifest.icon ?? null,
+      current.lastKnownGoodSource,
+      current.activeSource,
+      new Date().toISOString(),
+      appId,
+    ),
   );
   if (result.changes !== 1) {
     throw new Error(`INSTALLATION_FAILED: ${appId} is not installed.`);
@@ -345,13 +351,15 @@ export async function setSetting(
   assertSettingValue(definition, value, `settings.${name}`, inspection.manifest.sdkVersion);
 
   const database = await getDatabase();
-  await database.runAsync(
-    `INSERT INTO settings (app_id, name, value_json)
+  await runSerializedWrite(() =>
+    database.runAsync(
+      `INSERT INTO settings (app_id, name, value_json)
      VALUES (?, ?, ?)
      ON CONFLICT(app_id, name) DO UPDATE SET value_json = excluded.value_json`,
-    storageId,
-    name,
-    JSON.stringify(value),
+      storageId,
+      name,
+      JSON.stringify(value),
+    ),
   );
 }
 

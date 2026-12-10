@@ -1,6 +1,7 @@
 import type * as SQLite from "expo-sqlite";
 
 import type { MiniAppInspection, NotificationRequest, RuntimeOperation } from "../model.ts";
+import { runSerializedWrite } from "./database-transaction-queue.ts";
 import {
   assertNotificationId,
   normalizeNotificationRequest,
@@ -280,14 +281,16 @@ export async function markNotificationScheduled(
   platformId: string,
   reconciledAt = new Date().toISOString(),
 ): Promise<void> {
-  const result = await database.runAsync(
-    `UPDATE notification_registry
+  const result = await runSerializedWrite(() =>
+    database.runAsync(
+      `UPDATE notification_registry
      SET platform_id = ?, status = 'scheduled', last_error = NULL, reconciled_at = ?
      WHERE storage_id = ? AND notification_id = ? AND desired = 1`,
-    platformId,
-    reconciledAt,
-    storageId,
-    notificationId,
+      platformId,
+      reconciledAt,
+      storageId,
+      notificationId,
+    ),
   );
   if (result.changes !== 1) {
     throw missingRegistryRow(storageId, notificationId, "desired schedule");
@@ -302,15 +305,17 @@ export async function markNotificationReconciliationProblem(
   message: string,
   reconciledAt = new Date().toISOString(),
 ): Promise<void> {
-  const result = await database.runAsync(
-    `UPDATE notification_registry
+  const result = await runSerializedWrite(() =>
+    database.runAsync(
+      `UPDATE notification_registry
      SET status = ?, last_error = ?, reconciled_at = ?
      WHERE storage_id = ? AND notification_id = ?`,
-    status,
-    message,
-    reconciledAt,
-    storageId,
-    notificationId,
+      status,
+      message,
+      reconciledAt,
+      storageId,
+      notificationId,
+    ),
   );
   if (result.changes !== 1) {
     throw missingRegistryRow(storageId, notificationId, "registry row");
@@ -322,11 +327,13 @@ export async function completeNotificationCancellation(
   storageId: string,
   notificationId: string,
 ): Promise<void> {
-  await database.runAsync(
-    `DELETE FROM notification_registry
+  await runSerializedWrite(() =>
+    database.runAsync(
+      `DELETE FROM notification_registry
      WHERE storage_id = ? AND notification_id = ? AND desired = 0`,
-    storageId,
-    notificationId,
+      storageId,
+      notificationId,
+    ),
   );
 }
 

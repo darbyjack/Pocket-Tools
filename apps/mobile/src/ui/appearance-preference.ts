@@ -1,3 +1,5 @@
+import { runSerializedWrite } from "../storage/database-transaction-queue.ts";
+
 export type AppearanceMode = "system" | "light" | "dark";
 
 export interface AppearancePreferenceDatabase {
@@ -25,10 +27,12 @@ export async function writeAppearanceMode(
   database: AppearancePreferenceDatabase,
   mode: AppearanceMode,
 ): Promise<void> {
-  await database.runAsync(
-    `INSERT INTO app_metadata (key, value) VALUES (?, ?)
+  await runSerializedWrite(() =>
+    database.runAsync(
+      `INSERT INTO app_metadata (key, value) VALUES (?, ?)
      ON CONFLICT(key) DO UPDATE SET value = excluded.value`,
-    APPEARANCE_KEY,
-    mode,
+      APPEARANCE_KEY,
+      mode,
+    ),
   );
 }
