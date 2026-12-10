@@ -21,6 +21,7 @@ const styles = StyleSheet.create({
   container: {
     alignItems: "center",
     flexDirection: "row",
+    flexWrap: "wrap",
     gap: 12,
   },
   logo: {
@@ -30,8 +31,10 @@ const styles = StyleSheet.create({
   },
   title: {
     color: colors.text,
+    flex: 1,
     flexShrink: 1,
     fontSize: 28,
     fontWeight: "800",
+    minWidth: 160,
   },
 });

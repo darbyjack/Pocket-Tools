@@ -3,6 +3,7 @@ import test from "node:test";
 
 import {
   formatNumberInputValue,
+  parseCompleteNumberInputDraft,
   normalizeNumberInputValue,
   parseNumberInputDraft,
   stepNumberInputValue,
@@ -23,6 +24,21 @@ test("parses, rounds, and constrains committed drafts", () => {
   assert.equal(parseNumberInputDraft("15", { max: 10 }), 10);
   assert.equal(parseNumberInputDraft(""), undefined);
   assert.equal(parseNumberInputDraft("not-a-number"), undefined);
+});
+
+test("keeps incomplete decimal drafts local until they form a complete bounded number", () => {
+  assert.equal(parseCompleteNumberInputDraft(""), undefined);
+  assert.equal(parseCompleteNumberInputDraft("-"), undefined);
+  assert.equal(parseCompleteNumberInputDraft("."), undefined);
+  assert.equal(parseCompleteNumberInputDraft("-."), undefined);
+  assert.equal(parseCompleteNumberInputDraft("12."), undefined);
+  assert.equal(parseCompleteNumberInputDraft("1."), undefined);
+  assert.equal(parseCompleteNumberInputDraft("1.2"), 1.2);
+  assert.equal(parseCompleteNumberInputDraft("12.30"), 12.3);
+  assert.equal(parseCompleteNumberInputDraft("-.25"), -0.25);
+  assert.equal(parseCompleteNumberInputDraft("12.345", { decimalPlaces: 2 }), 12.35);
+  assert.equal(parseCompleteNumberInputDraft("12", { min: 13 }), undefined);
+  assert.equal(parseCompleteNumberInputDraft("12", { max: 11 }), undefined);
 });
 
 test("applies decimal steps without floating-point display noise", () => {

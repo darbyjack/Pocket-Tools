@@ -35,6 +35,25 @@ export function parseNumberInputDraft(
   return normalizeNumberInputValue(parsed, options);
 }
 
+export function parseCompleteNumberInputDraft(
+  draft: string,
+  options: NumberInputNormalizationOptions = {},
+): number | undefined {
+  const trimmed = draft.trim();
+  if (trimmed.length === 0 || !/^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/u.test(trimmed)) {
+    return undefined;
+  }
+
+  const parsed = parseNumberInputDraft(
+    trimmed,
+    options.decimalPlaces === undefined ? {} : { decimalPlaces: options.decimalPlaces },
+  );
+  if (parsed === undefined) return undefined;
+  if (options.min !== undefined && parsed < options.min) return undefined;
+  if (options.max !== undefined && parsed > options.max) return undefined;
+  return parsed;
+}
+
 export function stepNumberInputValue(
   value: number,
   direction: -1 | 1,

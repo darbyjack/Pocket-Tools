@@ -10,6 +10,7 @@ import {
 } from "../storage/backup";
 import { getMiniAppRestoreConflict, restoreMiniAppBackup } from "../storage/backup-storage";
 import type { InstalledMiniApp } from "../storage/database";
+import { ClipboardPasteButton } from "./ClipboardPasteButton";
 import { ErrorNotice } from "./ErrorNotice";
 import { ScreenScrollView } from "./ScreenScrollView";
 import { colors, radii, spacing } from "./theme";
@@ -137,6 +138,14 @@ export function MiniAppBackupEditor({ onCancel, onRestored }: MiniAppBackupEdito
         value={source}
       />
 
+      <ClipboardPasteButton
+        onError={setError}
+        onPaste={(text) => {
+          invalidateSource(text);
+          setMessage("Backup pasted. Check it before restoring.");
+        }}
+      />
+
       <View style={styles.buttonRow}>
         <ActionButton
           disabled={busy || source.length === 0}
@@ -225,6 +234,8 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     borderRadius: radii.button,
     borderWidth: 1,
+    minHeight: 48,
+    justifyContent: "center",
     paddingHorizontal: 13,
     paddingVertical: 9,
   },
@@ -255,6 +266,8 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     borderRadius: radii.button,
     borderWidth: 1,
+    minHeight: 48,
+    justifyContent: "center",
     paddingHorizontal: 14,
     paddingVertical: 10,
   },

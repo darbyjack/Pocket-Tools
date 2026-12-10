@@ -11,6 +11,7 @@ import {
 } from "../notifications/host-notifications.ts";
 import { ErrorNotice } from "./ErrorNotice.tsx";
 import { ScreenScrollView } from "./ScreenScrollView.tsx";
+import { StatusBadge } from "./StatusBadge.tsx";
 import { colors, radii, spacing } from "./theme.ts";
 
 export interface NotificationSettingsProps {
@@ -81,14 +82,20 @@ export function NotificationSettings({ onBack }: NotificationSettingsProps) {
       {status === null ? null : (
         <>
           <View style={styles.card}>
-            <StatusRow label="Permission" value={permissionLabel(status)} />
+            <StatusRow
+              label="Permission"
+              value={permissionLabel(status)}
+              tone={status.permission === "granted" ? "positive" : "negative"}
+            />
             <StatusRow
               label="Reminders channel"
               value={status.notificationsEnabled ? "Enabled" : "Blocked"}
+              tone={status.notificationsEnabled ? "positive" : "negative"}
             />
             <StatusRow
               label="Exact reminders"
               value={status.exactAlarmAccess ? "Allowed" : "Access needed"}
+              tone={status.exactAlarmAccess ? "positive" : "warning"}
             />
           </View>
 
@@ -145,11 +152,23 @@ export function NotificationSettings({ onBack }: NotificationSettingsProps) {
   );
 }
 
-function StatusRow({ label, value }: { readonly label: string; readonly value: string }) {
+function StatusRow({
+  label,
+  value,
+  tone,
+}: {
+  readonly label: string;
+  readonly value: string;
+  readonly tone?: "positive" | "warning" | "negative";
+}) {
   return (
     <View style={styles.statusRow}>
       <Text style={styles.statusLabel}>{label}</Text>
-      <Text style={styles.statusValue}>{value}</Text>
+      {tone === undefined ? (
+        <Text style={styles.statusValue}>{value}</Text>
+      ) : (
+        <StatusBadge label={value} tone={tone} />
+      )}
     </View>
   );
 }
@@ -206,6 +225,7 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     borderRadius: radii.button,
     borderWidth: 1,
+    minHeight: 48,
     paddingHorizontal: 13,
     paddingVertical: 9,
   },
@@ -264,6 +284,8 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     borderRadius: radii.button,
     borderWidth: 1,
+    justifyContent: "center",
+    minHeight: 48,
     paddingHorizontal: 14,
     paddingVertical: 10,
   },

@@ -6,6 +6,9 @@ const MONEY_FORMATTER = new Intl.NumberFormat("en-US", {
   maximumFractionDigits: 2,
 });
 
+export const moneyCurrencySymbol =
+  MONEY_FORMATTER.formatToParts(0).find((part) => part.type === "currency")?.value ?? "USD";
+
 const NUMBER_FORMATTER = new Intl.NumberFormat("en-US");
 
 const DATE_TIME_FORMATTER = new Intl.DateTimeFormat("en-US", {

@@ -1,9 +1,11 @@
+import { useCallback, useRef, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import type { SerializableValue } from "../model";
 import type { InstalledMiniApp } from "../storage/database";
 import { MiniAppRuntimePanel } from "./MiniAppRuntimePanel";
 import { ScreenScrollView } from "./ScreenScrollView";
+import { shouldShowRunnerTitle } from "./runner-title.ts";
 import { colors, radii, spacing } from "./theme";
 
 export interface InstalledMiniAppRunnerProps {
@@ -21,6 +23,26 @@ export function InstalledMiniAppRunner({
   onBack,
   onManage,
 }: InstalledMiniAppRunnerProps) {
+  const [pageTitle, setPageTitle] = useState<string | null>(null);
+  const [canGoBack, setCanGoBack] = useState(false);
+  const backInTool = useRef<() => Promise<void>>(async () => undefined);
+  const flushPendingSettingUpdates = useRef<() => Promise<void>>(async () => undefined);
+  const onNavigationStateChange = useCallback(
+    (canReturn: boolean, goBack: () => Promise<void>, flush: () => Promise<void>) => {
+      setCanGoBack(canReturn);
+      backInTool.current = goBack;
+      flushPendingSettingUpdates.current = flush;
+    },
+    [],
+  );
+
+  const leaveTool = useCallback((action: () => void) => {
+    void (async () => {
+      await flushPendingSettingUpdates.current();
+      action();
+    })().catch(() => undefined);
+  }, []);
+
   return (
     <ScreenScrollView
       contentContainerStyle={styles.content}
@@ -29,13 +51,25 @@ export function InstalledMiniAppRunner({
       nestedScrollEnabled
     >
       <View style={styles.toolbar}>
-        <Pressable accessibilityRole="button" onPress={onBack} style={styles.toolbarButton}>
-          <Text style={styles.toolbarButtonText}>Back</Text>
+        <Pressable
+          accessibilityLabel={canGoBack ? "Back to previous tool screen" : "Back to tools"}
+          accessibilityRole="button"
+          onPress={() => {
+            if (canGoBack) void backInTool.current();
+            else leaveTool(onBack);
+          }}
+          style={styles.toolbarButton}
+        >
+          <Text style={styles.toolbarButtonText}>{canGoBack ? "Previous" : "Back"}</Text>
         </Pressable>
-        <Text numberOfLines={1} style={styles.title}>
-          {app.name}
-        </Text>
-        <Pressable accessibilityRole="button" onPress={onManage} style={styles.toolbarButton}>
+        {shouldShowRunnerTitle(app.name, pageTitle) ? (
+          <Text style={styles.title}>{app.name}</Text>
+        ) : null}
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => leaveTool(onManage)}
+          style={styles.toolbarButton}
+        >
           <Text style={styles.toolbarButtonText}>Manage</Text>
         </Pressable>
       </View>
@@ -43,6 +77,9 @@ export function InstalledMiniAppRunner({
       <MiniAppRuntimePanel
         initialScreen={initialScreen}
         {...(initialScreenInput === undefined ? {} : { initialScreenInput })}
+        onBack={onBack}
+        onNavigationStateChange={onNavigationStateChange}
+        onPageTitleChange={setPageTitle}
         source={app.activeSource}
         storageId={app.id}
       />
@@ -59,11 +96,15 @@ const styles = StyleSheet.create({
   toolbar: {
     alignItems: "center",
     flexDirection: "row",
+    flexWrap: "wrap",
     gap: 12,
   },
   title: {
     color: colors.text,
-    flex: 1,
+    flexBasis: 120,
+    flexGrow: 1,
+    flexShrink: 1,
+    minHeight: 48,
     fontSize: 20,
     fontWeight: "800",
     textAlign: "center",
@@ -73,7 +114,9 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     borderRadius: radii.button,
     borderWidth: 1,
-    minWidth: 70,
+    justifyContent: "center",
+    minHeight: 48,
+    minWidth: 74,
     paddingHorizontal: 12,
     paddingVertical: 9,
   },
