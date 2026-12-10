@@ -10,6 +10,7 @@ import type {
 } from "../model";
 import { assertRecordId, assertRecordInput, assertSettingValue } from "../runtime/sdk-validation";
 import { getDatabase } from "./database-connection";
+import { withSerializedTransaction } from "./database-transaction-queue";
 import { isPreviewStorageId, PREVIEW_STORAGE_PREFIX } from "./namespaces";
 
 const BUNDLED_SEED_KEY = "bundled-mini-apps-v1";
@@ -60,7 +61,7 @@ export interface BundledMiniAppSeed {
 
 export async function initializeDatabase(): Promise<void> {
   const database = await getDatabase();
-  await database.withTransactionAsync(async () => {
+  await withSerializedTransaction(database, async () => {
     await database.runAsync(
       "DELETE FROM settings WHERE app_id GLOB ?",
       `${PREVIEW_STORAGE_PREFIX}*`,
@@ -75,7 +76,7 @@ export async function initializeDatabase(): Promise<void> {
 
 export async function seedBundledMiniAppsOnce(seeds: readonly BundledMiniAppSeed[]): Promise<void> {
   const database = await getDatabase();
-  await database.withTransactionAsync(async () => {
+  await withSerializedTransaction(database, async () => {
     const completed = await database.getFirstAsync<{ readonly value: string }>(
       "SELECT value FROM app_metadata WHERE key = ?",
       BUNDLED_SEED_KEY,
@@ -256,7 +257,7 @@ export async function rollbackInstalledMiniApp(
 
 export async function deleteInstalledMiniApp(appId: string, deleteData: boolean): Promise<void> {
   const database = await getDatabase();
-  await database.withTransactionAsync(async () => {
+  await withSerializedTransaction(database, async () => {
     await database.runAsync("DELETE FROM installed_mini_apps WHERE app_id = ?", appId);
     if (deleteData) await clearAppDataInTransaction(database, appId);
   });
@@ -271,7 +272,7 @@ export async function preparePreviewStorage(
   }
 
   const database = await getDatabase();
-  await database.withTransactionAsync(async () => {
+  await withSerializedTransaction(database, async () => {
     await clearAppDataInTransaction(database, previewStorageId);
     if (sourceStorageId === null) return;
 
@@ -302,7 +303,7 @@ export async function preparePreviewStorage(
 
 export async function clearAppData(storageId: string): Promise<void> {
   const database = await getDatabase();
-  await database.withTransactionAsync(async () => {
+  await withSerializedTransaction(database, async () => {
     await clearAppDataInTransaction(database, storageId);
   });
 }
@@ -312,7 +313,7 @@ export async function ensureSettingDefaults(
   storageId = inspection.manifest.id,
 ): Promise<void> {
   const database = await getDatabase();
-  await database.withTransactionAsync(async () => {
+  await withSerializedTransaction(database, async () => {
     for (const [name, definition] of Object.entries(inspection.settings)) {
       assertSettingValue(
         definition,
@@ -438,7 +439,7 @@ export async function applyRuntimeOperations(
 ): Promise<void> {
   const database = await getDatabase();
 
-  await database.withTransactionAsync(async () => {
+  await withSerializedTransaction(database, async () => {
     for (const [index, operation] of operations.entries()) {
       switch (operation.type) {
         case "insert": {

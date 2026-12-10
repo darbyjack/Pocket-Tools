@@ -18,6 +18,7 @@ import {
   type NotificationRouteTarget,
 } from "./notification-routing.ts";
 import { getDatabase } from "../storage/database-connection.ts";
+import { withSerializedTransaction } from "../storage/database-transaction-queue.ts";
 import {
   completeNotificationCancellation,
   listNotificationRegistryEntries,
@@ -83,7 +84,7 @@ export function reconcileHostNotifications(): Promise<void> {
       const entries = await listNotificationRegistryEntries(database);
       const nativeEntries = entries.map(toNativeEntry);
       const results = await reconcileNativeNotifications(nativeEntries);
-      await database.withTransactionAsync(async () => {
+      await withSerializedTransaction(database, async () => {
         for (const result of results) {
           await persistNativeResult(database, result);
         }
@@ -106,7 +107,7 @@ export async function listToolNotificationEntries(
 export async function cancelAllToolNotifications(storageId: string): Promise<void> {
   const database = await getDatabase();
   const updatedAt = new Date().toISOString();
-  await database.withTransactionAsync(async () => {
+  await withSerializedTransaction(database, async () => {
     await replaceDesiredNotificationsInTransaction(database, storageId, [], updatedAt);
   });
   await reconcileHostNotifications();

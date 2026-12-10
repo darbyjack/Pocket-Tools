@@ -7,6 +7,7 @@ import {
   assertSettingValue,
 } from "../runtime/sdk-validation.ts";
 import { getDatabase } from "./database-connection.ts";
+import { withSerializedTransaction } from "./database-transaction-queue.ts";
 import {
   applyPreparedNotificationOperation,
   prepareNotificationOperations,
@@ -47,7 +48,7 @@ export async function applySdk12RuntimeOperations(
     },
   );
 
-  await database.withTransactionAsync(async () => {
+  await withSerializedTransaction(database, async () => {
     for (const [index, operation] of operations.entries()) {
       const preparedNotification = notificationOperations.get(index);
       if (preparedNotification !== undefined) {
