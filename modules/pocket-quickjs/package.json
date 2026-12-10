@@ -11,11 +11,11 @@
   },
   "devDependencies": {
     "@types/node": "26.6.11",
+    "expo-modules-core": "~58.2.1",
     "typescript": "7.0.2"
   },
   "peerDependencies": {
     "expo": "*",
-    "expo-modules-core": "*",
     "react-native": "*"
   }
 }

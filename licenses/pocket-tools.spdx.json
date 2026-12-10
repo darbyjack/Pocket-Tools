@@ -3,7 +3,7 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "Pocket Tools 0.1.0",
-  "documentNamespace": "https://github.com/darbyjack/Pocket-Tools/sbom/0.1.0/aef0a4ab721dd47504168121989f0a73f2cb0c395a6dc26ca566906795c51131",
+  "documentNamespace": "https://github.com/darbyjack/Pocket-Tools/sbom/0.1.0/bf0a66371b8bb70a78e98521b0761463a3b36b4d6a961025d32e141f5c4622d4",
   "creationInfo": {
     "created": "1970-01-01T00:00:00.000Z",
     "creators": ["Tool: Pocket Tools deterministic license tooling"]
@@ -6260,9 +6260,9 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm-brace-expansion-5.0.9-d2b26a9ff20e",
+      "SPDXID": "SPDXRef-npm-brace-expansion-5.1.4-b416c9d4968c",
       "name": "brace-expansion",
-      "versionInfo": "5.0.9",
+      "versionInfo": "5.1.4",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "MIT",
@@ -6272,7 +6272,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/brace-expansion@5.0.9"
+          "referenceLocator": "pkg:npm/brace-expansion@5.1.4"
         }
       ]
     },
@@ -6634,9 +6634,9 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm-compression-1.8.1-c174b08b6feb",
+      "SPDXID": "SPDXRef-npm-compression-1.8.2-08839629088b",
       "name": "compression",
-      "versionInfo": "1.8.1",
+      "versionInfo": "1.8.2",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "MIT",
@@ -6646,7 +6646,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/compression@1.8.1"
+          "referenceLocator": "pkg:npm/compression@1.8.2"
         }
       ]
     },
@@ -6702,9 +6702,9 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm-cross-spawn-7.0.6-44a20a003692",
+      "SPDXID": "SPDXRef-npm-cross-spawn-7.1.2-2546f4dcde1a",
       "name": "cross-spawn",
-      "versionInfo": "7.0.6",
+      "versionInfo": "7.1.2",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "MIT",
@@ -6714,7 +6714,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/cross-spawn@7.0.6"
+          "referenceLocator": "pkg:npm/cross-spawn@7.1.2"
         }
       ]
     },
@@ -9218,9 +9218,9 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm-node-forge-1.4.0-948fd4180a57",
+      "SPDXID": "SPDXRef-npm-node-forge-1.4.4-534cb60f87a3",
       "name": "node-forge",
-      "versionInfo": "1.4.0",
+      "versionInfo": "1.4.4",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "BSD-3-Clause",
@@ -9230,7 +9230,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/node-forge@1.4.0"
+          "referenceLocator": "pkg:npm/node-forge@1.4.4"
         }
       ]
     },
@@ -10306,9 +10306,9 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm-shell-quote-1.10.0-a9954eb7d8fd",
+      "SPDXID": "SPDXRef-npm-shell-quote-1.12.0-783aa54d5d99",
       "name": "shell-quote",
-      "versionInfo": "1.10.0",
+      "versionInfo": "1.12.0",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "MIT",
@@ -10318,7 +10318,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/shell-quote@1.10.0"
+          "referenceLocator": "pkg:npm/shell-quote@1.12.0"
         }
       ]
     },
@@ -10391,9 +10391,9 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm-source-map-js-1.2.1-fe3768e62349",
+      "SPDXID": "SPDXRef-npm-source-map-js-1.3.0-2ba8d46e57eb",
       "name": "source-map-js",
-      "versionInfo": "1.2.1",
+      "versionInfo": "1.3.0",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "BSD-3-Clause",
@@ -10403,7 +10403,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/source-map-js@1.2.1"
+          "referenceLocator": "pkg:npm/source-map-js@1.3.0"
         }
       ]
     },
@@ -10714,9 +10714,9 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm-terser-5.49.0-c1253ee1f0f6",
+      "SPDXID": "SPDXRef-npm-terser-5.51.4-efb485adc05d",
       "name": "terser",
-      "versionInfo": "5.49.0",
+      "versionInfo": "5.51.4",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "BSD-2-Clause",
@@ -10726,7 +10726,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/terser@5.49.0"
+          "referenceLocator": "pkg:npm/terser@5.51.4"
         }
       ]
     },
@@ -13182,7 +13182,7 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-brace-expansion-5.0.9-d2b26a9ff20e"
+      "relatedSpdxElement": "SPDXRef-npm-brace-expansion-5.1.4-b416c9d4968c"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -13292,7 +13292,7 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-compression-1.8.1-c174b08b6feb"
+      "relatedSpdxElement": "SPDXRef-npm-compression-1.8.2-08839629088b"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -13312,7 +13312,7 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-cross-spawn-7.0.6-44a20a003692"
+      "relatedSpdxElement": "SPDXRef-npm-cross-spawn-7.1.2-2546f4dcde1a"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -14052,7 +14052,7 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-node-forge-1.4.0-948fd4180a57"
+      "relatedSpdxElement": "SPDXRef-npm-node-forge-1.4.4-534cb60f87a3"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -14372,7 +14372,7 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-shell-quote-1.10.0-a9954eb7d8fd"
+      "relatedSpdxElement": "SPDXRef-npm-shell-quote-1.12.0-783aa54d5d99"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -14397,7 +14397,7 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-source-map-js-1.2.1-fe3768e62349"
+      "relatedSpdxElement": "SPDXRef-npm-source-map-js-1.3.0-2ba8d46e57eb"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -14492,7 +14492,7 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-terser-5.49.0-c1253ee1f0f6"
+      "relatedSpdxElement": "SPDXRef-npm-terser-5.51.4-efb485adc05d"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
