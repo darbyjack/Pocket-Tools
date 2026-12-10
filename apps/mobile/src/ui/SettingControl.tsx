@@ -664,7 +664,7 @@ function createStyles(colors: ThemeColors) {
     },
     numberInput: {
       flex: 1,
-      minWidth: 0,
+      minWidth: 48,
     },
     moneyInput: {
       alignItems: "center",
