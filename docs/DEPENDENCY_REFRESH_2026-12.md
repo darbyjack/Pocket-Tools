@@ -58,7 +58,9 @@ The following transitive packages were refreshed to the compatible stable versio
 
 The workspace dependency audit found no other direct updates compatible with the Expo SDK matrix. The remaining npm updates reported by `pnpm outdated`—React 19.3.1, React Native 0.89.0, and TypeScript 7.0.2 in the mobile app—are intentionally held at Expo's verified versions above. Android Gradle, Android Gradle Plugin, Kotlin, NDK, and CMake remain on the Expo SDK 58 native template/toolchain versions; they are updated with the next Expo-supported toolchain instead of independently.
 
-GitHub Actions were checked against their upstream releases and remain pinned to immutable commits at their latest compatible stable versions. The outstanding deploy-pages, pnpm/action-setup, and Astro Dependabot updates were already superseded by the Expo SDK 58 dependency refresh commit `e9d1292`. The seven transitive upgrades above replace Dependabot PRs #133–#139 in the Phase 3 dependency commit; those PRs are closed after the replacement commit and checks are in place.
+GitHub Actions were checked against their upstream releases and remain pinned to immutable commits at their latest compatible stable versions. The outstanding deploy-pages, pnpm/action-setup, and Astro Dependabot updates were already superseded by the Expo SDK 58 dependency refresh commit `e9d1292`. The seven transitive upgrades above replace Dependabot PRs #133–#139 in Phase 3 dependency commit `5305333`; those PRs are closed after the replacement commit and checks are in place.
+
+The Android instrumentation-only dependencies use stable AndroidX Test releases: runner 1.7.0, core 1.7.0, and ext:junit 1.3.0. They are added to the generated `androidTest` configuration only, so they do not enter the application runtime dependency graph.
 
 ## Preserved public and native boundaries
 
