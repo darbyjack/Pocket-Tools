@@ -1,5 +1,5 @@
 import DateTimePicker from "@expo/ui/community/datetime-picker";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Pressable, StyleSheet, Switch, Text, TextInput, View } from "react-native";
 
 import type {
@@ -7,12 +7,14 @@ import type {
   SerializableValue,
   SettingDefinition,
 } from "../model";
+import type { SettingChangeOptions } from "../runtime/setting-update-queue.ts";
 import {
   dateStringToLocalDate,
   dateTimeStringToDate,
   localDateToDateString,
 } from "../runtime/date-values.ts";
 import type { NumberInputDecimalPlaces } from "../runtime/sdk12-number-input-model.ts";
+import { moneyCurrencySymbol } from "../runtime/display-format.ts";
 import { normalizeMultiSelectValue, selectValueKey } from "../runtime/sdk12-multiselect.ts";
 import {
   DEFAULT_MULTILINE_LINES,
@@ -21,6 +23,7 @@ import {
 } from "./multiline-input-layout.ts";
 import {
   formatNumberInputValue,
+  parseCompleteNumberInputDraft,
   parseNumberInputDraft,
   stepNumberInputValue,
 } from "./number-input-hints.ts";
@@ -36,7 +39,11 @@ interface SettingControlProps {
   readonly minLines?: MultilineLineCount;
   readonly step?: number;
   readonly decimalPlaces?: NumberInputDecimalPlaces;
-  readonly onChange: (name: string, value: SerializableValue) => Promise<void>;
+  readonly onChange: (
+    name: string,
+    value: SerializableValue,
+    options?: SettingChangeOptions,
+  ) => Promise<void>;
 }
 
 export function SettingControl({
@@ -340,7 +347,11 @@ interface TextSettingProps {
   readonly placeholder?: string;
   readonly multiline: boolean;
   readonly minLines?: MultilineLineCount;
-  readonly onChange: (name: string, value: SerializableValue) => Promise<void>;
+  readonly onChange: (
+    name: string,
+    value: SerializableValue,
+    options?: SettingChangeOptions,
+  ) => Promise<void>;
 }
 
 function TextSetting({
@@ -354,9 +365,24 @@ function TextSetting({
   onChange,
 }: TextSettingProps) {
   const [draft, setDraft] = useState(value);
-  useEffect(() => setDraft(value), [value]);
+  const [focused, setFocused] = useState(false);
+  const focusedRef = useRef(false);
+  useEffect(() => {
+    if (!focusedRef.current) setDraft(value);
+  }, [value]);
+
+  const publish = (nextDraft: string, debounce = false) => {
+    const maximum = definition.maxLength ?? 10_000;
+    const minimum = definition.minLength ?? 0;
+    if (nextDraft.length < minimum || nextDraft.length > maximum) return;
+    void onChange(name, nextDraft, debounce ? { debounce: true } : undefined).catch(
+      () => undefined,
+    );
+  };
 
   const commit = () => {
+    focusedRef.current = false;
+    setFocused(false);
     const maximum = definition.maxLength ?? 10_000;
     const constrained = draft.slice(0, maximum);
     if (constrained.length < (definition.minLength ?? 0)) {
@@ -364,7 +390,7 @@ function TextSetting({
       return;
     }
     setDraft(constrained);
-    void onChange(name, constrained);
+    publish(constrained);
   };
 
   const visibleLines = minLines ?? DEFAULT_MULTILINE_LINES;
@@ -382,13 +408,21 @@ function TextSetting({
         multiline={multiline}
         {...(multiline ? { numberOfLines: visibleLines, scrollEnabled: true } : {})}
         onBlur={commit}
-        onChangeText={setDraft}
+        onChangeText={(nextDraft) => {
+          setDraft(nextDraft);
+          publish(nextDraft, true);
+        }}
+        onFocus={() => {
+          focusedRef.current = true;
+          setFocused(true);
+        }}
         {...(multiline ? {} : { onSubmitEditing: commit })}
         {...(placeholder === undefined ? {} : { placeholder })}
         style={[
           styles.input,
           multiline ? styles.multilineInput : null,
           multiline ? { height: multilineInputHeight(visibleLines) } : null,
+          focused ? styles.inputFocused : null,
         ]}
         {...(multiline ? { textAlignVertical: "top" as const } : {})}
         value={draft}
@@ -404,7 +438,11 @@ interface NumberSettingProps {
   readonly label: string;
   readonly step?: number;
   readonly decimalPlaces?: NumberInputDecimalPlaces;
-  readonly onChange: (name: string, value: SerializableValue) => Promise<void>;
+  readonly onChange: (
+    name: string,
+    value: SerializableValue,
+    options?: SettingChangeOptions,
+  ) => Promise<void>;
 }
 
 function NumberSetting({
@@ -417,7 +455,11 @@ function NumberSetting({
   onChange,
 }: NumberSettingProps) {
   const [draft, setDraft] = useState(formatNumberInputValue(value, decimalPlaces));
-  useEffect(() => setDraft(formatNumberInputValue(value, decimalPlaces)), [decimalPlaces, value]);
+  const [focused, setFocused] = useState(false);
+  const focusedRef = useRef(false);
+  useEffect(() => {
+    if (!focusedRef.current) setDraft(formatNumberInputValue(value, decimalPlaces));
+  }, [decimalPlaces, value]);
 
   const normalizationOptions = {
     ...(definition.min === undefined ? {} : { min: definition.min }),
@@ -427,10 +469,12 @@ function NumberSetting({
 
   const publish = (nextValue: number) => {
     setDraft(formatNumberInputValue(nextValue, decimalPlaces));
-    void onChange(name, nextValue);
+    void onChange(name, nextValue).catch(() => undefined);
   };
 
   const commit = () => {
+    focusedRef.current = false;
+    setFocused(false);
     const parsed = parseNumberInputDraft(draft, normalizationOptions);
     if (parsed === undefined) {
       setDraft(formatNumberInputValue(value, decimalPlaces));
@@ -458,6 +502,35 @@ function NumberSetting({
     stepLabel === undefined
       ? "Enter a numeric value"
       : `Enter a numeric value or adjust it by ${stepLabel}`;
+  const numericInput = (
+    <TextInput
+      accessibilityHint={accessibilityHint}
+      accessibilityLabel={label}
+      inputMode={decimalPlaces === 0 ? "numeric" : "decimal"}
+      keyboardType={decimalPlaces === 0 ? "number-pad" : "decimal-pad"}
+      onBlur={commit}
+      onChangeText={(nextDraft) => {
+        setDraft(nextDraft);
+        const nextValue = parseCompleteNumberInputDraft(nextDraft, normalizationOptions);
+        if (nextValue !== undefined) {
+          void onChange(name, nextValue, { debounce: true }).catch(() => undefined);
+        }
+      }}
+      onFocus={() => {
+        focusedRef.current = true;
+        setFocused(true);
+      }}
+      onSubmitEditing={commit}
+      style={[
+        styles.input,
+        styles.numberInput,
+        styles.tabularNumbers,
+        definition.type === "money" ? styles.moneyInputText : null,
+        definition.type !== "money" && focused ? styles.inputFocused : null,
+      ]}
+      value={draft}
+    />
+  );
 
   return (
     <View style={styles.field}>
@@ -476,17 +549,16 @@ function NumberSetting({
             <Text style={styles.stepButtonText}>−</Text>
           </Pressable>
         )}
-        <TextInput
-          accessibilityHint={accessibilityHint}
-          accessibilityLabel={label}
-          inputMode={decimalPlaces === 0 ? "numeric" : "decimal"}
-          onBlur={commit}
-          onChangeText={setDraft}
-          onSubmitEditing={commit}
-          selectTextOnFocus
-          style={[styles.input, styles.numberInput]}
-          value={draft}
-        />
+        {definition.type === "money" ? (
+          <View style={[styles.moneyInput, focused ? styles.inputFocused : null]}>
+            <Text accessible={false} style={[styles.moneySymbol, styles.tabularNumbers]}>
+              {moneyCurrencySymbol}
+            </Text>
+            {numericInput}
+          </View>
+        ) : (
+          numericInput
+        )}
         {stepLabel === undefined ? null : (
           <Pressable
             accessibilityLabel={`Increase ${label} by ${stepLabel}`}
@@ -536,8 +608,12 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     color: colors.text,
     fontSize: 17,
+    minHeight: 48,
     paddingHorizontal: 14,
     paddingVertical: 12,
+  },
+  inputFocused: {
+    borderColor: colors.brand,
   },
   multilineInput: {
     lineHeight: 24,
@@ -551,6 +627,31 @@ const styles = StyleSheet.create({
     flex: 1,
     minWidth: 0,
   },
+  moneyInput: {
+    alignItems: "center",
+    backgroundColor: colors.surfaceMuted,
+    borderColor: colors.border,
+    borderRadius: radii.button,
+    borderWidth: 1,
+    flex: 1,
+    flexDirection: "row",
+    gap: 6,
+    minHeight: 48,
+    minWidth: 0,
+    paddingHorizontal: 14,
+  },
+  moneyInputText: {
+    backgroundColor: "transparent",
+    borderWidth: 0,
+    paddingHorizontal: 0,
+  },
+  moneySymbol: {
+    color: colors.textMuted,
+    fontSize: 17,
+  },
+  tabularNumbers: {
+    fontVariant: ["tabular-nums"],
+  },
   stepButton: {
     alignItems: "center",
     backgroundColor: colors.surfaceMuted,
@@ -558,6 +659,7 @@ const styles = StyleSheet.create({
     borderRadius: radii.button,
     borderWidth: 1,
     justifyContent: "center",
+    minHeight: 48,
     minWidth: 48,
     paddingHorizontal: 12,
   },
@@ -571,6 +673,7 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     borderRadius: radii.button,
     borderWidth: 1,
+    minHeight: 48,
     paddingHorizontal: 14,
     paddingVertical: 13,
   },
@@ -589,6 +692,7 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     borderRadius: radii.button,
     borderWidth: 1,
+    minHeight: 48,
     paddingHorizontal: 14,
     paddingVertical: 11,
   },
@@ -618,6 +722,7 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     borderRadius: radii.button,
     borderWidth: 1,
+    minHeight: 48,
     paddingHorizontal: 14,
     paddingVertical: 10,
   },
@@ -630,6 +735,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     backgroundColor: colors.brand,
     borderRadius: radii.button,
+    minHeight: 48,
     paddingHorizontal: 14,
     paddingVertical: 10,
   },

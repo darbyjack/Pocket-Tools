@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, BackHandler, StyleSheet, Text, View } from "react-native";
 
 import type { MiniAppInspection, SerializableValue } from "../model";
 import { useMiniApp } from "../useMiniApp";
@@ -15,6 +15,13 @@ export interface MiniAppRuntimePanelProps {
   readonly initialScreenInput?: SerializableValue;
   readonly onReady?: (inspection: MiniAppInspection) => void;
   readonly onError?: (message: string) => void;
+  readonly onPageTitleChange?: (title: string | null) => void;
+  readonly onNavigationStateChange?: (
+    canGoBack: boolean,
+    goBack: () => Promise<void>,
+    flushPendingSettingUpdates: () => Promise<void>,
+  ) => void;
+  readonly onBack?: () => void;
 }
 
 export function MiniAppRuntimePanel({
@@ -24,6 +31,9 @@ export function MiniAppRuntimePanel({
   initialScreenInput,
   onReady,
   onError,
+  onPageTitleChange,
+  onNavigationStateChange,
+  onBack,
 }: MiniAppRuntimePanelProps) {
   const {
     error,
@@ -32,9 +42,12 @@ export function MiniAppRuntimePanel({
     loading,
     page,
     snapshot,
+    canGoBack,
     dismissFeedback,
     invokeAction,
     navigate,
+    goBack,
+    flushPendingSettingUpdates,
     updateSetting,
   } = useMiniApp(source, storageId, initialScreen, initialScreenInput);
 
@@ -47,6 +60,32 @@ export function MiniAppRuntimePanel({
       onReady?.(inspection);
     }
   }, [error, inspection, loading, onError, onReady, page, snapshot]);
+
+  useEffect(() => {
+    onPageTitleChange?.(page?.title ?? null);
+  }, [onPageTitleChange, page?.title]);
+
+  useEffect(() => {
+    onNavigationStateChange?.(canGoBack, goBack, flushPendingSettingUpdates);
+  }, [canGoBack, flushPendingSettingUpdates, goBack, onNavigationStateChange]);
+
+  useEffect(() => {
+    if (source === null || (!canGoBack && onBack === undefined)) return undefined;
+    const subscription = BackHandler.addEventListener("hardwareBackPress", () => {
+      if (canGoBack) {
+        void goBack();
+        return true;
+      }
+      if (onBack !== undefined) {
+        void (async () => {
+          await flushPendingSettingUpdates();
+          onBack();
+        })().catch(() => undefined);
+      }
+      return onBack !== undefined;
+    });
+    return () => subscription.remove();
+  }, [canGoBack, flushPendingSettingUpdates, goBack, onBack, source]);
 
   if (source === null) return null;
 

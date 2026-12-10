@@ -1,9 +1,10 @@
 import { StatusBar } from "expo-status-bar";
-import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import {
   ActivityIndicator,
   Alert,
   AppState,
+  BackHandler,
   Linking,
   Pressable,
   Share,
@@ -20,7 +21,7 @@ import {
 import { DIAGNOSTIC_APP_ID_PREFIX } from "./src/diagnostics/fixtures";
 import { cleanupAbandonedLifecycleDiagnostics } from "./src/diagnostics/startup";
 import bundledMiniApps from "./src/generated/bundled-mini-apps.json";
-import type { SerializableValue } from "./src/model";
+import { routeAfterSystemBack, type AppRoute } from "./src/navigation/shell-routes";
 import {
   ensureHostNotificationInfrastructure,
   reconcileHostNotifications,
@@ -39,53 +40,57 @@ import {
 import { stringifyHostBackup } from "./src/storage/host-backup";
 import { createHostBackup } from "./src/storage/host-backup-storage";
 import { deleteInstalledMiniAppWithNotifications } from "./src/storage/notification-removal";
+import { listActiveTimerAppIds } from "./src/storage/active-timers";
 import { ErrorNotice } from "./src/ui/ErrorNotice";
 import { HostBackupEditor } from "./src/ui/HostBackupEditor";
 import { HostSettings } from "./src/ui/HostSettings";
 import { InstalledMiniAppRunner } from "./src/ui/InstalledMiniAppRunner";
 import { LifecycleDiagnostics } from "./src/ui/LifecycleDiagnostics";
 import { MiniAppBackupEditor } from "./src/ui/MiniAppBackupEditor";
-import { MiniAppEditor, type MiniAppEditorMode } from "./src/ui/MiniAppEditor";
+import { MiniAppEditor } from "./src/ui/MiniAppEditor";
 import { MiniAppLibrary } from "./src/ui/MiniAppLibrary";
 import { MiniAppManagement } from "./src/ui/MiniAppManagement";
 import { NotificationSettings } from "./src/ui/NotificationSettings";
 import { ToolNotificationSettings } from "./src/ui/ToolNotificationSettings";
 import { colors, radii } from "./src/ui/theme";
 
-type Route =
-  | { readonly name: "library" }
-  | { readonly name: "settings" }
-  | { readonly name: "notifications" }
-  | { readonly name: "backup" }
-  | { readonly name: "hostBackup" }
-  | { readonly name: "diagnostics" }
-  | {
-      readonly name: "run";
-      readonly appId: string;
-      readonly initialScreen?: string;
-      readonly initialInput?: SerializableValue;
-      readonly notificationKey?: string;
-    }
-  | { readonly name: "manage"; readonly appId: string }
-  | { readonly name: "toolNotifications"; readonly appId: string }
-  | {
-      readonly name: "editor";
-      readonly mode: MiniAppEditorMode;
-      readonly appId: string | null;
-    };
-
 export default function App() {
   const [apps, setApps] = useState<readonly InstalledMiniApp[]>([]);
-  const [route, setRoute] = useState<Route>({ name: "library" });
+  const [route, setRoute] = useState<AppRoute>({ name: "library" });
+  const [activeTimerAppIds, setActiveTimerAppIds] = useState<ReadonlySet<string>>(() => new Set());
+  const previousRouteName = useRef<AppRoute["name"]>("library");
   const [loading, setLoading] = useState(true);
   const [startupError, setStartupError] = useState<string | null>(null);
   const [pendingNotificationUrl, setPendingNotificationUrl] = useState<string | null>(null);
 
+  useEffect(() => {
+    const subscription = BackHandler.addEventListener("hardwareBackPress", () => {
+      // The runtime handles Back first so an SDK screen can return to its prior screen.
+      if (route.name === "run") return false;
+      const parentRoute = routeAfterSystemBack(route);
+      if (parentRoute === null) return false;
+      setRoute(parentRoute);
+      return true;
+    });
+    return () => subscription.remove();
+  }, [route]);
+
   const refreshApps = useCallback(async () => {
     const installed = visibleInstalledApps(await listInstalledMiniApps());
     setApps(installed);
+    setActiveTimerAppIds(await loadActiveTimerAppIds(installed));
     return installed;
   }, []);
+
+  useEffect(() => {
+    const returnedToLibrary = route.name === "library" && previousRouteName.current !== "library";
+    previousRouteName.current = route.name;
+    if (!loading && returnedToLibrary) {
+      void refreshApps().catch((caught: unknown) => {
+        console.warn("Installed tools could not be refreshed after returning Home.", caught);
+      });
+    }
+  }, [loading, refreshApps, route.name]);
 
   useEffect(() => {
     let cancelled = false;
@@ -101,13 +106,17 @@ export default function App() {
         );
         await seedBundledMiniAppsOnce(seeds);
         const installed = visibleInstalledApps(await listInstalledMiniApps());
+        const activeTimerIds = await loadActiveTimerAppIds(installed);
         await ensureHostNotificationInfrastructure();
         try {
           await reconcileHostNotifications();
         } catch (caught) {
           console.warn("Notification reconciliation failed during startup.", caught);
         }
-        if (!cancelled) setApps(installed);
+        if (!cancelled) {
+          setApps(installed);
+          setActiveTimerAppIds(activeTimerIds);
+        }
       } catch (caught) {
         if (!cancelled) {
           setStartupError(caught instanceof Error ? caught.message : String(caught));
@@ -315,6 +324,7 @@ export default function App() {
   } else if (route.name === "library") {
     content = (
       <MiniAppLibrary
+        activeTimerAppIds={activeTimerAppIds}
         apps={apps}
         onCreate={() => setRoute({ name: "editor", mode: "create", appId: null })}
         onOpen={(app) => setRoute({ name: "run", appId: app.id })}
@@ -439,6 +449,17 @@ export default function App() {
 
 function visibleInstalledApps(installed: readonly InstalledMiniApp[]): readonly InstalledMiniApp[] {
   return installed.filter((app) => !app.id.startsWith(DIAGNOSTIC_APP_ID_PREFIX));
+}
+
+async function loadActiveTimerAppIds(
+  installed: readonly InstalledMiniApp[],
+): Promise<ReadonlySet<string>> {
+  try {
+    return await listActiveTimerAppIds(installed.map((app) => app.id));
+  } catch (caught) {
+    console.warn("Active timer indicators are unavailable.", caught);
+    return new Set();
+  }
 }
 
 const styles = StyleSheet.create({

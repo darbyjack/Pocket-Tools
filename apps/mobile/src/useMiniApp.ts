@@ -11,6 +11,16 @@ import {
 } from "./runtime/quickjs";
 import { validateSdkPageNode } from "./runtime/sdk12-multiline-ui";
 import {
+  createSettingUpdateQueue,
+  type SettingChangeOptions,
+  type SettingUpdateQueue,
+} from "./runtime/setting-update-queue.ts";
+import {
+  appendScreenHistory,
+  popScreenHistory,
+  type ScreenLocation,
+} from "./navigation/screen-history.ts";
+import {
   applyRuntimeOperations,
   ensureSettingDefaults,
   loadRuntimeSnapshot,
@@ -20,6 +30,8 @@ import {
 export interface MiniAppState {
   readonly error: string | null;
   readonly feedback: string | null;
+  readonly canGoBack: boolean;
+  readonly flushPendingSettingUpdates: () => Promise<void>;
   readonly inspection: MiniAppInspection | null;
   readonly loading: boolean;
   readonly page: PageNode | null;
@@ -27,8 +39,13 @@ export interface MiniAppState {
   readonly snapshot: RuntimeSnapshot | null;
   readonly dismissFeedback: () => void;
   readonly invokeAction: (action: string, input?: SerializableValue) => Promise<void>;
+  readonly goBack: () => Promise<void>;
   readonly navigate: (screen: string, input?: SerializableValue) => Promise<void>;
-  readonly updateSetting: (name: string, value: SerializableValue) => Promise<void>;
+  readonly updateSetting: (
+    name: string,
+    value: SerializableValue,
+    options?: SettingChangeOptions,
+  ) => Promise<void>;
 }
 
 interface RenderedMiniApp {
@@ -46,12 +63,19 @@ export function useMiniApp(
   const [page, setPage] = useState<PageNode | null>(null);
   const [screen, setScreen] = useState(initialScreen);
   const [screenInput, setScreenInput] = useState<SerializableValue | undefined>(initialScreenInput);
+  const [canGoBack, setCanGoBack] = useState(false);
   const [snapshot, setSnapshot] = useState<RuntimeSnapshot | null>(null);
   const [loading, setLoading] = useState(source !== null);
   const [error, setError] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<string | null>(null);
   const [pendingFeedback, setPendingFeedback] = useState<string | null>(null);
   const interactionRevision = useRef(0);
+  const screenHistory = useRef<readonly ScreenLocation[]>([]);
+  const settingUpdateQueueRef = useRef<SettingUpdateQueue | null>(null);
+  if (settingUpdateQueueRef.current === null) {
+    settingUpdateQueueRef.current = createSettingUpdateQueue();
+  }
+  const settingUpdateQueue = settingUpdateQueueRef.current;
 
   useLayoutEffect(() => {
     interactionRevision.current += 1;
@@ -95,18 +119,10 @@ export function useMiniApp(
     [source, storageIdFor],
   );
 
-  const refresh = useCallback(
-    async (
-      currentInspection: MiniAppInspection,
-      targetScreen: string,
-      targetInput?: SerializableValue,
-    ) => {
-      const rendered = await render(currentInspection, targetScreen, targetInput);
-      setSnapshot(rendered.snapshot);
-      setPage(rendered.page);
-    },
-    [render],
-  );
+  useLayoutEffect(() => {
+    if (snapshot === null) return;
+    settingUpdateQueue.seed(snapshot.settings);
+  }, [settingUpdateQueue, snapshot]);
 
   useEffect(() => {
     if (pendingFeedback === null) return;
@@ -121,6 +137,8 @@ export function useMiniApp(
     setPage(null);
     setScreen(initialScreen);
     setScreenInput(initialScreenInput);
+    screenHistory.current = [];
+    setCanGoBack(false);
     setSnapshot(null);
     setError(null);
     setFeedback(null);
@@ -136,6 +154,8 @@ export function useMiniApp(
     setLoading(true);
     void (async () => {
       try {
+        await settingUpdateQueue.flush();
+        if (cancelled) return;
         const nextInspection = await inspectMiniApp(source);
         if (!nextInspection.screens.includes("home")) {
           throw new Error("INVALID_SCRIPT: A home screen is required.");
@@ -153,6 +173,7 @@ export function useMiniApp(
         setScreenInput(targetInput);
         setSnapshot(rendered.snapshot);
         setPage(rendered.page);
+        settingUpdateQueue.acknowledgeRendered();
       } catch (caught) {
         if (!cancelled) setError(formatMiniAppError(caught));
       } finally {
@@ -163,7 +184,7 @@ export function useMiniApp(
     return () => {
       cancelled = true;
     };
-  }, [initialScreen, initialScreenInput, render, source, storageIdFor]);
+  }, [initialScreen, initialScreenInput, render, settingUpdateQueue, source, storageIdFor]);
 
   const dismissFeedback = useCallback(() => {
     setFeedback(null);
@@ -181,11 +202,14 @@ export function useMiniApp(
       setError(null);
       setFeedback(null);
       setPendingFeedback(null);
+      let needsRenderAfterFlush = false;
 
       try {
         if (!inspection.actions.includes(action)) {
           throw new Error(`UNKNOWN_ACTION: ${action}`);
         }
+        needsRenderAfterFlush = await settingUpdateQueue.flush();
+        if (!isCurrent()) return;
         const storageId = storageIdFor(inspection);
         const baseSnapshot = await loadRuntimeSnapshot(inspection, storageId, "action", { action });
         const actionSnapshot: RuntimeSnapshot =
@@ -199,6 +223,7 @@ export function useMiniApp(
             if (!isCurrent()) return;
             setSnapshot(rendered.snapshot);
             setPage(rendered.page);
+            settingUpdateQueue.acknowledgeRendered();
           },
           async (effect) => {
             if (!isCurrent()) return;
@@ -210,62 +235,140 @@ export function useMiniApp(
       } catch (caught) {
         if (!isCurrent()) return;
         setPendingFeedback(null);
+        if (needsRenderAfterFlush) {
+          try {
+            const rendered = await render(inspection, screen, screenInput);
+            if (!isCurrent()) return;
+            setSnapshot(rendered.snapshot);
+            setPage(rendered.page);
+            settingUpdateQueue.acknowledgeRendered();
+          } catch (renderError) {
+            if (!isCurrent()) return;
+            setError(formatMiniAppError(renderError));
+            return;
+          }
+        }
         setError(formatMiniAppError(caught));
       }
     },
-    [inspection, render, screen, screenInput, source, storageIdFor],
+    [inspection, render, screen, screenInput, settingUpdateQueue, source, storageIdFor],
   );
+
+  const flushPendingSettingUpdates = useCallback(async () => {
+    await settingUpdateQueue.flush();
+  }, [settingUpdateQueue]);
 
   const navigate = useCallback(
     async (targetScreen: string, input?: SerializableValue) => {
       if (inspection === null) return;
-      interactionRevision.current += 1;
+      const revision = interactionRevision.current + 1;
+      interactionRevision.current = revision;
+      const isCurrent = () => interactionRevision.current === revision;
       setError(null);
       setFeedback(null);
       setPendingFeedback(null);
 
       try {
+        await flushPendingSettingUpdates();
+        if (!isCurrent()) return;
         const rendered = await render(inspection, targetScreen, input);
+        if (!isCurrent()) return;
+        screenHistory.current = appendScreenHistory(screenHistory.current, {
+          screen,
+          input: screenInput,
+        });
+        setCanGoBack(true);
         setScreen(targetScreen);
         setScreenInput(input);
         setSnapshot(rendered.snapshot);
         setPage(rendered.page);
+        settingUpdateQueue.acknowledgeRendered();
       } catch (caught) {
-        setError(formatMiniAppError(caught));
+        if (isCurrent()) setError(formatMiniAppError(caught));
       }
     },
-    [inspection, render],
+    [flushPendingSettingUpdates, inspection, render, screen, screenInput, settingUpdateQueue],
   );
 
+  const goBack = useCallback(async () => {
+    if (inspection === null) return;
+    const step = popScreenHistory(screenHistory.current);
+    if (step === null) return;
+    const revision = interactionRevision.current + 1;
+    interactionRevision.current = revision;
+    const isCurrent = () => interactionRevision.current === revision;
+    setError(null);
+    setFeedback(null);
+    setPendingFeedback(null);
+
+    try {
+      await flushPendingSettingUpdates();
+      if (!isCurrent()) return;
+      const rendered = await render(inspection, step.location.screen, step.location.input);
+      if (!isCurrent()) return;
+      screenHistory.current = step.history;
+      setCanGoBack(step.history.length > 0);
+      setScreen(step.location.screen);
+      setScreenInput(step.location.input);
+      setSnapshot(rendered.snapshot);
+      setPage(rendered.page);
+      settingUpdateQueue.acknowledgeRendered();
+    } catch (caught) {
+      if (isCurrent()) setError(formatMiniAppError(caught));
+    }
+  }, [flushPendingSettingUpdates, inspection, render, settingUpdateQueue]);
+
   const updateSetting = useCallback(
-    async (name: string, value: SerializableValue) => {
+    async (name: string, value: SerializableValue, options?: SettingChangeOptions) => {
       if (inspection === null) return;
+      if (settingUpdateQueue.isNoop(name, value)) return;
       interactionRevision.current += 1;
+      const revision = interactionRevision.current;
+      const isCurrent = () => interactionRevision.current === revision;
       setError(null);
       setFeedback(null);
       setPendingFeedback(null);
 
       try {
-        await setSetting(inspection, storageIdFor(inspection), name, value);
-        await refresh(inspection, screen, screenInput);
+        await settingUpdateQueue.schedule(
+          name,
+          value,
+          {
+            persist: () => setSetting(inspection, storageIdFor(inspection), name, value),
+            render: async (isLatest) => {
+              if (!isCurrent() || !isLatest()) return false;
+              const rendered = await render(inspection, screen, screenInput);
+              if (!isCurrent() || !isLatest()) return false;
+              setSnapshot(rendered.snapshot);
+              setPage(rendered.page);
+              return true;
+            },
+          },
+          options?.debounce === true ? undefined : 0,
+        );
       } catch (caught) {
+        if (!isCurrent()) throw caught;
         setError(formatMiniAppError(caught));
+        throw caught;
       }
     },
-    [inspection, refresh, screen, screenInput, storageIdFor],
+    [inspection, render, screen, screenInput, settingUpdateQueue, storageIdFor],
   );
 
   return {
     error,
     feedback,
+    flushPendingSettingUpdates,
     inspection,
     loading,
     page,
     screen,
+    canGoBack,
     snapshot,
     dismissFeedback,
     invokeAction,
     navigate,
+    goBack,
     updateSetting,
   };
 }

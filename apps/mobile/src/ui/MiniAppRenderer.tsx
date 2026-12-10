@@ -9,6 +9,7 @@ import type {
   TimerSnapshot,
 } from "../model.ts";
 import { formatDisplayValue, formatDuration } from "../runtime/display-format.ts";
+import type { SettingChangeOptions } from "../runtime/setting-update-queue.ts";
 import { metricValue, settingIsVisible, timerElapsedSeconds } from "../runtime/protocol.ts";
 import {
   badgeAccessibilityLabel,
@@ -37,7 +38,11 @@ interface MiniAppRendererProps {
   readonly timers: Readonly<Record<string, TimerSnapshot>>;
   readonly onAction: (action: string, input?: SerializableValue) => Promise<void>;
   readonly onNavigate: (screen: string, input?: SerializableValue) => Promise<void>;
-  readonly onSettingChange: (name: string, value: SerializableValue) => Promise<void>;
+  readonly onSettingChange: (
+    name: string,
+    value: SerializableValue,
+    options?: SettingChangeOptions,
+  ) => Promise<void>;
 }
 
 export function MiniAppRenderer({
@@ -90,7 +95,11 @@ interface NodeViewProps {
   readonly nowMilliseconds: number;
   readonly onAction: (action: string, input?: SerializableValue) => Promise<void>;
   readonly onNavigate: (screen: string, input?: SerializableValue) => Promise<void>;
-  readonly onSettingChange: (name: string, value: SerializableValue) => Promise<void>;
+  readonly onSettingChange: (
+    name: string,
+    value: SerializableValue,
+    options?: SettingChangeOptions,
+  ) => Promise<void>;
 }
 
 function NodeView(props: NodeViewProps) {
@@ -223,7 +232,9 @@ function NodeView(props: NodeViewProps) {
       return (
         <View style={styles.metric}>
           <Text style={styles.metricLabel}>{node.label}</Text>
-          <Text style={styles.metricValue}>{formatDisplayValue(value, node.format)}</Text>
+          <Text style={[styles.metricValue, styles.tabularNumbers]}>
+            {formatDisplayValue(value, node.format)}
+          </Text>
         </View>
       );
     }
@@ -314,7 +325,7 @@ function NodeView(props: NodeViewProps) {
             {node.values.map((entry) => (
               <View key={entry.label} style={styles.summaryEntry}>
                 <Text style={styles.summaryLabel}>{entry.label}</Text>
-                <Text style={styles.summaryValue}>
+                <Text style={[styles.summaryValue, styles.tabularNumbers]}>
                   {formatDisplayValue(entry.value, entry.format)}
                 </Text>
               </View>
@@ -532,10 +543,14 @@ const styles = StyleSheet.create({
     fontSize: 26,
     fontWeight: "800",
   },
+  tabularNumbers: {
+    fontVariant: ["tabular-nums"],
+  },
   primaryButton: {
     alignItems: "center",
     backgroundColor: "#172033",
     borderRadius: 14,
+    minHeight: 48,
     paddingHorizontal: 18,
     paddingVertical: 14,
   },
@@ -566,6 +581,7 @@ const styles = StyleSheet.create({
     borderColor: "#98a2b3",
     borderRadius: 14,
     borderWidth: 1,
+    minHeight: 48,
     paddingHorizontal: 18,
     paddingVertical: 14,
   },

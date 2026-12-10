@@ -10,6 +10,7 @@ import type { InstalledMiniApp } from "../storage/database.ts";
 import type { NotificationRegistryEntry } from "../storage/notification-registry.ts";
 import { ErrorNotice } from "./ErrorNotice.tsx";
 import { ScreenScrollView } from "./ScreenScrollView.tsx";
+import { StatusBadge } from "./StatusBadge.tsx";
 import { colors, radii, spacing } from "./theme.ts";
 
 export interface ToolNotificationSettingsProps {
@@ -98,7 +99,7 @@ export function ToolNotificationSettings({ app, onBack }: ToolNotificationSettin
         <View key={entry.notificationId} style={styles.card}>
           <View style={styles.cardHeader}>
             <Text style={styles.reminderTitle}>{entry.request?.title ?? entry.notificationId}</Text>
-            <Text style={styles.status}>{statusLabel(entry)}</Text>
+            <StatusBadge label={statusLabel(entry)} tone={statusTone(entry)} />
           </View>
           {entry.request === undefined ? null : (
             <Text style={styles.muted}>{describeNotificationTrigger(entry.request)}</Text>
@@ -115,6 +116,7 @@ export function ToolNotificationSettings({ app, onBack }: ToolNotificationSettin
       {desired.length === 0 ? null : (
         <Pressable
           accessibilityRole="button"
+          accessibilityLabel={`Cancel all reminders for ${app.name}`}
           onPress={cancelAll}
           style={({ pressed }) => [styles.cancelButton, pressed ? styles.pressed : null]}
         >
@@ -160,6 +162,7 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     borderRadius: radii.button,
     borderWidth: 1,
+    minHeight: 48,
     paddingHorizontal: 13,
     paddingVertical: 9,
   },
@@ -210,17 +213,13 @@ const styles = StyleSheet.create({
   cardHeader: {
     alignItems: "center",
     flexDirection: "row",
+    flexWrap: "wrap",
     gap: 12,
   },
   reminderTitle: {
     color: colors.text,
     flex: 1,
     fontSize: 16,
-    fontWeight: "700",
-  },
-  status: {
-    color: colors.textMuted,
-    fontSize: 13,
     fontWeight: "700",
   },
   body: {
@@ -244,8 +243,10 @@ const styles = StyleSheet.create({
     borderColor: colors.danger,
     borderRadius: radii.button,
     borderWidth: 1,
+    minHeight: 48,
     paddingHorizontal: 14,
     paddingVertical: 10,
+    justifyContent: "center",
   },
   cancelText: {
     color: colors.danger,
@@ -256,3 +257,12 @@ const styles = StyleSheet.create({
     opacity: 0.72,
   },
 });
+
+function statusTone(
+  entry: NotificationRegistryEntry,
+): "positive" | "warning" | "negative" | "neutral" {
+  if (entry.status === "scheduled") return "positive";
+  if (entry.status === "blocked") return "warning";
+  if (entry.status === "failed") return "negative";
+  return "neutral";
+}

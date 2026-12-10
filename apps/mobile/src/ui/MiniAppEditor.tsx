@@ -1,5 +1,15 @@
 import { useCallback, useEffect, useState } from "react";
-import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import {
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  useWindowDimensions,
+  View,
+} from "react-native";
 
 import { assertFirstRenderAgainstRetainedState } from "../installer/first-render";
 import { NEW_MINI_APP_TEMPLATE } from "../installer/template";
@@ -19,7 +29,6 @@ import {
 } from "../storage/database";
 import { ErrorNotice } from "./ErrorNotice";
 import { MiniAppRuntimePanel } from "./MiniAppRuntimePanel";
-import { ScreenScrollView } from "./ScreenScrollView";
 import { colors, radii, spacing } from "./theme";
 
 export type MiniAppEditorMode = "create" | "duplicate" | "edit";
@@ -41,7 +50,10 @@ interface PreviewSession extends CandidateInspection {
 }
 
 export function MiniAppEditor({ installed, mode, onCancel, onSaved }: MiniAppEditorProps) {
+  const { fontScale } = useWindowDimensions();
   const [source, setSource] = useState(installed?.activeSource ?? NEW_MINI_APP_TEMPLATE);
+  const [wrapLines, setWrapLines] = useState(true);
+  const [editorWidth, setEditorWidth] = useState(0);
   const [candidate, setCandidate] = useState<CandidateInspection | null>(null);
   const [preview, setPreview] = useState<PreviewSession | null>(null);
   const [previewReadySource, setPreviewReadySource] = useState<string | null>(null);
@@ -177,83 +189,132 @@ export function MiniAppEditor({ installed, mode, onCancel, onSaved }: MiniAppEdi
         : "Add tool";
   const canSave =
     !busy && isCurrentSourceApproved(source, candidate?.source ?? null, previewReadySource);
+  const longestLine = Math.max(1, ...source.split(/\r?\n/u).map((line) => [...line].length));
+  const unwrappedWidth = Math.max(editorWidth, Math.ceil(longestLine * 13 * fontScale * 0.62 + 28));
 
   return (
-    <ScreenScrollView
-      contentContainerStyle={styles.content}
-      keyboardAware
-      keyboardShouldPersistTaps="handled"
+    <KeyboardAvoidingView
+      behavior={Platform.OS === "ios" ? "padding" : "height"}
+      style={styles.screen}
     >
-      <View style={styles.toolbar}>
-        <Pressable accessibilityRole="button" onPress={onCancel} style={styles.secondaryButton}>
-          <Text style={styles.secondaryButtonText}>Cancel</Text>
-        </Pressable>
-        <Text style={styles.title}>{title}</Text>
-      </View>
-
-      {mode === "duplicate" ? (
-        <View style={styles.notice}>
-          <Text style={styles.noticeText}>Change the tool ID before previewing.</Text>
+      <ScrollView
+        contentContainerStyle={styles.content}
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
+      >
+        <View style={styles.toolbar}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Cancel editing"
+            onPress={onCancel}
+            style={styles.secondaryButton}
+          >
+            <Text style={styles.secondaryButtonText}>Cancel</Text>
+          </Pressable>
+          <Text style={styles.title}>{title}</Text>
         </View>
-      ) : null}
 
-      <TextInput
-        autoCapitalize="none"
-        autoCorrect={false}
-        multiline
-        onChangeText={invalidateSource}
-        placeholder="Paste a Pocket Tools script"
-        placeholderTextColor="#98a2b3"
-        style={styles.editor}
-        textAlignVertical="top"
-        value={source}
-      />
-
-      <View style={styles.buttonRow}>
-        <EditorButton
-          disabled={busy}
-          label={busy ? "Working…" : "Check"}
-          onPress={handleValidate}
-        />
-        <EditorButton disabled={busy} label="Preview" onPress={handlePreview} />
-        <EditorButton disabled={!canSave} label={saveLabel} onPress={handleSave} primary />
-      </View>
-
-      {message === null ? null : (
-        <View style={styles.successCard}>
-          <Text style={styles.successText}>{message}</Text>
-        </View>
-      )}
-
-      {error === null ? null : (
-        <ErrorNotice
-          detail={error}
-          message="Check the script and try again."
-          title="This script isn’t ready"
-        />
-      )}
-
-      {preview === null ? null : (
-        <View style={styles.previewCard}>
-          <View style={styles.previewHeading}>
-            <Text style={styles.previewTitle}>Preview</Text>
-            <Text style={styles.previewStatus}>
-              {previewReadySource === preview.source
-                ? "Ready"
-                : previewError === null
-                  ? "Opening…"
-                  : "Needs attention"}
-            </Text>
+        {mode === "duplicate" ? (
+          <View style={styles.notice}>
+            <Text style={styles.noticeText}>Change the tool ID before previewing.</Text>
           </View>
-          <MiniAppRuntimePanel
-            onError={handlePreviewError}
-            onReady={handlePreviewReady}
-            source={preview.source}
-            storageId={preview.storageId}
-          />
+        ) : null}
+
+        <Pressable
+          accessibilityRole="switch"
+          accessibilityLabel="Wrap code lines"
+          accessibilityState={{ checked: wrapLines }}
+          onPress={() => setWrapLines((current) => !current)}
+          style={styles.wrapToggle}
+        >
+          <Text style={styles.wrapToggleText}>
+            {wrapLines ? "Wrap lines" : "Scroll long lines"}
+          </Text>
+          <Text style={styles.wrapToggleHint}>
+            {wrapLines ? "Turn off to scroll horizontally." : "Turn on to wrap long lines."}
+          </Text>
+        </Pressable>
+
+        <View
+          onLayout={(event) => setEditorWidth(event.nativeEvent.layout.width)}
+          style={styles.editorViewport}
+        >
+          <ScrollView
+            horizontal={!wrapLines}
+            keyboardShouldPersistTaps="always"
+            nestedScrollEnabled
+            showsHorizontalScrollIndicator={!wrapLines}
+          >
+            <TextInput
+              accessibilityLabel="Mini-app JavaScript source code"
+              accessibilityHint="Edit the script. Check, preview, and save actions stay available above the keyboard."
+              autoCapitalize="none"
+              autoCorrect={false}
+              multiline
+              onChangeText={invalidateSource}
+              placeholder="Paste a Pocket Tools script"
+              placeholderTextColor="#98a2b3"
+              selectionColor={colors.accent}
+              spellCheck={false}
+              style={[
+                styles.editor,
+                { width: wrapLines ? editorWidth || undefined : unwrappedWidth },
+              ]}
+              textAlignVertical="top"
+              textBreakStrategy="simple"
+              value={source}
+            />
+          </ScrollView>
         </View>
-      )}
-    </ScreenScrollView>
+
+        {message === null ? null : (
+          <View style={styles.successCard}>
+            <Text style={styles.successText}>{message}</Text>
+          </View>
+        )}
+
+        {error === null ? null : (
+          <ErrorNotice
+            detail={error}
+            message="Check the script and try again."
+            title="This script isn’t ready"
+          />
+        )}
+
+        {preview === null ? null : (
+          <View style={styles.previewCard}>
+            <View style={styles.previewHeading}>
+              <Text style={styles.previewTitle}>Preview</Text>
+              <Text style={styles.previewStatus}>
+                {previewReadySource === preview.source
+                  ? "Ready"
+                  : previewError === null
+                    ? "Opening…"
+                    : "Needs attention"}
+              </Text>
+            </View>
+            <MiniAppRuntimePanel
+              onError={handlePreviewError}
+              onReady={handlePreviewReady}
+              source={preview.source}
+              storageId={preview.storageId}
+            />
+          </View>
+        )}
+      </ScrollView>
+
+      <View style={styles.stickyToolbar}>
+        <View style={styles.buttonRow}>
+          <EditorButton
+            disabled={busy}
+            label={busy ? "Working…" : "Check"}
+            onPress={handleValidate}
+          />
+          <EditorButton disabled={busy} label="Preview" onPress={handlePreview} />
+          <EditorButton disabled={!canSave} label={saveLabel} onPress={handleSave} primary />
+        </View>
+      </View>
+    </KeyboardAvoidingView>
   );
 }
 
@@ -271,6 +332,8 @@ function EditorButton({
   return (
     <Pressable
       accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={{ disabled }}
       disabled={disabled}
       onPress={onPress}
       style={({ pressed }) => [
@@ -291,11 +354,15 @@ const styles = StyleSheet.create({
   content: {
     gap: 16,
     padding: spacing.screen,
-    paddingBottom: 48,
+    paddingBottom: 16,
+  },
+  screen: {
+    flex: 1,
   },
   toolbar: {
     alignItems: "center",
     flexDirection: "row",
+    flexWrap: "wrap",
     gap: 14,
   },
   title: {
@@ -303,12 +370,15 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 22,
     fontWeight: "800",
+    minWidth: 120,
   },
   secondaryButton: {
     backgroundColor: colors.surface,
     borderColor: colors.border,
     borderRadius: radii.button,
     borderWidth: 1,
+    justifyContent: "center",
+    minHeight: 48,
     paddingHorizontal: 13,
     paddingVertical: 9,
   },
@@ -340,6 +410,37 @@ const styles = StyleSheet.create({
     minHeight: 420,
     padding: 14,
   },
+  editorViewport: {
+    alignSelf: "stretch",
+    minHeight: 420,
+  },
+  wrapToggle: {
+    alignItems: "center",
+    alignSelf: "flex-start",
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: 10,
+    justifyContent: "space-between",
+    minHeight: 48,
+    paddingVertical: 6,
+  },
+  wrapToggleText: {
+    color: colors.text,
+    fontSize: 14,
+    fontWeight: "700",
+  },
+  wrapToggleHint: {
+    color: colors.textMuted,
+    fontSize: 13,
+  },
+  stickyToolbar: {
+    backgroundColor: colors.background,
+    borderTopColor: colors.border,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    paddingHorizontal: spacing.screen,
+    paddingTop: 10,
+    paddingBottom: 8,
+  },
   buttonRow: {
     flexDirection: "row",
     flexWrap: "wrap",
@@ -350,8 +451,13 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     borderRadius: radii.button,
     borderWidth: 1,
-    paddingHorizontal: 14,
-    paddingVertical: 10,
+    alignItems: "center",
+    flex: 1,
+    justifyContent: "center",
+    minHeight: 48,
+    minWidth: 92,
+    paddingHorizontal: 8,
+    paddingVertical: 9,
   },
   editorButtonPrimary: {
     backgroundColor: colors.brand,

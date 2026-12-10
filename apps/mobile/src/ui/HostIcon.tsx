@@ -3,6 +3,8 @@ import type { ComponentProps } from "react";
 import { StyleSheet, View } from "react-native";
 
 import type { UiIconName } from "../runtime/sdk12-icons.ts";
+import { manifestIconName } from "./manifest-icons.ts";
+import { colors } from "./theme";
 
 type LucideName = ComponentProps<typeof Lucide>["name"];
 
@@ -48,6 +50,21 @@ export function HostIcon({ name, size = "medium", tone = "default" }: HostIconPr
   );
 }
 
+export function MiniAppIcon({ icon }: { readonly icon?: string | undefined }) {
+  const dimension = 46;
+  return (
+    <View
+      accessible={false}
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
+      pointerEvents="none"
+      style={[styles.toolIcon, { height: dimension, width: dimension }]}
+    >
+      <Lucide color={colors.brand} name={manifestIconName(icon)} size={23} />
+    </View>
+  );
+}
+
 function iconColor(tone: HostIconTone): string {
   switch (tone) {
     case "inverse":
@@ -64,6 +81,15 @@ function iconColor(tone: HostIconTone): string {
 const styles = StyleSheet.create({
   icon: {
     alignItems: "center",
+    flexShrink: 0,
+    justifyContent: "center",
+  },
+  toolIcon: {
+    alignItems: "center",
+    backgroundColor: colors.surfaceMuted,
+    borderColor: colors.border,
+    borderRadius: 14,
+    borderWidth: 1,
     flexShrink: 0,
     justifyContent: "center",
   },

@@ -8,6 +8,7 @@ import {
   type PreparedHostBackup,
 } from "../storage/host-backup-storage.ts";
 import type { InstalledMiniApp } from "../storage/database.ts";
+import { ClipboardPasteButton } from "./ClipboardPasteButton.tsx";
 import { ErrorNotice } from "./ErrorNotice.tsx";
 import { ScreenScrollView } from "./ScreenScrollView.tsx";
 import { colors, radii, spacing } from "./theme.ts";
@@ -117,6 +118,14 @@ export function HostBackupEditor({ onCancel, onRestored }: HostBackupEditorProps
         value={source}
       />
 
+      <ClipboardPasteButton
+        onError={setError}
+        onPaste={(text) => {
+          invalidateSource(text);
+          setMessage("Backup pasted. Check it before restoring.");
+        }}
+      />
+
       <View style={styles.buttonRow}>
         <ActionButton
           disabled={busy || source.length === 0}
@@ -207,6 +216,8 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     borderRadius: radii.button,
     borderWidth: 1,
+    minHeight: 48,
+    justifyContent: "center",
     paddingHorizontal: 13,
     paddingVertical: 9,
   },
@@ -237,6 +248,8 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     borderRadius: radii.button,
     borderWidth: 1,
+    minHeight: 48,
+    justifyContent: "center",
     paddingHorizontal: 14,
     paddingVertical: 10,
   },
