@@ -19,6 +19,10 @@ import {
 } from "./notification-routing.ts";
 import { getDatabase } from "../storage/database-connection.ts";
 import {
+  runSerializedWrite,
+  withSerializedTransaction,
+} from "../storage/database-transaction-queue.ts";
+import {
   completeNotificationCancellation,
   listNotificationRegistryEntries,
   markNotificationReconciliationProblem,
@@ -83,7 +87,7 @@ export function reconcileHostNotifications(): Promise<void> {
       const entries = await listNotificationRegistryEntries(database);
       const nativeEntries = entries.map(toNativeEntry);
       const results = await reconcileNativeNotifications(nativeEntries);
-      await database.withTransactionAsync(async () => {
+      await withSerializedTransaction(database, async () => {
         for (const result of results) {
           await persistNativeResult(database, result);
         }
@@ -106,7 +110,7 @@ export async function listToolNotificationEntries(
 export async function cancelAllToolNotifications(storageId: string): Promise<void> {
   const database = await getDatabase();
   const updatedAt = new Date().toISOString();
-  await database.withTransactionAsync(async () => {
+  await withSerializedTransaction(database, async () => {
     await replaceDesiredNotificationsInTransaction(database, storageId, [], updatedAt);
   });
   await reconcileHostNotifications();
@@ -177,11 +181,13 @@ async function persistNativeResult(
     await completeNotificationCancellation(database, result.storageId, result.notificationId);
     return;
   }
-  await database.runAsync(
-    `DELETE FROM notification_registry
+  await runSerializedWrite(() =>
+    database.runAsync(
+      `DELETE FROM notification_registry
      WHERE storage_id = ? AND notification_id = ? AND desired = 1`,
-    result.storageId,
-    result.notificationId,
+      result.storageId,
+      result.notificationId,
+    ),
   );
 }
 

@@ -10,6 +10,8 @@ interface ChildrenNode<TType extends string> extends UiNodeBase<TType> {
 
 export type DisplayFormat = "plain" | "money" | "duration" | "number";
 export type ActionIntent = "default" | "destructive";
+export type ActionTone = "primary" | "secondary" | "tertiary" | "destructive";
+export type MetricEmphasis = "normal" | "prominent";
 export type UiIconName =
   | "add"
   | "edit"
@@ -42,6 +44,10 @@ export interface ActionControl {
   readonly disabled?: boolean;
   readonly confirmation?: ActionConfirmation;
   readonly icon?: UiIconName;
+  /** SDK 1.2: select the visual treatment without changing action behavior. */
+  readonly tone?: ActionTone;
+  /** SDK 1.2: marks an action as currently selected or active. */
+  readonly active?: boolean;
 }
 
 export interface PageNode extends ChildrenNode<"page"> {
@@ -86,6 +92,8 @@ export interface MetricNode extends UiNodeBase<"metric"> {
   readonly label: string;
   readonly value: string | number;
   readonly format?: DisplayFormat;
+  /** SDK 1.2: gives the primary result stronger visual hierarchy. */
+  readonly emphasis?: MetricEmphasis;
   readonly liveTimer?: {
     readonly timerId: string;
     readonly ratePerHour: number;

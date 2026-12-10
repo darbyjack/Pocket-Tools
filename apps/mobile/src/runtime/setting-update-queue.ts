@@ -1,6 +1,7 @@
 import type { SerializableValue } from "../model.ts";
 
 const DEFAULT_DEBOUNCE_MILLISECONDS = 350;
+export const LIVE_NUMERIC_INPUT_DEBOUNCE_MILLISECONDS = 60;
 
 export interface SettingUpdateQueueActions {
   readonly persist: () => Promise<void>;
@@ -9,6 +10,7 @@ export interface SettingUpdateQueueActions {
 
 export interface SettingChangeOptions {
   readonly debounce?: boolean;
+  readonly debounceMilliseconds?: number;
 }
 
 interface Deferred {

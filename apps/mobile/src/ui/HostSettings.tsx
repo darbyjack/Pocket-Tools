@@ -3,7 +3,8 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import { OpenSourceLicenses } from "./OpenSourceLicenses";
 import { ScreenScrollView } from "./ScreenScrollView";
-import { colors, radii, spacing } from "./theme";
+import { useTheme, useThemeStyles } from "./ThemeProvider";
+import { radii, spacing, typography, type ThemeColors } from "./theme";
 
 export interface HostSettingsProps {
   readonly onBack: () => void;
@@ -23,6 +24,8 @@ export function HostSettings({
   onRestoreOne,
 }: HostSettingsProps) {
   const [showOpenSourceLicenses, setShowOpenSourceLicenses] = useState(false);
+  const theme = useTheme();
+  const styles = useThemeStyles(createStyles);
 
   if (showOpenSourceLicenses) {
     return <OpenSourceLicenses onBack={() => setShowOpenSourceLicenses(false)} />;
@@ -54,6 +57,45 @@ export function HostSettings({
       <SettingsSection title="About">
         <SettingsRow label="Open-source licenses" onPress={() => setShowOpenSourceLicenses(true)} />
       </SettingsSection>
+
+      <SettingsSection title="Appearance">
+        <Text style={styles.appearanceDescription}>
+          Choose how Pocket Tools looks on this device.
+        </Text>
+        <View
+          accessibilityRole="radiogroup"
+          accessibilityLabel="Appearance mode"
+          style={styles.modeRow}
+        >
+          {(["system", "light", "dark"] as const).map((nextMode) => (
+            <Pressable
+              key={nextMode}
+              accessibilityRole="radio"
+              accessibilityState={{ selected: theme.mode === nextMode }}
+              onPress={() => void theme.setMode(nextMode)}
+              style={({ pressed }) => [
+                styles.modeOption,
+                theme.mode === nextMode ? styles.modeOptionSelected : null,
+                pressed ? styles.pressed : null,
+              ]}
+            >
+              <Text
+                style={[
+                  styles.modeLabel,
+                  theme.mode === nextMode ? styles.modeLabelSelected : null,
+                ]}
+              >
+                {appearanceLabel(nextMode)}
+              </Text>
+            </Pressable>
+          ))}
+        </View>
+        {theme.error === null ? null : (
+          <Text accessibilityRole="alert" style={styles.preferenceError}>
+            Appearance could not be saved: {theme.error}
+          </Text>
+        )}
+      </SettingsSection>
     </ScreenScrollView>
   );
 }
@@ -65,6 +107,7 @@ function SettingsSection({
   readonly children: ReactNode;
   readonly title: string;
 }) {
+  const styles = useThemeStyles(createStyles);
   return (
     <View style={styles.section}>
       <Text style={styles.sectionTitle}>{title}</Text>
@@ -74,6 +117,7 @@ function SettingsSection({
 }
 
 function SettingsRow({ label, onPress }: { readonly label: string; readonly onPress: () => void }) {
+  const styles = useThemeStyles(createStyles);
   return (
     <Pressable
       accessibilityRole="button"
@@ -88,74 +132,122 @@ function SettingsRow({ label, onPress }: { readonly label: string; readonly onPr
   );
 }
 
-const styles = StyleSheet.create({
-  content: {
-    gap: spacing.section,
-    padding: spacing.screen,
-    paddingBottom: 48,
-  },
-  toolbar: {
-    alignItems: "center",
-    flexDirection: "row",
-    gap: 14,
-  },
-  backButton: {
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
-    borderRadius: radii.button,
-    borderWidth: 1,
-    paddingHorizontal: 13,
-    paddingVertical: 9,
-  },
-  backButtonText: {
-    color: colors.brand,
-    fontSize: 14,
-    fontWeight: "700",
-  },
-  title: {
-    color: colors.text,
-    flex: 1,
-    fontSize: 24,
-    fontWeight: "800",
-  },
-  section: {
-    gap: 8,
-  },
-  sectionTitle: {
-    color: colors.textMuted,
-    fontSize: 13,
-    fontWeight: "700",
-    letterSpacing: 0.4,
-    textTransform: "uppercase",
-  },
-  sectionCard: {
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
-    borderRadius: radii.card,
-    borderWidth: 1,
-    overflow: "hidden",
-  },
-  row: {
-    alignItems: "center",
-    borderBottomColor: colors.border,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    flexDirection: "row",
-    gap: 12,
-    minHeight: 54,
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-  },
-  rowLabel: {
-    color: colors.text,
-    flex: 1,
-    fontSize: 16,
-    fontWeight: "600",
-  },
-  chevron: {
-    color: colors.textMuted,
-    fontSize: 24,
-  },
-  pressed: {
-    backgroundColor: colors.surfaceMuted,
-  },
-});
+function appearanceLabel(mode: "system" | "light" | "dark"): string {
+  return mode === "system" ? "System" : mode === "light" ? "Light" : "Dark";
+}
+
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
+    content: {
+      gap: spacing.section,
+      padding: spacing.screen,
+      paddingBottom: 48,
+    },
+    toolbar: {
+      alignItems: "center",
+      flexDirection: "row",
+      gap: 14,
+    },
+    backButton: {
+      backgroundColor: colors.surface,
+      borderColor: colors.border,
+      borderRadius: radii.button,
+      borderWidth: 1,
+      minHeight: 48,
+      paddingHorizontal: 13,
+      paddingVertical: 9,
+    },
+    backButtonText: {
+      color: colors.brand,
+      fontSize: typography.label,
+      fontWeight: "700",
+    },
+    title: {
+      color: colors.text,
+      flex: 1,
+      fontSize: typography.title,
+      fontWeight: "800",
+    },
+    section: {
+      gap: 8,
+    },
+    sectionTitle: {
+      color: colors.textMuted,
+      fontSize: typography.caption,
+      fontWeight: "700",
+      letterSpacing: 0.4,
+      textTransform: "uppercase",
+    },
+    sectionCard: {
+      backgroundColor: colors.surface,
+      borderColor: colors.border,
+      borderRadius: radii.card,
+      borderWidth: 1,
+      overflow: "hidden",
+    },
+    row: {
+      alignItems: "center",
+      borderBottomColor: colors.border,
+      borderBottomWidth: StyleSheet.hairlineWidth,
+      flexDirection: "row",
+      gap: 12,
+      minHeight: 54,
+      paddingHorizontal: 16,
+      paddingVertical: 12,
+    },
+    rowLabel: {
+      color: colors.text,
+      flex: 1,
+      fontSize: typography.body,
+      fontWeight: "600",
+    },
+    chevron: {
+      color: colors.textMuted,
+      fontSize: 24,
+    },
+    pressed: {
+      backgroundColor: colors.surfaceMuted,
+    },
+    appearanceDescription: {
+      color: colors.textMuted,
+      fontSize: typography.label,
+      lineHeight: 20,
+      paddingHorizontal: 16,
+      paddingTop: 16,
+    },
+    modeRow: {
+      flexDirection: "row",
+      gap: spacing.compact,
+      padding: spacing.control,
+    },
+    modeOption: {
+      alignItems: "center",
+      borderColor: colors.border,
+      borderRadius: radii.button,
+      borderWidth: 1,
+      flex: 1,
+      justifyContent: "center",
+      minHeight: 48,
+      paddingHorizontal: spacing.compact,
+      paddingVertical: spacing.compact,
+    },
+    modeOptionSelected: {
+      backgroundColor: colors.brandTint,
+      borderColor: colors.brand,
+    },
+    modeLabel: {
+      color: colors.textMuted,
+      fontSize: typography.label,
+      fontWeight: "600",
+    },
+    modeLabelSelected: {
+      color: colors.brand,
+      fontWeight: "700",
+    },
+    preferenceError: {
+      color: colors.danger,
+      fontSize: typography.caption,
+      padding: spacing.control,
+    },
+  });
+}

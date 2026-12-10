@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { createSettingUpdateQueue } from "./setting-update-queue.ts";
+import {
+  createSettingUpdateQueue,
+  LIVE_NUMERIC_INPUT_DEBOUNCE_MILLISECONDS,
+} from "./setting-update-queue.ts";
 
 test("coalesces rapid changes to one setting before persistence starts", async () => {
   const queue = createSettingUpdateQueue();
@@ -112,6 +115,33 @@ test("debounces spaced input events across the configured delay", async () => {
   await Promise.all([first, second, latest]);
   assert.deepEqual(writes, ["abc"]);
   assert.deepEqual(renders, ["abc"]);
+});
+
+test("coalesces rapid numeric keystrokes within the live-input debounce window", async () => {
+  const queue = createSettingUpdateQueue();
+  queue.seed({ amount: 0 });
+  const writes: number[] = [];
+  const renders: number[] = [];
+  const pending: Promise<void>[] = [];
+
+  for (let value = 1; value <= 8; value += 1) {
+    pending.push(
+      queue.schedule(
+        "amount",
+        value,
+        {
+          persist: async () => void writes.push(value),
+          render: async () => void renders.push(value),
+        },
+        LIVE_NUMERIC_INPUT_DEBOUNCE_MILLISECONDS,
+      ),
+    );
+    await new Promise<void>((resolve) => setTimeout(resolve, 12));
+  }
+
+  await Promise.all(pending);
+  assert.deepEqual(writes, [8]);
+  assert.deepEqual(renders, [8]);
 });
 
 test("cancels a pending value when input returns to the persisted value", async () => {

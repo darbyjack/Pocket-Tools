@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Alert, Pressable, StyleSheet, Text, View } from "react-native";
+import { Alert, Keyboard, Pressable, StyleSheet, Text, View } from "react-native";
 
 import type {
   ActionControl,
@@ -9,6 +9,7 @@ import type {
   TimerSnapshot,
 } from "../model.ts";
 import { formatDisplayValue, formatDuration } from "../runtime/display-format.ts";
+import { collectLiveMetrics } from "../runtime/keyboard-results.ts";
 import type { SettingChangeOptions } from "../runtime/setting-update-queue.ts";
 import { metricValue, settingIsVisible, timerElapsedSeconds } from "../runtime/protocol.ts";
 import {
@@ -30,6 +31,8 @@ import {
 import { HostIcon } from "./HostIcon.tsx";
 import { ListItemControl } from "./ListItemControl.tsx";
 import { SettingControl } from "./SettingControl.tsx";
+import { useThemeStyles } from "./ThemeProvider.tsx";
+import type { ThemeColors } from "./theme.ts";
 
 interface MiniAppRendererProps {
   readonly page: PageNode;
@@ -54,10 +57,48 @@ export function MiniAppRenderer({
   onNavigate,
   onSettingChange,
 }: MiniAppRendererProps) {
+  const styles = useThemeStyles(createStyles);
   const nowMilliseconds = useClock(Object.keys(timers).length > 0);
+  const [keyboardVisible, setKeyboardVisible] = useState(false);
+
+  useEffect(() => {
+    const showSubscription = Keyboard.addListener("keyboardDidShow", () =>
+      setKeyboardVisible(true),
+    );
+    const hideSubscription = Keyboard.addListener("keyboardDidHide", () =>
+      setKeyboardVisible(false),
+    );
+    return () => {
+      showSubscription.remove();
+      hideSubscription.remove();
+    };
+  }, []);
+
+  const liveMetrics = keyboardVisible ? collectLiveMetrics(page.children) : [];
 
   return (
-    <View style={styles.page}>
+    <View style={[styles.page, keyboardVisible ? styles.pageKeyboardVisible : null]}>
+      {liveMetrics.length === 0 ? null : (
+        <View accessibilityLiveRegion="polite" style={styles.keyboardResults}>
+          {liveMetrics.map((metric, index) => {
+            const value = metricValue(metric, timers, nowMilliseconds);
+            const formattedValue = formatDisplayValue(value, metric.format);
+            return (
+              <View
+                key={`${metric.label}-${index}`}
+                accessibilityLabel={`${metric.label}: ${formattedValue}`}
+                accessibilityRole="text"
+                style={styles.keyboardResult}
+              >
+                <Text style={styles.keyboardResultLabel}>{metric.label}</Text>
+                <Text style={[styles.keyboardResultValue, styles.tabularNumbers]}>
+                  {formattedValue}
+                </Text>
+              </View>
+            );
+          })}
+        </View>
+      )}
       <Text style={styles.pageTitle}>{page.title}</Text>
       {page.children.map((node, index) => (
         <NodeView
@@ -70,6 +111,7 @@ export function MiniAppRenderer({
           onAction={onAction}
           onNavigate={onNavigate}
           onSettingChange={onSettingChange}
+          compactFields={keyboardVisible}
         />
       ))}
     </View>
@@ -100,9 +142,11 @@ interface NodeViewProps {
     value: SerializableValue,
     options?: SettingChangeOptions,
   ) => Promise<void>;
+  readonly compactFields: boolean;
 }
 
 function NodeView(props: NodeViewProps) {
+  const styles = useThemeStyles(createStyles);
   const {
     node,
     settings,
@@ -112,9 +156,13 @@ function NodeView(props: NodeViewProps) {
     onAction,
     onNavigate,
     onSettingChange,
+    compactFields,
   } = props;
 
-  const renderChildren = (children: readonly DormantRenderableNode[]) =>
+  const renderChildren = (
+    children: readonly DormantRenderableNode[],
+    childCompactFields = compactFields,
+  ) =>
     children.map((child, index) => (
       <NodeView
         key={`${child.type}-${index}`}
@@ -126,6 +174,7 @@ function NodeView(props: NodeViewProps) {
         onAction={onAction}
         onNavigate={onNavigate}
         onSettingChange={onSettingChange}
+        compactFields={childCompactFields}
       />
     ));
 
@@ -164,7 +213,7 @@ function NodeView(props: NodeViewProps) {
         </View>
       );
     case "row":
-      return <View style={styles.row}>{renderChildren(node.children)}</View>;
+      return <View style={styles.row}>{renderChildren(node.children, true)}</View>;
     case "column":
       return <View style={styles.column}>{renderChildren(node.children)}</View>;
     case "heading":
@@ -191,9 +240,9 @@ function NodeView(props: NodeViewProps) {
           accessible
           accessibilityLabel={badgeAccessibilityLabel(node)}
           accessibilityRole="text"
-          style={[styles.badge, badgeContainerStyle(tone)]}
+          style={[styles.badge, badgeContainerStyle(tone, styles)]}
         >
-          <Text style={[styles.badgeText, badgeTextStyle(tone)]}>{node.text}</Text>
+          <Text style={[styles.badgeText, badgeTextStyle(tone, styles)]}>{node.text}</Text>
         </View>
       );
     }
@@ -230,9 +279,17 @@ function NodeView(props: NodeViewProps) {
     case "metric": {
       const value = metricValue(node, timers, nowMilliseconds);
       return (
-        <View style={styles.metric}>
+        <View
+          style={[styles.metric, node.emphasis === "prominent" ? styles.metricProminent : null]}
+        >
           <Text style={styles.metricLabel}>{node.label}</Text>
-          <Text style={[styles.metricValue, styles.tabularNumbers]}>
+          <Text
+            style={[
+              styles.metricValue,
+              styles.tabularNumbers,
+              node.emphasis === "prominent" ? styles.metricValueProminent : null,
+            ]}
+          >
             {formatDisplayValue(value, node.format)}
           </Text>
         </View>
@@ -279,30 +336,52 @@ function NodeView(props: NodeViewProps) {
           {...(numericNode?.decimalPlaces === undefined
             ? {}
             : { decimalPlaces: numericNode.decimalPlaces })}
+          compact={compactFields}
           onChange={onSettingChange}
         />
       );
     }
     case "button": {
       const iconButton = node as DormantIconActionControl;
-      const destructive = iconButton.intent === "destructive";
+      const tone =
+        iconButton.tone ?? (iconButton.intent === "destructive" ? "destructive" : "primary");
+      const destructive = tone === "destructive" || iconButton.intent === "destructive";
+      const secondary = !destructive && tone === "secondary";
+      const tertiary = !destructive && tone === "tertiary";
       return (
         <Pressable
           accessibilityRole="button"
-          accessibilityState={{ disabled: iconButton.disabled === true }}
+          accessibilityState={{
+            disabled: iconButton.disabled === true,
+            ...(iconButton.active === undefined ? {} : { selected: iconButton.active }),
+          }}
           disabled={iconButton.disabled === true}
           onPress={() => invokeAction(iconButton)}
           style={[
             styles.primaryButton,
+            secondary ? styles.secondaryActionButton : null,
+            tertiary ? styles.tertiaryActionButton : null,
             destructive ? styles.destructiveButton : null,
+            iconButton.active === true ? styles.activeAction : null,
             iconButton.disabled === true ? styles.disabledAction : null,
           ]}
         >
           <View style={styles.primaryButtonContent}>
             {iconButton.icon === undefined ? null : (
-              <HostIcon name={iconButton.icon} tone="inverse" />
+              <HostIcon
+                name={iconButton.icon}
+                tone={secondary || tertiary ? "default" : "inverse"}
+              />
             )}
-            <Text style={styles.primaryButtonText}>{iconButton.label}</Text>
+            <Text
+              style={[
+                styles.primaryButtonText,
+                secondary ? styles.secondaryActionButtonText : null,
+                tertiary ? styles.tertiaryActionButtonText : null,
+              ]}
+            >
+              {iconButton.label}
+            </Text>
           </View>
         </Pressable>
       );
@@ -362,7 +441,7 @@ function NodeView(props: NodeViewProps) {
   }
 }
 
-function badgeContainerStyle(tone: BadgeTone) {
+function badgeContainerStyle(tone: BadgeTone, styles: ReturnType<typeof createStyles>) {
   switch (tone) {
     case "info":
       return styles.badgeInfo;
@@ -377,7 +456,7 @@ function badgeContainerStyle(tone: BadgeTone) {
   }
 }
 
-function badgeTextStyle(tone: BadgeTone) {
+function badgeTextStyle(tone: BadgeTone, styles: ReturnType<typeof createStyles>) {
   switch (tone) {
     case "info":
       return styles.badgeTextInfo;
@@ -392,240 +471,299 @@ function badgeTextStyle(tone: BadgeTone) {
   }
 }
 
-const styles = StyleSheet.create({
-  page: {
-    gap: 16,
-  },
-  pageTitle: {
-    color: "#101828",
-    fontSize: 30,
-    fontWeight: "800",
-  },
-  card: {
-    backgroundColor: "#ffffff",
-    borderRadius: 18,
-    gap: 14,
-    padding: 18,
-  },
-  cardTitle: {
-    color: "#172033",
-    fontSize: 18,
-    fontWeight: "700",
-  },
-  row: {
-    alignItems: "stretch",
-    flexDirection: "row",
-    flexWrap: "wrap",
-    gap: 12,
-  },
-  column: {
-    gap: 12,
-  },
-  headingOne: {
-    color: "#101828",
-    fontSize: 28,
-    fontWeight: "800",
-  },
-  headingTwo: {
-    color: "#172033",
-    fontSize: 20,
-    fontWeight: "700",
-  },
-  headingThree: {
-    color: "#344054",
-    fontSize: 17,
-    fontWeight: "700",
-  },
-  bodyText: {
-    color: "#344054",
-    fontSize: 16,
-  },
-  badge: {
-    alignSelf: "flex-start",
-    borderRadius: 999,
-    borderWidth: 1,
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-  },
-  badgeNeutral: {
-    backgroundColor: "#f2f4f7",
-    borderColor: "#d0d5dd",
-  },
-  badgeInfo: {
-    backgroundColor: "#eff8ff",
-    borderColor: "#b2ddff",
-  },
-  badgeSuccess: {
-    backgroundColor: "#ecfdf3",
-    borderColor: "#abefc6",
-  },
-  badgeWarning: {
-    backgroundColor: "#fffaeb",
-    borderColor: "#fedf89",
-  },
-  badgeDanger: {
-    backgroundColor: "#fef3f2",
-    borderColor: "#fecdca",
-  },
-  badgeText: {
-    fontSize: 13,
-    fontWeight: "700",
-  },
-  badgeTextNeutral: {
-    color: "#344054",
-  },
-  badgeTextInfo: {
-    color: "#175cd3",
-  },
-  badgeTextSuccess: {
-    color: "#067647",
-  },
-  badgeTextWarning: {
-    color: "#b54708",
-  },
-  badgeTextDanger: {
-    color: "#b42318",
-  },
-  progress: {
-    gap: 7,
-    minWidth: 160,
-  },
-  progressHeader: {
-    alignItems: "baseline",
-    flexDirection: "row",
-    gap: 12,
-    justifyContent: "space-between",
-  },
-  progressLabel: {
-    color: "#344054",
-    flexShrink: 1,
-    fontSize: 14,
-    fontWeight: "700",
-  },
-  progressValue: {
-    color: "#475467",
-    fontSize: 13,
-    fontVariant: ["tabular-nums"],
-    fontWeight: "700",
-    marginLeft: "auto",
-  },
-  progressTrack: {
-    backgroundColor: "#e4e7ec",
-    borderRadius: 999,
-    height: 10,
-    overflow: "hidden",
-  },
-  progressFill: {
-    backgroundColor: "#175cd3",
-    borderRadius: 999,
-    height: "100%",
-  },
-  timer: {
-    color: "#101828",
-    fontSize: 38,
-    fontVariant: ["tabular-nums"],
-    fontWeight: "800",
-    letterSpacing: 1,
-    textAlign: "center",
-  },
-  metric: {
-    alignItems: "center",
-    flexGrow: 1,
-    gap: 4,
-  },
-  metricLabel: {
-    color: "#667085",
-    fontSize: 14,
-    fontWeight: "600",
-  },
-  metricValue: {
-    color: "#172033",
-    fontSize: 26,
-    fontWeight: "800",
-  },
-  tabularNumbers: {
-    fontVariant: ["tabular-nums"],
-  },
-  primaryButton: {
-    alignItems: "center",
-    backgroundColor: "#172033",
-    borderRadius: 14,
-    minHeight: 48,
-    paddingHorizontal: 18,
-    paddingVertical: 14,
-  },
-  primaryButtonContent: {
-    alignItems: "center",
-    flexDirection: "row",
-    gap: 7,
-    justifyContent: "center",
-    width: "100%",
-  },
-  destructiveButton: {
-    backgroundColor: "#b42318",
-  },
-  disabledAction: {
-    opacity: 0.45,
-  },
-  primaryButtonText: {
-    color: "#ffffff",
-    flex: 1,
-    fontSize: 17,
-    fontWeight: "700",
-    minWidth: 0,
-    textAlign: "center",
-  },
-  secondaryButton: {
-    alignItems: "center",
-    backgroundColor: "#ffffff",
-    borderColor: "#98a2b3",
-    borderRadius: 14,
-    borderWidth: 1,
-    minHeight: 48,
-    paddingHorizontal: 18,
-    paddingVertical: 14,
-  },
-  secondaryButtonText: {
-    color: "#344054",
-    fontSize: 17,
-    fontWeight: "700",
-  },
-  summaryRow: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    gap: 8,
-  },
-  summaryEntry: {
-    backgroundColor: "#f3f5f8",
-    borderRadius: 12,
-    flexGrow: 1,
-    gap: 4,
-    minWidth: 96,
-    padding: 12,
-  },
-  summaryLabel: {
-    color: "#667085",
-    fontSize: 12,
-    fontWeight: "600",
-  },
-  summaryValue: {
-    color: "#172033",
-    fontSize: 16,
-    fontWeight: "700",
-  },
-  emptyState: {
-    alignItems: "center",
-    gap: 5,
-    paddingVertical: 16,
-  },
-  emptyTitle: {
-    color: "#344054",
-    fontSize: 16,
-    fontWeight: "700",
-  },
-  emptyDescription: {
-    color: "#667085",
-    fontSize: 14,
-    textAlign: "center",
-  },
-});
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
+    page: {
+      gap: 16,
+    },
+    pageKeyboardVisible: {
+      gap: 10,
+    },
+    keyboardResults: {
+      backgroundColor: colors.brandTint,
+      borderColor: colors.border,
+      borderRadius: 14,
+      borderWidth: 1,
+      flexDirection: "row",
+      flexWrap: "wrap",
+      gap: 12,
+      paddingHorizontal: 14,
+      paddingVertical: 10,
+    },
+    keyboardResult: {
+      flexBasis: "42%",
+      flexGrow: 1,
+      gap: 2,
+      minWidth: 96,
+    },
+    keyboardResultLabel: {
+      color: colors.textMuted,
+      fontSize: 12,
+      fontWeight: "600",
+    },
+    keyboardResultValue: {
+      color: colors.brand,
+      fontSize: 20,
+      fontWeight: "800",
+    },
+    pageTitle: {
+      color: colors.text,
+      fontSize: 30,
+      fontWeight: "800",
+    },
+    card: {
+      backgroundColor: colors.surface,
+      borderRadius: 18,
+      gap: 14,
+      padding: 18,
+    },
+    cardTitle: {
+      color: colors.text,
+      fontSize: 18,
+      fontWeight: "700",
+    },
+    row: {
+      alignItems: "stretch",
+      flexDirection: "row",
+      flexWrap: "wrap",
+      gap: 12,
+    },
+    column: {
+      gap: 12,
+    },
+    headingOne: {
+      color: colors.text,
+      fontSize: 28,
+      fontWeight: "800",
+    },
+    headingTwo: {
+      color: colors.text,
+      fontSize: 20,
+      fontWeight: "700",
+    },
+    headingThree: {
+      color: colors.textMuted,
+      fontSize: 17,
+      fontWeight: "700",
+    },
+    bodyText: {
+      color: colors.textMuted,
+      fontSize: 16,
+    },
+    badge: {
+      alignSelf: "flex-start",
+      borderRadius: 999,
+      borderWidth: 1,
+      paddingHorizontal: 10,
+      paddingVertical: 5,
+    },
+    badgeNeutral: {
+      backgroundColor: colors.surfaceMuted,
+      borderColor: colors.border,
+    },
+    badgeInfo: {
+      backgroundColor: colors.infoBackground,
+      borderColor: colors.infoBorder,
+    },
+    badgeSuccess: {
+      backgroundColor: colors.successBackground,
+      borderColor: colors.successBorder,
+    },
+    badgeWarning: {
+      backgroundColor: colors.warningBackground,
+      borderColor: colors.warningBorder,
+    },
+    badgeDanger: {
+      backgroundColor: colors.dangerBackground,
+      borderColor: colors.dangerBorder,
+    },
+    badgeText: {
+      fontSize: 13,
+      fontWeight: "700",
+    },
+    badgeTextNeutral: {
+      color: colors.textMuted,
+    },
+    badgeTextInfo: {
+      color: colors.info,
+    },
+    badgeTextSuccess: {
+      color: colors.success,
+    },
+    badgeTextWarning: {
+      color: colors.warning,
+    },
+    badgeTextDanger: {
+      color: colors.danger,
+    },
+    progress: {
+      gap: 7,
+      minWidth: 160,
+    },
+    progressHeader: {
+      alignItems: "baseline",
+      flexDirection: "row",
+      gap: 12,
+      justifyContent: "space-between",
+    },
+    progressLabel: {
+      color: colors.textMuted,
+      flexShrink: 1,
+      fontSize: 14,
+      fontWeight: "700",
+    },
+    progressValue: {
+      color: colors.textSubtle,
+      fontSize: 13,
+      fontVariant: ["tabular-nums"],
+      fontWeight: "700",
+      marginLeft: "auto",
+    },
+    progressTrack: {
+      backgroundColor: colors.surfaceMuted,
+      borderRadius: 999,
+      height: 10,
+      overflow: "hidden",
+    },
+    progressFill: {
+      backgroundColor: colors.info,
+      borderRadius: 999,
+      height: "100%",
+    },
+    timer: {
+      color: colors.text,
+      fontSize: 38,
+      fontVariant: ["tabular-nums"],
+      fontWeight: "800",
+      letterSpacing: 1,
+      textAlign: "center",
+    },
+    metric: {
+      alignItems: "center",
+      flexGrow: 1,
+      gap: 4,
+    },
+    metricProminent: {
+      flexBasis: "100%",
+      paddingVertical: 6,
+    },
+    metricLabel: {
+      color: colors.textSubtle,
+      fontSize: 14,
+      fontWeight: "600",
+    },
+    metricValue: {
+      color: colors.text,
+      fontSize: 26,
+      fontWeight: "800",
+    },
+    metricValueProminent: {
+      fontSize: 34,
+    },
+    tabularNumbers: {
+      fontVariant: ["tabular-nums"],
+    },
+    primaryButton: {
+      alignItems: "center",
+      backgroundColor: colors.brand,
+      borderRadius: 14,
+      minHeight: 48,
+      paddingHorizontal: 18,
+      paddingVertical: 14,
+    },
+    primaryButtonContent: {
+      alignItems: "center",
+      flexDirection: "row",
+      gap: 7,
+      justifyContent: "center",
+      width: "100%",
+    },
+    destructiveButton: {
+      backgroundColor: colors.danger,
+    },
+    secondaryActionButton: {
+      backgroundColor: colors.surface,
+      borderColor: colors.border,
+      borderWidth: 1,
+    },
+    tertiaryActionButton: {
+      backgroundColor: "transparent",
+      borderColor: "transparent",
+      borderWidth: 1,
+    },
+    secondaryActionButtonText: {
+      color: colors.text,
+    },
+    tertiaryActionButtonText: {
+      color: colors.brand,
+    },
+    activeAction: {
+      borderColor: colors.accent,
+      borderWidth: 2,
+    },
+    disabledAction: {
+      opacity: 0.45,
+    },
+    primaryButtonText: {
+      color: colors.onBrand,
+      flex: 1,
+      fontSize: 17,
+      fontWeight: "700",
+      minWidth: 0,
+      textAlign: "center",
+    },
+    secondaryButton: {
+      alignItems: "center",
+      backgroundColor: colors.surface,
+      borderColor: colors.border,
+      borderRadius: 14,
+      borderWidth: 1,
+      minHeight: 48,
+      paddingHorizontal: 18,
+      paddingVertical: 14,
+    },
+    secondaryButtonText: {
+      color: colors.text,
+      fontSize: 17,
+      fontWeight: "700",
+    },
+    summaryRow: {
+      flexDirection: "row",
+      flexWrap: "wrap",
+      gap: 8,
+    },
+    summaryEntry: {
+      backgroundColor: colors.surfaceMuted,
+      borderRadius: 12,
+      flexGrow: 1,
+      gap: 4,
+      minWidth: 96,
+      padding: 12,
+    },
+    summaryLabel: {
+      color: colors.textSubtle,
+      fontSize: 12,
+      fontWeight: "600",
+    },
+    summaryValue: {
+      color: colors.text,
+      fontSize: 16,
+      fontWeight: "700",
+    },
+    emptyState: {
+      alignItems: "center",
+      gap: 5,
+      paddingVertical: 16,
+    },
+    emptyTitle: {
+      color: colors.textMuted,
+      fontSize: 16,
+      fontWeight: "700",
+    },
+    emptyDescription: {
+      color: colors.textSubtle,
+      fontSize: 14,
+      textAlign: "center",
+    },
+  });
+}

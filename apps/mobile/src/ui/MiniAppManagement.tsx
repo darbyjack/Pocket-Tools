@@ -3,7 +3,8 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import type { InstalledMiniApp } from "../storage/database";
 import { ScreenScrollView } from "./ScreenScrollView";
-import { colors, radii, spacing } from "./theme";
+import { useThemeStyles } from "./ThemeProvider";
+import { radii, spacing, type ThemeColors } from "./theme";
 
 export interface MiniAppManagementProps {
   readonly app: InstalledMiniApp;
@@ -29,6 +30,7 @@ export function MiniAppManagement({
   onRollback,
 }: MiniAppManagementProps) {
   const canRollback = app.activeSource !== app.lastKnownGoodSource;
+  const styles = useThemeStyles(createStyles);
 
   return (
     <ScreenScrollView contentContainerStyle={styles.content}>
@@ -79,6 +81,7 @@ function ManagementSection({
   readonly children: ReactNode;
   readonly title: string;
 }) {
+  const styles = useThemeStyles(createStyles);
   return (
     <View style={styles.section}>
       <Text style={styles.sectionTitle}>{title}</Text>
@@ -96,6 +99,7 @@ function ManagementRow({
   readonly label: string;
   readonly onPress: () => void;
 }) {
+  const styles = useThemeStyles(createStyles);
   return (
     <Pressable
       accessibilityRole="button"
@@ -110,86 +114,89 @@ function ManagementRow({
   );
 }
 
-const styles = StyleSheet.create({
-  content: {
-    gap: spacing.section,
-    padding: spacing.screen,
-    paddingBottom: 48,
-  },
-  toolbar: {
-    alignItems: "flex-start",
-    flexDirection: "row",
-    gap: 14,
-  },
-  backButton: {
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
-    borderRadius: radii.button,
-    borderWidth: 1,
-    paddingHorizontal: 13,
-    paddingVertical: 9,
-  },
-  backButtonText: {
-    color: colors.brand,
-    fontSize: 14,
-    fontWeight: "700",
-  },
-  titleCopy: {
-    flex: 1,
-    gap: 4,
-    paddingTop: 2,
-  },
-  title: {
-    color: colors.text,
-    fontSize: 24,
-    fontWeight: "800",
-  },
-  description: {
-    color: colors.textMuted,
-    fontSize: 14,
-    lineHeight: 20,
-  },
-  section: {
-    gap: 8,
-  },
-  sectionTitle: {
-    color: colors.textMuted,
-    fontSize: 13,
-    fontWeight: "700",
-    letterSpacing: 0.4,
-    textTransform: "uppercase",
-  },
-  sectionCard: {
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
-    borderRadius: radii.card,
-    borderWidth: 1,
-    overflow: "hidden",
-  },
-  row: {
-    alignItems: "center",
-    borderBottomColor: colors.border,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    flexDirection: "row",
-    gap: 12,
-    minHeight: 54,
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-  },
-  rowLabel: {
-    color: colors.text,
-    flex: 1,
-    fontSize: 16,
-    fontWeight: "600",
-  },
-  destructiveLabel: {
-    color: colors.danger,
-  },
-  chevron: {
-    color: colors.textMuted,
-    fontSize: 24,
-  },
-  pressed: {
-    backgroundColor: colors.surfaceMuted,
-  },
-});
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
+    content: {
+      gap: spacing.section,
+      padding: spacing.screen,
+      paddingBottom: 48,
+    },
+    toolbar: {
+      alignItems: "flex-start",
+      flexDirection: "row",
+      gap: 14,
+    },
+    backButton: {
+      backgroundColor: colors.surface,
+      borderColor: colors.border,
+      borderRadius: radii.button,
+      borderWidth: 1,
+      minHeight: 48,
+      paddingHorizontal: 13,
+      paddingVertical: 9,
+    },
+    backButtonText: {
+      color: colors.brand,
+      fontSize: 14,
+      fontWeight: "700",
+    },
+    titleCopy: {
+      flex: 1,
+      gap: 4,
+      paddingTop: 2,
+    },
+    title: {
+      color: colors.text,
+      fontSize: 24,
+      fontWeight: "800",
+    },
+    description: {
+      color: colors.textMuted,
+      fontSize: 14,
+      lineHeight: 20,
+    },
+    section: {
+      gap: 8,
+    },
+    sectionTitle: {
+      color: colors.textMuted,
+      fontSize: 13,
+      fontWeight: "700",
+      letterSpacing: 0.4,
+      textTransform: "uppercase",
+    },
+    sectionCard: {
+      backgroundColor: colors.surface,
+      borderColor: colors.border,
+      borderRadius: radii.card,
+      borderWidth: 1,
+      overflow: "hidden",
+    },
+    row: {
+      alignItems: "center",
+      borderBottomColor: colors.border,
+      borderBottomWidth: StyleSheet.hairlineWidth,
+      flexDirection: "row",
+      gap: 12,
+      minHeight: 54,
+      paddingHorizontal: 16,
+      paddingVertical: 12,
+    },
+    rowLabel: {
+      color: colors.text,
+      flex: 1,
+      fontSize: 16,
+      fontWeight: "600",
+    },
+    destructiveLabel: {
+      color: colors.danger,
+    },
+    chevron: {
+      color: colors.textMuted,
+      fontSize: 24,
+    },
+    pressed: {
+      backgroundColor: colors.surfaceMuted,
+    },
+  });
+}

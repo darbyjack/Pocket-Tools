@@ -3,7 +3,7 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "Pocket Tools 0.1.0",
-  "documentNamespace": "https://github.com/darbyjack/Pocket-Tools/sbom/0.1.0/3fe2b8760317b7de0aba0bb7c1bc24457ff816cbd9c9e379ef4eaf3d7076d725",
+  "documentNamespace": "https://github.com/darbyjack/Pocket-Tools/sbom/0.1.0/aef0a4ab721dd47504168121989f0a73f2cb0c395a6dc26ca566906795c51131",
   "creationInfo": {
     "created": "1970-01-01T00:00:00.000Z",
     "creators": ["Tool: Pocket Tools deterministic license tooling"]
@@ -3523,23 +3523,6 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm--babel-helper-string-parser-7.29.7-2d6a4b723df2",
-      "name": "@babel/helper-string-parser",
-      "versionInfo": "7.29.7",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40babel/helper-string-parser@7.29.7"
-        }
-      ]
-    },
-    {
       "SPDXID": "SPDXRef-npm--babel-helper-validator-identifier-7.29.17-b28544a20dda",
       "name": "@babel/helper-validator-identifier",
       "versionInfo": "7.29.17",
@@ -4407,40 +4390,6 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm--babel-types-7.29.8-3106daeb2932",
-      "name": "@babel/types",
-      "versionInfo": "7.29.8",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40babel/types@7.29.8"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm--expo-cli-57.0.11-feeb5ec61578",
-      "name": "@expo/cli",
-      "versionInfo": "57.0.11",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40expo/cli@57.0.11"
-        }
-      ]
-    },
-    {
       "SPDXID": "SPDXRef-npm--expo-cli-58.1.24-fff40506c5a9",
       "name": "@expo/cli",
       "versionInfo": "58.1.24",
@@ -4454,23 +4403,6 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:npm/%40expo/cli@58.1.24"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm--expo-code-signing-certificates-0.0.6-89bbe7a95d1a",
-      "name": "@expo/code-signing-certificates",
-      "versionInfo": "0.0.6",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40expo/code-signing-certificates@0.0.6"
         }
       ]
     },
@@ -4492,23 +4424,6 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm--expo-config-plugins-57.0.6-2b92a32dba0f",
-      "name": "@expo/config-plugins",
-      "versionInfo": "57.0.6",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40expo/config-plugins@57.0.6"
-        }
-      ]
-    },
-    {
       "SPDXID": "SPDXRef-npm--expo-config-plugins-58.0.14-b1f2f6cc8fdd",
       "name": "@expo/config-plugins",
       "versionInfo": "58.0.14",
@@ -4522,23 +4437,6 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:npm/%40expo/config-plugins@58.0.14"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm--expo-config-types-57.0.2-772be2704d1e",
-      "name": "@expo/config-types",
-      "versionInfo": "57.0.2",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40expo/config-types@57.0.2"
         }
       ]
     },
@@ -4560,23 +4458,6 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm--expo-config-57.0.6-7f10f2ccbeea",
-      "name": "@expo/config",
-      "versionInfo": "57.0.6",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40expo/config@57.0.6"
-        }
-      ]
-    },
-    {
       "SPDXID": "SPDXRef-npm--expo-config-58.0.13-59d083409738",
       "name": "@expo/config",
       "versionInfo": "58.0.13",
@@ -4590,23 +4471,6 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:npm/%40expo/config@58.0.13"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm--expo-devcert-1.2.1-8d85944b63e2",
-      "name": "@expo/devcert",
-      "versionInfo": "1.2.1",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40expo/devcert@1.2.1"
         }
       ]
     },
@@ -4628,23 +4492,6 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm--expo-devtools-57.0.1-13b084024797",
-      "name": "@expo/devtools",
-      "versionInfo": "57.0.1",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40expo/devtools@57.0.1"
-        }
-      ]
-    },
-    {
       "SPDXID": "SPDXRef-npm--expo-devtools-58.0.2-5509e57d697a",
       "name": "@expo/devtools",
       "versionInfo": "58.0.2",
@@ -4658,23 +4505,6 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:npm/%40expo/devtools@58.0.2"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm--expo-dom-webview-57.0.1-4747d19862c6",
-      "name": "@expo/dom-webview",
-      "versionInfo": "57.0.1",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40expo/dom-webview@57.0.1"
         }
       ]
     },
@@ -4696,23 +4526,6 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm--expo-env-2.4.2-e80db337b2d7",
-      "name": "@expo/env",
-      "versionInfo": "2.4.2",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40expo/env@2.4.2"
-        }
-      ]
-    },
-    {
       "SPDXID": "SPDXRef-npm--expo-env-2.6.0-9c3a6bf9de6b",
       "name": "@expo/env",
       "versionInfo": "2.6.0",
@@ -4726,40 +4539,6 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:npm/%40expo/env@2.6.0"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm--expo-expo-modules-macros-plugin-0.6.1-a9b72b527dd5",
-      "name": "@expo/expo-modules-macros-plugin",
-      "versionInfo": "0.6.1",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40expo/expo-modules-macros-plugin@0.6.1"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm--expo-fingerprint-0.20.6-776a2f5c109f",
-      "name": "@expo/fingerprint",
-      "versionInfo": "0.20.6",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40expo/fingerprint@0.20.6"
         }
       ]
     },
@@ -4781,23 +4560,6 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm--expo-image-utils-0.11.4-5bc75a9f35a5",
-      "name": "@expo/image-utils",
-      "versionInfo": "0.11.4",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40expo/image-utils@0.11.4"
-        }
-      ]
-    },
-    {
       "SPDXID": "SPDXRef-npm--expo-image-utils-0.12.7-2ecd07d8f8e6",
       "name": "@expo/image-utils",
       "versionInfo": "0.12.7",
@@ -4811,23 +4573,6 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:npm/%40expo/image-utils@0.12.7"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm--expo-inline-modules-0.1.4-723e6cd09510",
-      "name": "@expo/inline-modules",
-      "versionInfo": "0.1.4",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40expo/inline-modules@0.1.4"
         }
       ]
     },
@@ -4849,23 +4594,6 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm--expo-json-file-11.0.1-89f6230e720e",
-      "name": "@expo/json-file",
-      "versionInfo": "11.0.1",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40expo/json-file@11.0.1"
-        }
-      ]
-    },
-    {
       "SPDXID": "SPDXRef-npm--expo-json-file-11.2.1-f9df288a0b1d",
       "name": "@expo/json-file",
       "versionInfo": "11.2.1",
@@ -4879,23 +4607,6 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:npm/%40expo/json-file@11.2.1"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm--expo-local-build-cache-provider-57.0.5-7edb053fa019",
-      "name": "@expo/local-build-cache-provider",
-      "versionInfo": "57.0.5",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40expo/local-build-cache-provider@57.0.5"
         }
       ]
     },
@@ -4934,23 +4645,6 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm--expo-log-box-57.0.2-7056a6943e03",
-      "name": "@expo/log-box",
-      "versionInfo": "57.0.2",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40expo/log-box@57.0.2"
-        }
-      ]
-    },
-    {
       "SPDXID": "SPDXRef-npm--expo-log-box-58.0.16-c9ccbcd97f93",
       "name": "@expo/log-box",
       "versionInfo": "58.0.16",
@@ -4964,23 +4658,6 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:npm/%40expo/log-box@58.0.16"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm--expo-metro-config-57.0.7-55e6088dc9a5",
-      "name": "@expo/metro-config",
-      "versionInfo": "57.0.7",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40expo/metro-config@57.0.7"
         }
       ]
     },
@@ -5002,23 +4679,6 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm--expo-metro-file-map-57.0.1-d8a75a8dbd44",
-      "name": "@expo/metro-file-map",
-      "versionInfo": "57.0.1",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40expo/metro-file-map@57.0.1"
-        }
-      ]
-    },
-    {
       "SPDXID": "SPDXRef-npm--expo-metro-file-map-58.0.9-f3f7203c6843",
       "name": "@expo/metro-file-map",
       "versionInfo": "58.0.9",
@@ -5032,23 +4692,6 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:npm/%40expo/metro-file-map@58.0.9"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm--expo-metro-56.0.0-87d75a8a36e3",
-      "name": "@expo/metro",
-      "versionInfo": "56.0.0",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40expo/metro@56.0.0"
         }
       ]
     },
@@ -5070,23 +4713,6 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm--expo-osascript-2.7.1-2ca921a6d5e6",
-      "name": "@expo/osascript",
-      "versionInfo": "2.7.1",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40expo/osascript@2.7.1"
-        }
-      ]
-    },
-    {
       "SPDXID": "SPDXRef-npm--expo-osascript-2.8.1-36514cdf6d1a",
       "name": "@expo/osascript",
       "versionInfo": "2.8.1",
@@ -5100,23 +4726,6 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:npm/%40expo/osascript@2.8.1"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm--expo-package-manager-1.13.1-ef2d103e215e",
-      "name": "@expo/package-manager",
-      "versionInfo": "1.13.1",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40expo/package-manager@1.13.1"
         }
       ]
     },
@@ -5172,40 +4781,6 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm--expo-plist-0.8.1-dab0f600a6aa",
-      "name": "@expo/plist",
-      "versionInfo": "0.8.1",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40expo/plist@0.8.1"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm--expo-prebuild-config-57.0.10-9b0368c68d28",
-      "name": "@expo/prebuild-config",
-      "versionInfo": "57.0.10",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40expo/prebuild-config@57.0.10"
-        }
-      ]
-    },
-    {
       "SPDXID": "SPDXRef-npm--expo-prebuild-config-58.0.21-cebcafc51c92",
       "name": "@expo/prebuild-config",
       "versionInfo": "58.0.21",
@@ -5219,23 +4794,6 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:npm/%40expo/prebuild-config@58.0.21"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm--expo-require-utils-57.0.4-bc96e7bfab09",
-      "name": "@expo/require-utils",
-      "versionInfo": "57.0.4",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40expo/require-utils@57.0.4"
         }
       ]
     },
@@ -5257,23 +4815,6 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm--expo-router-server-57.0.4-39668b46056a",
-      "name": "@expo/router-server",
-      "versionInfo": "57.0.4",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40expo/router-server@57.0.4"
-        }
-      ]
-    },
-    {
       "SPDXID": "SPDXRef-npm--expo-router-server-58.0.26-dcd77632e417",
       "name": "@expo/router-server",
       "versionInfo": "58.0.26",
@@ -5291,23 +4832,6 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm--expo-schema-utils-57.0.2-98e94fcbd544",
-      "name": "@expo/schema-utils",
-      "versionInfo": "57.0.2",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40expo/schema-utils@57.0.2"
-        }
-      ]
-    },
-    {
       "SPDXID": "SPDXRef-npm--expo-schema-utils-58.0.3-31a2e0ddc779",
       "name": "@expo/schema-utils",
       "versionInfo": "58.0.3",
@@ -5321,23 +4845,6 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:npm/%40expo/schema-utils@58.0.3"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm--expo-sdk-runtime-versions-1.0.0-3f89d060dc4b",
-      "name": "@expo/sdk-runtime-versions",
-      "versionInfo": "1.0.0",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40expo/sdk-runtime-versions@1.0.0"
         }
       ]
     },
@@ -5410,23 +4917,6 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm--expo-ws-tunnel-2.0.0-31a4c434397e",
-      "name": "@expo/ws-tunnel",
-      "versionInfo": "2.0.0",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40expo/ws-tunnel@2.0.0"
-        }
-      ]
-    },
-    {
       "SPDXID": "SPDXRef-npm--expo-ws-tunnel-2.1.1-7c53f3863688",
       "name": "@expo/ws-tunnel",
       "versionInfo": "2.1.1",
@@ -5440,23 +4930,6 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:npm/%40expo/ws-tunnel@2.1.1"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm--expo-xcpretty-4.4.4-9f5bd7429e4a",
-      "name": "@expo/xcpretty",
-      "versionInfo": "4.4.4",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "BSD-3-Clause",
-      "licenseDeclared": "BSD-3-Clause",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40expo/xcpretty@4.4.4"
         }
       ]
     },
@@ -5733,40 +5206,6 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm--react-native-assets-registry-0.86.2-8dce66ba7180",
-      "name": "@react-native/assets-registry",
-      "versionInfo": "0.86.2",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40react-native/assets-registry@0.86.2"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm--react-native-babel-plugin-codegen-0.86.2-847c4db56d75",
-      "name": "@react-native/babel-plugin-codegen",
-      "versionInfo": "0.86.2",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40react-native/babel-plugin-codegen@0.86.2"
-        }
-      ]
-    },
-    {
       "SPDXID": "SPDXRef-npm--react-native-babel-plugin-codegen-0.88.2-1a1abe5a8eca",
       "name": "@react-native/babel-plugin-codegen",
       "versionInfo": "0.88.2",
@@ -5780,23 +5219,6 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:npm/%40react-native/babel-plugin-codegen@0.88.2"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm--react-native-codegen-0.86.2-17555532e7bf",
-      "name": "@react-native/codegen",
-      "versionInfo": "0.86.2",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40react-native/codegen@0.86.2"
         }
       ]
     },
@@ -5818,23 +5240,6 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm--react-native-community-cli-plugin-0.86.2-682da2d7acea",
-      "name": "@react-native/community-cli-plugin",
-      "versionInfo": "0.86.2",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40react-native/community-cli-plugin@0.86.2"
-        }
-      ]
-    },
-    {
       "SPDXID": "SPDXRef-npm--react-native-community-cli-plugin-0.88.2-9b7f6736cea5",
       "name": "@react-native/community-cli-plugin",
       "versionInfo": "0.88.2",
@@ -5848,23 +5253,6 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:npm/%40react-native/community-cli-plugin@0.88.2"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm--react-native-debugger-frontend-0.86.2-989c8998e3cb",
-      "name": "@react-native/debugger-frontend",
-      "versionInfo": "0.86.2",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "BSD-3-Clause",
-      "licenseDeclared": "BSD-3-Clause",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40react-native/debugger-frontend@0.86.2"
         }
       ]
     },
@@ -5886,23 +5274,6 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm--react-native-debugger-shell-0.86.2-9f1a259485d8",
-      "name": "@react-native/debugger-shell",
-      "versionInfo": "0.86.2",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40react-native/debugger-shell@0.86.2"
-        }
-      ]
-    },
-    {
       "SPDXID": "SPDXRef-npm--react-native-debugger-shell-0.88.2-cc637e8161b7",
       "name": "@react-native/debugger-shell",
       "versionInfo": "0.88.2",
@@ -5916,23 +5287,6 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:npm/%40react-native/debugger-shell@0.88.2"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm--react-native-dev-middleware-0.86.2-9ef31446290c",
-      "name": "@react-native/dev-middleware",
-      "versionInfo": "0.86.2",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40react-native/dev-middleware@0.86.2"
         }
       ]
     },
@@ -5954,23 +5308,6 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm--react-native-gradle-plugin-0.86.2-1c123f0c1e6c",
-      "name": "@react-native/gradle-plugin",
-      "versionInfo": "0.86.2",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40react-native/gradle-plugin@0.86.2"
-        }
-      ]
-    },
-    {
       "SPDXID": "SPDXRef-npm--react-native-gradle-plugin-0.88.2-eebaeca5e295",
       "name": "@react-native/gradle-plugin",
       "versionInfo": "0.88.2",
@@ -5988,23 +5325,6 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm--react-native-js-polyfills-0.86.2-b73ab6b881db",
-      "name": "@react-native/js-polyfills",
-      "versionInfo": "0.86.2",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40react-native/js-polyfills@0.86.2"
-        }
-      ]
-    },
-    {
       "SPDXID": "SPDXRef-npm--react-native-js-polyfills-0.88.2-2d35fe64a3da",
       "name": "@react-native/js-polyfills",
       "versionInfo": "0.88.2",
@@ -6018,23 +5338,6 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:npm/%40react-native/js-polyfills@0.88.2"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm--react-native-normalize-colors-0.86.2-c722c2a13f20",
-      "name": "@react-native/normalize-colors",
-      "versionInfo": "0.86.2",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40react-native/normalize-colors@0.86.2"
         }
       ]
     },
@@ -6069,23 +5372,6 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:npm/%40react-native/normalize-colors@0.88.2"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm--react-native-virtualized-lists-0.86.2-0fef4cfaedd1",
-      "name": "@react-native/virtualized-lists",
-      "versionInfo": "0.86.2",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40react-native/virtualized-lists@0.86.2"
         }
       ]
     },
@@ -6256,23 +5542,6 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:npm/%40types/istanbul-reports@3.0.4"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm--types-node-26.1.2-203b1b84b53b",
-      "name": "@types/node",
-      "versionInfo": "26.1.2",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40types/node@26.1.2"
         }
       ]
     },
@@ -6464,23 +5733,6 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm-abort-controller-3.0.0-6dd4322b5d13",
-      "name": "abort-controller",
-      "versionInfo": "3.0.0",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/abort-controller@3.0.0"
-        }
-      ]
-    },
-    {
       "SPDXID": "SPDXRef-npm-accepts-1.3.8-c927f5f9b567",
       "name": "accepts",
       "versionInfo": "1.3.8",
@@ -6545,23 +5797,6 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:npm/agent-base@7.1.4"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm-agent-cli-detector-0.1.4-320fda9a01cd",
-      "name": "agent-cli-detector",
-      "versionInfo": "0.1.4",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/agent-cli-detector@0.1.4"
         }
       ]
     },
@@ -6838,23 +6073,6 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm-babel-plugin-react-native-web-0.21.2-afbf9c3c27bc",
-      "name": "babel-plugin-react-native-web",
-      "versionInfo": "0.21.2",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/babel-plugin-react-native-web@0.21.2"
-        }
-      ]
-    },
-    {
       "SPDXID": "SPDXRef-npm-babel-plugin-react-native-web-0.21.4-ebe6483892ae",
       "name": "babel-plugin-react-native-web",
       "versionInfo": "0.21.4",
@@ -6868,23 +6086,6 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:npm/babel-plugin-react-native-web@0.21.4"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm-babel-plugin-syntax-hermes-parser-0.36.0-001e09a3c95a",
-      "name": "babel-plugin-syntax-hermes-parser",
-      "versionInfo": "0.36.0",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/babel-plugin-syntax-hermes-parser@0.36.0"
         }
       ]
     },
@@ -6919,23 +6120,6 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:npm/babel-plugin-transform-flow-enums@0.0.2"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm-babel-preset-expo-57.0.5-cdc906f7cd90",
-      "name": "babel-preset-expo",
-      "versionInfo": "57.0.5",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/babel-preset-expo@57.0.5"
         }
       ]
     },
@@ -7093,23 +6277,6 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm-braces-3.0.3-430a88ab1e9f",
-      "name": "braces",
-      "versionInfo": "3.0.3",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/braces@3.0.3"
-        }
-      ]
-    },
-    {
       "SPDXID": "SPDXRef-npm-browserslist-4.28.7-997b1a5efa89",
       "name": "browserslist",
       "versionInfo": "4.28.7",
@@ -7242,57 +6409,6 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:npm/chalk@4.1.2"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm-chrome-launcher-0.15.2-bc8851022e12",
-      "name": "chrome-launcher",
-      "versionInfo": "0.15.2",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "Apache-2.0",
-      "licenseDeclared": "Apache-2.0",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/chrome-launcher@0.15.2"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm-chromium-edge-launcher-0.3.0-81f9f059a7ec",
-      "name": "chromium-edge-launcher",
-      "versionInfo": "0.3.0",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "Apache-2.0",
-      "licenseDeclared": "Apache-2.0",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/chromium-edge-launcher@0.3.0"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm-ci-info-2.0.0-c951f8972e36",
-      "name": "ci-info",
-      "versionInfo": "2.0.0",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/ci-info@2.0.0"
         }
       ]
     },
@@ -7671,23 +6787,6 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm-deepmerge-4.3.1-f79bd1f55d17",
-      "name": "deepmerge",
-      "versionInfo": "4.3.1",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/deepmerge@4.3.1"
-        }
-      ]
-    },
-    {
       "SPDXID": "SPDXRef-npm-defaults-1.0.4-0fc24e43625f",
       "name": "defaults",
       "versionInfo": "1.0.4",
@@ -7960,23 +7059,6 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm-escape-string-regexp-4.0.0-e254a8b56aed",
-      "name": "escape-string-regexp",
-      "versionInfo": "4.0.0",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/escape-string-regexp@4.0.0"
-        }
-      ]
-    },
-    {
       "SPDXID": "SPDXRef-npm-etag-1.8.1-51fac920df3d",
       "name": "etag",
       "versionInfo": "1.8.1",
@@ -7990,40 +7072,6 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:npm/etag@1.8.1"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm-event-target-shim-5.0.1-f540dffaa308",
-      "name": "event-target-shim",
-      "versionInfo": "5.0.1",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/event-target-shim@5.0.1"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm-expo-asset-57.0.8-f466239f0104",
-      "name": "expo-asset",
-      "versionInfo": "57.0.8",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/expo-asset@57.0.8"
         }
       ]
     },
@@ -8075,23 +7123,6 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:npm/expo-clipboard@58.0.4"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm-expo-constants-57.0.8-01e88af6a5e3",
-      "name": "expo-constants",
-      "versionInfo": "57.0.8",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/expo-constants@57.0.8"
         }
       ]
     },
@@ -8181,23 +7212,6 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm-expo-file-system-57.0.1-53276960cbc2",
-      "name": "expo-file-system",
-      "versionInfo": "57.0.1",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/expo-file-system@57.0.1"
-        }
-      ]
-    },
-    {
       "SPDXID": "SPDXRef-npm-expo-file-system-58.0.17-17cf0b6ef3a7",
       "name": "expo-file-system",
       "versionInfo": "58.0.17",
@@ -8211,23 +7225,6 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:npm/expo-file-system@58.0.17"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm-expo-font-57.0.1-ca53585bedab",
-      "name": "expo-font",
-      "versionInfo": "57.0.1",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/expo-font@57.0.1"
         }
       ]
     },
@@ -8266,23 +7263,6 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm-expo-keep-awake-57.0.1-e5bcaadc6e01",
-      "name": "expo-keep-awake",
-      "versionInfo": "57.0.1",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/expo-keep-awake@57.0.1"
-        }
-      ]
-    },
-    {
       "SPDXID": "SPDXRef-npm-expo-keep-awake-58.0.4-950af90f0e92",
       "name": "expo-keep-awake",
       "versionInfo": "58.0.4",
@@ -8313,23 +7293,6 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:npm/expo-manifests@58.0.1"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm-expo-modules-autolinking-57.0.9-c6443fa60b2c",
-      "name": "expo-modules-autolinking",
-      "versionInfo": "57.0.9",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/expo-modules-autolinking@57.0.9"
         }
       ]
     },
@@ -8368,23 +7331,6 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm-expo-modules-core-57.0.8-202768a161b9",
-      "name": "expo-modules-core",
-      "versionInfo": "57.0.8",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/expo-modules-core@57.0.8"
-        }
-      ]
-    },
-    {
       "SPDXID": "SPDXRef-npm-expo-modules-core-58.2.1-0d96cef8c362",
       "name": "expo-modules-core",
       "versionInfo": "58.2.1",
@@ -8398,23 +7344,6 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:npm/expo-modules-core@58.2.1"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm-expo-modules-jsi-57.0.4-57962747cb55",
-      "name": "expo-modules-jsi",
-      "versionInfo": "57.0.4",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/expo-modules-jsi@57.0.4"
         }
       ]
     },
@@ -8449,23 +7378,6 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:npm/expo-modules-macros@0.33.0"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm-expo-server-57.0.1-71ed8e75dc2d",
-      "name": "expo-server",
-      "versionInfo": "57.0.1",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/expo-server@57.0.1"
         }
       ]
     },
@@ -8521,6 +7433,23 @@
       ]
     },
     {
+      "SPDXID": "SPDXRef-npm-expo-system-ui-58.0.7-7bbba1b412da",
+      "name": "expo-system-ui",
+      "versionInfo": "58.0.7",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/expo-system-ui@58.0.7"
+        }
+      ]
+    },
+    {
       "SPDXID": "SPDXRef-npm-expo-updates-interface-58.0.1-4b5671217ed0",
       "name": "expo-updates-interface",
       "versionInfo": "58.0.1",
@@ -8534,23 +7463,6 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:npm/expo-updates-interface@58.0.1"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm-expo-57.0.9-d4dd8efa2f6f",
-      "name": "expo",
-      "versionInfo": "57.0.9",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/expo@57.0.9"
         }
       ]
     },
@@ -8670,23 +7582,6 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:npm/fetch-nodeshim@0.4.11"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm-fill-range-7.1.1-b169c5063092",
-      "name": "fill-range",
-      "versionInfo": "7.1.1",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/fill-range@7.1.1"
         }
       ]
     },
@@ -8844,23 +7739,6 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm-fontfaceobserver-2.3.0-b38def0bf699",
-      "name": "fontfaceobserver",
-      "versionInfo": "2.3.0",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "BSD-2-Clause",
-      "licenseDeclared": "BSD-2-Clause",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/fontfaceobserver@2.3.0"
-        }
-      ]
-    },
-    {
       "SPDXID": "SPDXRef-npm-fresh-0.5.2-35e9c5a3fbf4",
       "name": "fresh",
       "versionInfo": "0.5.2",
@@ -8925,40 +7803,6 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:npm/get-caller-file@2.0.5"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm-getenv-2.0.0-6fd3eed935e4",
-      "name": "getenv",
-      "versionInfo": "2.0.0",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/getenv@2.0.0"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm-glob-13.0.6-c214157324ec",
-      "name": "glob",
-      "versionInfo": "13.0.6",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "BlueOak-1.0.0",
-      "licenseDeclared": "BlueOak-1.0.0",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/glob@13.0.6"
         }
       ]
     },
@@ -9031,23 +7875,6 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm-hermes-compiler-250829098.0.16-73e4f674cdd9",
-      "name": "hermes-compiler",
-      "versionInfo": "250829098.0.16",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/hermes-compiler@250829098.0.16"
-        }
-      ]
-    },
-    {
       "SPDXID": "SPDXRef-npm-hermes-compiler-260318099.0.5-0945460e8b53",
       "name": "hermes-compiler",
       "versionInfo": "260318099.0.5",
@@ -9065,40 +7892,6 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm-hermes-estree-0.35.0-5e9a5b4a9dd8",
-      "name": "hermes-estree",
-      "versionInfo": "0.35.0",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/hermes-estree@0.35.0"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm-hermes-estree-0.36.0-7f10269e2683",
-      "name": "hermes-estree",
-      "versionInfo": "0.36.0",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/hermes-estree@0.36.0"
-        }
-      ]
-    },
-    {
       "SPDXID": "SPDXRef-npm-hermes-estree-0.36.1-d2400efb14a6",
       "name": "hermes-estree",
       "versionInfo": "0.36.1",
@@ -9112,40 +7905,6 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:npm/hermes-estree@0.36.1"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm-hermes-parser-0.35.0-535c12cfb084",
-      "name": "hermes-parser",
-      "versionInfo": "0.35.0",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/hermes-parser@0.35.0"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm-hermes-parser-0.36.0-0c381b6f0922",
-      "name": "hermes-parser",
-      "versionInfo": "0.36.0",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/hermes-parser@0.36.0"
         }
       ]
     },
@@ -9235,23 +7994,6 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm-image-size-1.2.1-41bbec0dae5b",
-      "name": "image-size",
-      "versionInfo": "1.2.1",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/image-size@1.2.1"
-        }
-      ]
-    },
-    {
       "SPDXID": "SPDXRef-npm-inherits-2.0.4-1008220b9fac",
       "name": "inherits",
       "versionInfo": "2.0.4",
@@ -9333,23 +8075,6 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:npm/is-fullwidth-code-point@3.0.0"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm-is-number-7.0.0-4067ac187ab1",
-      "name": "is-number",
-      "versionInfo": "7.0.0",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/is-number@7.0.0"
         }
       ]
     },
@@ -9609,23 +8334,6 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm-lighthouse-logger-1.4.2-03df64146798",
-      "name": "lighthouse-logger",
-      "versionInfo": "1.4.2",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "Apache-2.0",
-      "licenseDeclared": "Apache-2.0",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/lighthouse-logger@1.4.2"
-        }
-      ]
-    },
-    {
       "SPDXID": "SPDXRef-npm-lightningcss-1.33.0-e3c68a8ebf6f",
       "name": "lightningcss",
       "versionInfo": "1.33.0",
@@ -9745,23 +8453,6 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm-lru-cache-11.5.2-57c60bafa491",
-      "name": "lru-cache",
-      "versionInfo": "11.5.2",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "BlueOak-1.0.0",
-      "licenseDeclared": "BlueOak-1.0.0",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/lru-cache@11.5.2"
-        }
-      ]
-    },
-    {
       "SPDXID": "SPDXRef-npm-lru-cache-5.1.1-c01bffc05796",
       "name": "lru-cache",
       "versionInfo": "5.1.1",
@@ -9775,40 +8466,6 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:npm/lru-cache@5.1.1"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm-makeerror-1.0.12-b93729c4cc93",
-      "name": "makeerror",
-      "versionInfo": "1.0.12",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "BSD-3-Clause",
-      "licenseDeclared": "BSD-3-Clause",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/makeerror@1.0.12"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm-marky-1.3.0-207e967a1924",
-      "name": "marky",
-      "versionInfo": "1.3.0",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "Apache-2.0",
-      "licenseDeclared": "Apache-2.0",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/marky@1.3.0"
         }
       ]
     },
@@ -9847,23 +8504,6 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm-metro-babel-transformer-0.84.4-5b883337a485",
-      "name": "metro-babel-transformer",
-      "versionInfo": "0.84.4",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/metro-babel-transformer@0.84.4"
-        }
-      ]
-    },
-    {
       "SPDXID": "SPDXRef-npm-metro-babel-transformer-0.87.3-85f95c3cebdd",
       "name": "metro-babel-transformer",
       "versionInfo": "0.87.3",
@@ -9894,23 +8534,6 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:npm/metro-babel-transformer@0.88.1"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm-metro-cache-key-0.84.4-9cfa9e8a7af4",
-      "name": "metro-cache-key",
-      "versionInfo": "0.84.4",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/metro-cache-key@0.84.4"
         }
       ]
     },
@@ -9949,23 +8572,6 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm-metro-cache-0.84.4-6c56060123c4",
-      "name": "metro-cache",
-      "versionInfo": "0.84.4",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/metro-cache@0.84.4"
-        }
-      ]
-    },
-    {
       "SPDXID": "SPDXRef-npm-metro-cache-0.87.3-6ad5c22b9b5f",
       "name": "metro-cache",
       "versionInfo": "0.87.3",
@@ -9996,23 +8602,6 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:npm/metro-cache@0.88.1"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm-metro-config-0.84.4-33a70016d5d3",
-      "name": "metro-config",
-      "versionInfo": "0.84.4",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/metro-config@0.84.4"
         }
       ]
     },
@@ -10051,23 +8640,6 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm-metro-core-0.84.4-a35101b99db7",
-      "name": "metro-core",
-      "versionInfo": "0.84.4",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/metro-core@0.84.4"
-        }
-      ]
-    },
-    {
       "SPDXID": "SPDXRef-npm-metro-core-0.87.3-9b0f16fe7795",
       "name": "metro-core",
       "versionInfo": "0.87.3",
@@ -10098,23 +8670,6 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:npm/metro-core@0.88.1"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm-metro-file-map-0.84.4-182bd2b79ecd",
-      "name": "metro-file-map",
-      "versionInfo": "0.84.4",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/metro-file-map@0.84.4"
         }
       ]
     },
@@ -10153,23 +8708,6 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm-metro-minify-terser-0.84.4-c169b0b8613d",
-      "name": "metro-minify-terser",
-      "versionInfo": "0.84.4",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/metro-minify-terser@0.84.4"
-        }
-      ]
-    },
-    {
       "SPDXID": "SPDXRef-npm-metro-minify-terser-0.87.3-7bfec7705fb2",
       "name": "metro-minify-terser",
       "versionInfo": "0.87.3",
@@ -10200,23 +8738,6 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:npm/metro-minify-terser@0.88.1"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm-metro-resolver-0.84.4-2d0f2ba597ab",
-      "name": "metro-resolver",
-      "versionInfo": "0.84.4",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/metro-resolver@0.84.4"
         }
       ]
     },
@@ -10255,23 +8776,6 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm-metro-runtime-0.84.4-5a666c014661",
-      "name": "metro-runtime",
-      "versionInfo": "0.84.4",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/metro-runtime@0.84.4"
-        }
-      ]
-    },
-    {
       "SPDXID": "SPDXRef-npm-metro-runtime-0.87.3-191c9abab9e3",
       "name": "metro-runtime",
       "versionInfo": "0.87.3",
@@ -10302,23 +8806,6 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:npm/metro-runtime@0.88.1"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm-metro-source-map-0.84.4-2c044fc3de5d",
-      "name": "metro-source-map",
-      "versionInfo": "0.84.4",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/metro-source-map@0.84.4"
         }
       ]
     },
@@ -10357,23 +8844,6 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm-metro-symbolicate-0.84.4-3757547c4c1d",
-      "name": "metro-symbolicate",
-      "versionInfo": "0.84.4",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/metro-symbolicate@0.84.4"
-        }
-      ]
-    },
-    {
       "SPDXID": "SPDXRef-npm-metro-symbolicate-0.87.3-d95fd453e05c",
       "name": "metro-symbolicate",
       "versionInfo": "0.87.3",
@@ -10404,23 +8874,6 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:npm/metro-symbolicate@0.88.1"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm-metro-transform-plugins-0.84.4-af6aa24a5fd5",
-      "name": "metro-transform-plugins",
-      "versionInfo": "0.84.4",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/metro-transform-plugins@0.84.4"
         }
       ]
     },
@@ -10459,23 +8912,6 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm-metro-transform-worker-0.84.4-f9387ad05dce",
-      "name": "metro-transform-worker",
-      "versionInfo": "0.84.4",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/metro-transform-worker@0.84.4"
-        }
-      ]
-    },
-    {
       "SPDXID": "SPDXRef-npm-metro-transform-worker-0.87.3-689afd21a55c",
       "name": "metro-transform-worker",
       "versionInfo": "0.87.3",
@@ -10510,23 +8946,6 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm-metro-0.84.4-5c57b0e5e987",
-      "name": "metro",
-      "versionInfo": "0.84.4",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/metro@0.84.4"
-        }
-      ]
-    },
-    {
       "SPDXID": "SPDXRef-npm-metro-0.87.3-6bd871646823",
       "name": "metro",
       "versionInfo": "0.87.3",
@@ -10557,23 +8976,6 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:npm/metro@0.88.1"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm-micromatch-4.0.8-077b1c00daa1",
-      "name": "micromatch",
-      "versionInfo": "4.0.8",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/micromatch@4.0.8"
         }
       ]
     },
@@ -10697,40 +9099,6 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm-minipass-7.1.3-4a3171b7ab83",
-      "name": "minipass",
-      "versionInfo": "7.1.3",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "BlueOak-1.0.0",
-      "licenseDeclared": "BlueOak-1.0.0",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/minipass@7.1.3"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm-mkdirp-1.0.4-5adc0880fdfb",
-      "name": "mkdirp",
-      "versionInfo": "1.0.4",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/mkdirp@1.0.4"
-        }
-      ]
-    },
-    {
       "SPDXID": "SPDXRef-npm-ms-2.0.0-e1ff3fbf6d9f",
       "name": "ms",
       "versionInfo": "2.0.0",
@@ -10761,23 +9129,6 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:npm/ms@2.1.3"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm-multitars-1.0.0-2ed7bbd69b38",
-      "name": "multitars",
-      "versionInfo": "1.0.0",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/multitars@1.0.0"
         }
       ]
     },
@@ -10969,23 +9320,6 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm-ob1-0.84.4-32e4716c960d",
-      "name": "ob1",
-      "versionInfo": "0.84.4",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/ob1@0.84.4"
-        }
-      ]
-    },
-    {
       "SPDXID": "SPDXRef-npm-ob1-0.87.3-6a135878d252",
       "name": "ob1",
       "versionInfo": "0.87.3",
@@ -11084,23 +9418,6 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:npm/onetime@2.0.1"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm-open-7.4.2-7093c3bbb069",
-      "name": "open",
-      "versionInfo": "7.4.2",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/open@7.4.2"
         }
       ]
     },
@@ -11237,23 +9554,6 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:npm/path-parse@1.0.7"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm-path-scurry-2.0.2-7e1a7627258d",
-      "name": "path-scurry",
-      "versionInfo": "2.0.2",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "BlueOak-1.0.0",
-      "licenseDeclared": "BlueOak-1.0.0",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/path-scurry@2.0.2"
         }
       ]
     },
@@ -11462,23 +9762,6 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm-queue-6.0.2-c8b1e190ece3",
-      "name": "queue",
-      "versionInfo": "6.0.2",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/queue@6.0.2"
-        }
-      ]
-    },
-    {
       "SPDXID": "SPDXRef-npm-quickjs-emscripten-core-0.32.0-8f7ca30f4076",
       "name": "quickjs-emscripten-core",
       "versionInfo": "0.32.0",
@@ -11530,23 +9813,6 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm-react-dom-19.2.8-16dd4ea338ff",
-      "name": "react-dom",
-      "versionInfo": "19.2.8",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/react-dom@19.2.8"
-        }
-      ]
-    },
-    {
       "SPDXID": "SPDXRef-npm-react-is-18.3.1-3f6a332a2693",
       "name": "react-is",
       "versionInfo": "18.3.1",
@@ -11577,23 +9843,6 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:npm/react-native-safe-area-context@5.11.1"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm-react-native-0.86.2-aae45154510b",
-      "name": "react-native",
-      "versionInfo": "0.86.2",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/react-native@0.86.2"
         }
       ]
     },
@@ -11883,23 +10132,6 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:npm/sax@1.6.1"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm-scheduler-0.27.0-aed13ea15c9f",
-      "name": "scheduler",
-      "versionInfo": "0.27.0",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/scheduler@0.27.0"
         }
       ]
     },
@@ -12533,40 +10765,6 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm-tmpl-1.0.5-e340760fe3a1",
-      "name": "tmpl",
-      "versionInfo": "1.0.5",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "BSD-3-Clause",
-      "licenseDeclared": "BSD-3-Clause",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/tmpl@1.0.5"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm-to-regex-range-5.0.1-30c45d612ed4",
-      "name": "to-regex-range",
-      "versionInfo": "5.0.1",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/to-regex-range@5.0.1"
-        }
-      ]
-    },
-    {
       "SPDXID": "SPDXRef-npm-toidentifier-1.0.1-c834291cf253",
       "name": "toidentifier",
       "versionInfo": "1.0.1",
@@ -12665,23 +10863,6 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:npm/typescript@7.0.2"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm-undici-types-8.3.0-9952ef354265",
-      "name": "undici-types",
-      "versionInfo": "8.3.0",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/undici-types@8.3.0"
         }
       ]
     },
@@ -12839,23 +11020,6 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm-uuid-7.0.3-2b41f7df7129",
-      "name": "uuid",
-      "versionInfo": "7.0.3",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/uuid@7.0.3"
-        }
-      ]
-    },
-    {
       "SPDXID": "SPDXRef-npm-validate-npm-package-name-5.0.1-5fc918595a9b",
       "name": "validate-npm-package-name",
       "versionInfo": "5.0.1",
@@ -12907,23 +11071,6 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm-walker-1.0.8-eb35f4e02118",
-      "name": "walker",
-      "versionInfo": "1.0.8",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "Apache-2.0",
-      "licenseDeclared": "Apache-2.0",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/walker@1.0.8"
-        }
-      ]
-    },
-    {
       "SPDXID": "SPDXRef-npm-wcwidth-1.0.1-a2fdeb66f9cd",
       "name": "wcwidth",
       "versionInfo": "1.0.1",
@@ -12954,23 +11101,6 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:npm/whatwg-fetch@3.6.20"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm-whatwg-url-minimum-0.1.2-c57530561da6",
-      "name": "whatwg-url-minimum",
-      "versionInfo": "0.1.2",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/whatwg-url-minimum@0.1.2"
         }
       ]
     },
@@ -13056,23 +11186,6 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:npm/ws@8.21.1"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm-xcode-3.0.1-b3e2a460304a",
-      "name": "xcode",
-      "versionInfo": "3.0.1",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "Apache-2.0",
-      "licenseDeclared": "Apache-2.0",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/xcode@3.0.1"
         }
       ]
     },
@@ -13179,23 +11292,6 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm-yaml-2.9.0-2be2f2b578c8",
-      "name": "yaml",
-      "versionInfo": "2.9.0",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "ISC",
-      "licenseDeclared": "ISC",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/yaml@2.9.0"
-        }
-      ]
-    },
-    {
       "SPDXID": "SPDXRef-npm-yargs-parser-21.1.1-f7367081867b",
       "name": "yargs-parser",
       "versionInfo": "21.1.1",
@@ -13243,23 +11339,6 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:npm/yocto-queue@1.2.2"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-npm-zod-3.25.76-3eb99723ac83",
-      "name": "zod",
-      "versionInfo": "3.25.76",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/zod@3.25.76"
         }
       ]
     }
@@ -14298,11 +12377,6 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm--babel-helper-string-parser-7.29.7-2d6a4b723df2"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm--babel-helper-validator-identifier-7.29.17-b28544a20dda"
     },
     {
@@ -14558,22 +12632,7 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm--babel-types-7.29.8-3106daeb2932"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm--expo-cli-57.0.11-feeb5ec61578"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm--expo-cli-58.1.24-fff40506c5a9"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm--expo-code-signing-certificates-0.0.6-89bbe7a95d1a"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -14583,17 +12642,7 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm--expo-config-plugins-57.0.6-2b92a32dba0f"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm--expo-config-plugins-58.0.14-b1f2f6cc8fdd"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm--expo-config-types-57.0.2-772be2704d1e"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -14603,17 +12652,7 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm--expo-config-57.0.6-7f10f2ccbeea"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm--expo-config-58.0.13-59d083409738"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm--expo-devcert-1.2.1-8d85944b63e2"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -14623,17 +12662,7 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm--expo-devtools-57.0.1-13b084024797"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm--expo-devtools-58.0.2-5509e57d697a"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm--expo-dom-webview-57.0.1-4747d19862c6"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -14643,22 +12672,7 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm--expo-env-2.4.2-e80db337b2d7"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm--expo-env-2.6.0-9c3a6bf9de6b"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm--expo-expo-modules-macros-plugin-0.6.1-a9b72b527dd5"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm--expo-fingerprint-0.20.6-776a2f5c109f"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -14668,17 +12682,7 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm--expo-image-utils-0.11.4-5bc75a9f35a5"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm--expo-image-utils-0.12.7-2ecd07d8f8e6"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm--expo-inline-modules-0.1.4-723e6cd09510"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -14688,17 +12692,7 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm--expo-json-file-11.0.1-89f6230e720e"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm--expo-json-file-11.2.1-f9df288a0b1d"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm--expo-local-build-cache-provider-57.0.5-7edb053fa019"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -14713,17 +12707,7 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm--expo-log-box-57.0.2-7056a6943e03"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm--expo-log-box-58.0.16-c9ccbcd97f93"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm--expo-metro-config-57.0.7-55e6088dc9a5"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -14733,17 +12717,7 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm--expo-metro-file-map-57.0.1-d8a75a8dbd44"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm--expo-metro-file-map-58.0.9-f3f7203c6843"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm--expo-metro-56.0.0-87d75a8a36e3"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -14753,17 +12727,7 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm--expo-osascript-2.7.1-2ca921a6d5e6"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm--expo-osascript-2.8.1-36514cdf6d1a"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm--expo-package-manager-1.13.1-ef2d103e215e"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -14783,22 +12747,7 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm--expo-plist-0.8.1-dab0f600a6aa"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm--expo-prebuild-config-57.0.10-9b0368c68d28"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm--expo-prebuild-config-58.0.21-cebcafc51c92"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm--expo-require-utils-57.0.4-bc96e7bfab09"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -14808,27 +12757,12 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm--expo-router-server-57.0.4-39668b46056a"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm--expo-router-server-58.0.26-dcd77632e417"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm--expo-schema-utils-57.0.2-98e94fcbd544"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm--expo-schema-utils-58.0.3-31a2e0ddc779"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm--expo-sdk-runtime-versions-1.0.0-3f89d060dc4b"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -14853,17 +12787,7 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm--expo-ws-tunnel-2.0.0-31a4c434397e"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm--expo-ws-tunnel-2.1.1-7c53f3863688"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm--expo-xcpretty-4.4.4-9f5bd7429e4a"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -14948,22 +12872,7 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm--react-native-assets-registry-0.86.2-8dce66ba7180"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm--react-native-babel-plugin-codegen-0.86.2-847c4db56d75"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm--react-native-babel-plugin-codegen-0.88.2-1a1abe5a8eca"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm--react-native-codegen-0.86.2-17555532e7bf"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -14973,17 +12882,7 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm--react-native-community-cli-plugin-0.86.2-682da2d7acea"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm--react-native-community-cli-plugin-0.88.2-9b7f6736cea5"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm--react-native-debugger-frontend-0.86.2-989c8998e3cb"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -14993,17 +12892,7 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm--react-native-debugger-shell-0.86.2-9f1a259485d8"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm--react-native-debugger-shell-0.88.2-cc637e8161b7"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm--react-native-dev-middleware-0.86.2-9ef31446290c"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -15013,27 +12902,12 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm--react-native-gradle-plugin-0.86.2-1c123f0c1e6c"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm--react-native-gradle-plugin-0.88.2-eebaeca5e295"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm--react-native-js-polyfills-0.86.2-b73ab6b881db"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm--react-native-js-polyfills-0.88.2-2d35fe64a3da"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm--react-native-normalize-colors-0.86.2-c722c2a13f20"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -15044,11 +12918,6 @@
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm--react-native-normalize-colors-0.88.2-b7a41364c1af"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm--react-native-virtualized-lists-0.86.2-0fef4cfaedd1"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -15099,11 +12968,6 @@
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm--types-istanbul-reports-3.0.4-49f8fcc35f44"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm--types-node-26.1.2-203b1b84b53b"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -15163,11 +13027,6 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-abort-controller-3.0.0-6dd4322b5d13"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm-accepts-1.3.8-c927f5f9b567"
     },
     {
@@ -15184,11 +13043,6 @@
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm-agent-base-7.1.4-1022fe895f77"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-agent-cli-detector-0.1.4-320fda9a01cd"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -15273,17 +13127,7 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-babel-plugin-react-native-web-0.21.2-afbf9c3c27bc"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm-babel-plugin-react-native-web-0.21.4-ebe6483892ae"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-babel-plugin-syntax-hermes-parser-0.36.0-001e09a3c95a"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -15294,11 +13138,6 @@
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm-babel-plugin-transform-flow-enums-0.0.2-30cb4f974655"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-babel-preset-expo-57.0.5-cdc906f7cd90"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -15348,11 +13187,6 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-braces-3.0.3-430a88ab1e9f"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm-browserslist-4.28.7-997b1a5efa89"
     },
     {
@@ -15389,21 +13223,6 @@
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm-chalk-4.1.2-7128ae5c6dab"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-chrome-launcher-0.15.2-bc8851022e12"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-chromium-edge-launcher-0.3.0-81f9f059a7ec"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-ci-info-2.0.0-c951f8972e36"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -15518,11 +13337,6 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-deepmerge-4.3.1-f79bd1f55d17"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm-defaults-1.0.4-0fc24e43625f"
     },
     {
@@ -15603,22 +13417,7 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-escape-string-regexp-4.0.0-e254a8b56aed"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm-etag-1.8.1-51fac920df3d"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-event-target-shim-5.0.1-f540dffaa308"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-expo-asset-57.0.8-f466239f0104"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -15634,11 +13433,6 @@
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm-expo-clipboard-58.0.4-c3cc1d9d5806"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-expo-constants-57.0.8-01e88af6a5e3"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -15668,17 +13462,7 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-expo-file-system-57.0.1-53276960cbc2"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm-expo-file-system-58.0.17-17cf0b6ef3a7"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-expo-font-57.0.1-ca53585bedab"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -15693,22 +13477,12 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-expo-keep-awake-57.0.1-e5bcaadc6e01"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm-expo-keep-awake-58.0.4-950af90f0e92"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm-expo-manifests-58.0.1-d6738b3d2f68"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-expo-modules-autolinking-57.0.9-c6443fa60b2c"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -15723,17 +13497,7 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-expo-modules-core-57.0.8-202768a161b9"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm-expo-modules-core-58.2.1-0d96cef8c362"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-expo-modules-jsi-57.0.4-57962747cb55"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -15744,11 +13508,6 @@
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm-expo-modules-macros-0.33.0-6074b8b8002c"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-expo-server-57.0.1-71ed8e75dc2d"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -15768,12 +13527,12 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-expo-updates-interface-58.0.1-4b5671217ed0"
+      "relatedSpdxElement": "SPDXRef-npm-expo-system-ui-58.0.7-7bbba1b412da"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-expo-57.0.9-d4dd8efa2f6f"
+      "relatedSpdxElement": "SPDXRef-npm-expo-updates-interface-58.0.1-4b5671217ed0"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -15809,11 +13568,6 @@
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm-fetch-nodeshim-0.4.11-970a96aa2be0"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-fill-range-7.1.1-b169c5063092"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -15863,11 +13617,6 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-fontfaceobserver-2.3.0-b38def0bf699"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm-fresh-0.5.2-35e9c5a3fbf4"
     },
     {
@@ -15884,16 +13633,6 @@
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm-get-caller-file-2.0.5-d72432ec68d0"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-getenv-2.0.0-6fd3eed935e4"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-glob-13.0.6-c214157324ec"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -15918,37 +13657,12 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-hermes-compiler-250829098.0.16-73e4f674cdd9"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm-hermes-compiler-260318099.0.5-0945460e8b53"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-hermes-estree-0.35.0-5e9a5b4a9dd8"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-hermes-estree-0.36.0-7f10269e2683"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm-hermes-estree-0.36.1-d2400efb14a6"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-hermes-parser-0.35.0-535c12cfb084"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-hermes-parser-0.36.0-0c381b6f0922"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -15978,11 +13692,6 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-image-size-1.2.1-41bbec0dae5b"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm-inherits-2.0.4-1008220b9fac"
     },
     {
@@ -16004,11 +13713,6 @@
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm-is-fullwidth-code-point-3.0.0-ddccff99b06a"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-is-number-7.0.0-4067ac187ab1"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -16088,11 +13792,6 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-lighthouse-logger-1.4.2-03df64146798"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm-lightningcss-1.33.0-e3c68a8ebf6f"
     },
     {
@@ -16128,22 +13827,7 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-lru-cache-11.5.2-57c60bafa491"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm-lru-cache-5.1.1-c01bffc05796"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-makeerror-1.0.12-b93729c4cc93"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-marky-1.3.0-207e967a1924"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -16158,22 +13842,12 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-metro-babel-transformer-0.84.4-5b883337a485"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm-metro-babel-transformer-0.87.3-85f95c3cebdd"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm-metro-babel-transformer-0.88.1-139a5cf8a50b"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-metro-cache-key-0.84.4-9cfa9e8a7af4"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -16188,22 +13862,12 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-metro-cache-0.84.4-6c56060123c4"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm-metro-cache-0.87.3-6ad5c22b9b5f"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm-metro-cache-0.88.1-ef06c18e08c1"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-metro-config-0.84.4-33a70016d5d3"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -16218,22 +13882,12 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-metro-core-0.84.4-a35101b99db7"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm-metro-core-0.87.3-9b0f16fe7795"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm-metro-core-0.88.1-8430b71f45b0"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-metro-file-map-0.84.4-182bd2b79ecd"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -16248,22 +13902,12 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-metro-minify-terser-0.84.4-c169b0b8613d"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm-metro-minify-terser-0.87.3-7bfec7705fb2"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm-metro-minify-terser-0.88.1-565746b32edb"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-metro-resolver-0.84.4-2d0f2ba597ab"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -16278,22 +13922,12 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-metro-runtime-0.84.4-5a666c014661"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm-metro-runtime-0.87.3-191c9abab9e3"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm-metro-runtime-0.88.1-a0b816ec2fbb"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-metro-source-map-0.84.4-2c044fc3de5d"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -16308,22 +13942,12 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-metro-symbolicate-0.84.4-3757547c4c1d"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm-metro-symbolicate-0.87.3-d95fd453e05c"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm-metro-symbolicate-0.88.1-888e72b521e4"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-metro-transform-plugins-0.84.4-af6aa24a5fd5"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -16338,11 +13962,6 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-metro-transform-worker-0.84.4-f9387ad05dce"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm-metro-transform-worker-0.87.3-689afd21a55c"
     },
     {
@@ -16353,22 +13972,12 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-metro-0.84.4-5c57b0e5e987"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm-metro-0.87.3-6bd871646823"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm-metro-0.88.1-ac4dcaf3387b"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-micromatch-4.0.8-077b1c00daa1"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -16408,27 +14017,12 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-minipass-7.1.3-4a3171b7ab83"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-mkdirp-1.0.4-5adc0880fdfb"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm-ms-2.0.0-e1ff3fbf6d9f"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm-ms-2.1.3-bc9d5fe5ff61"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-multitars-1.0.0-2ed7bbd69b38"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -16488,11 +14082,6 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-ob1-0.84.4-32e4716c960d"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm-ob1-0.87.3-6a135878d252"
     },
     {
@@ -16519,11 +14108,6 @@
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm-onetime-2.0.1-e8bf5b4aab1c"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-open-7.4.2-7093c3bbb069"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -16564,11 +14148,6 @@
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm-path-parse-1.0.7-32c067f60b4f"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-path-scurry-2.0.2-7e1a7627258d"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -16633,11 +14212,6 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-queue-6.0.2-c8b1e190ece3"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm-quickjs-emscripten-core-0.32.0-8f7ca30f4076"
     },
     {
@@ -16653,22 +14227,12 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-react-dom-19.2.8-16dd4ea338ff"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm-react-is-18.3.1-3f6a332a2693"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm-react-native-safe-area-context-5.11.1-2a3394a0bca2"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-react-native-0.86.2-aae45154510b"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -16754,11 +14318,6 @@
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm-sax-1.6.1-72b4315afc20"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-scheduler-0.27.0-aed13ea15c9f"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -16948,16 +14507,6 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-tmpl-1.0.5-e340760fe3a1"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-to-regex-range-5.0.1-30c45d612ed4"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm-toidentifier-1.0.1-c834291cf253"
     },
     {
@@ -16984,11 +14533,6 @@
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm-typescript-7.0.2-a8decdc9b6ad"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-undici-types-8.3.0-9952ef354265"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -17038,11 +14582,6 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-uuid-7.0.3-2b41f7df7129"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm-validate-npm-package-name-5.0.1-5fc918595a9b"
     },
     {
@@ -17058,22 +14597,12 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-walker-1.0.8-eb35f4e02118"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm-wcwidth-1.0.1-a2fdeb66f9cd"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm-whatwg-fetch-3.6.20-129838daf76a"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-whatwg-url-minimum-0.1.2-c57530561da6"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -17099,11 +14628,6 @@
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm-ws-8.21.1-05524ea30414"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-xcode-3.0.1-b3e2a460304a"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -17138,11 +14662,6 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-yaml-2.9.0-2be2f2b578c8"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm-yargs-parser-21.1.1-f7367081867b"
     },
     {
@@ -17154,11 +14673,6 @@
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-npm-yocto-queue-1.2.2-bb497f1c94b1"
-    },
-    {
-      "spdxElementId": "SPDXRef-Pocket-Tools",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-zod-3.25.76-3eb99723ac83"
     }
   ]
 }

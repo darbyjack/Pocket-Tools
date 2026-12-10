@@ -6,6 +6,7 @@ import { validateMiniAppBackupForRestore, type MiniAppBackupV2 } from "./backup.
 import { createMiniAppBackup } from "./backup-storage.ts";
 import { readCompleteHostBackup } from "./backup-version-dispatch.ts";
 import { getDatabase } from "./database-connection.ts";
+import { withSerializedTransaction } from "./database-transaction-queue.ts";
 import { listInstalledMiniApps, type InstalledMiniApp } from "./database.ts";
 import {
   HOST_BACKUP_FORMAT,
@@ -131,7 +132,7 @@ export async function restoreHostBackup(
 
   const database = await getDatabase();
   try {
-    await database.withTransactionAsync(async () => {
+    await withSerializedTransaction(database, async () => {
       const restoredAt = new Date().toISOString();
       await prepareNotificationRegistryForHostRestoreInTransaction(database, restoredAt);
       await database.runAsync("DELETE FROM installed_mini_apps");

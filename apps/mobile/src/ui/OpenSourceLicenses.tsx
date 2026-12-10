@@ -2,13 +2,15 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import legalNotices from "../generated/legal-notices.json";
 import { ScreenScrollView } from "./ScreenScrollView";
-import { colors, radii, spacing } from "./theme";
+import { useThemeStyles } from "./ThemeProvider";
+import { radii, spacing, typography, type ThemeColors } from "./theme";
 
 export interface OpenSourceLicensesProps {
   readonly onBack: () => void;
 }
 
 export function OpenSourceLicenses({ onBack }: OpenSourceLicensesProps) {
+  const styles = useThemeStyles(createStyles);
   return (
     <ScreenScrollView contentContainerStyle={styles.content}>
       <View style={styles.toolbar}>
@@ -41,6 +43,7 @@ function LicenseSection({
   readonly children: string;
   readonly title: string;
 }) {
+  const styles = useThemeStyles(createStyles);
   return (
     <View style={styles.section}>
       <Text accessibilityRole="header" style={styles.sectionTitle}>
@@ -55,60 +58,63 @@ function LicenseSection({
   );
 }
 
-const styles = StyleSheet.create({
-  content: {
-    gap: spacing.section,
-    padding: spacing.screen,
-    paddingBottom: 48,
-  },
-  toolbar: {
-    alignItems: "center",
-    flexDirection: "row",
-    gap: 14,
-  },
-  backButton: {
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
-    borderRadius: radii.button,
-    borderWidth: 1,
-    paddingHorizontal: 13,
-    paddingVertical: 9,
-  },
-  backButtonText: {
-    color: colors.brand,
-    fontSize: 14,
-    fontWeight: "700",
-  },
-  title: {
-    color: colors.text,
-    flex: 1,
-    fontSize: 24,
-    fontWeight: "800",
-  },
-  introduction: {
-    color: colors.textMuted,
-    fontSize: 15,
-    lineHeight: 22,
-  },
-  section: {
-    gap: 8,
-  },
-  sectionTitle: {
-    color: colors.text,
-    fontSize: 18,
-    fontWeight: "800",
-  },
-  licenseCard: {
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
-    borderRadius: radii.card,
-    borderWidth: 1,
-    padding: 16,
-  },
-  licenseText: {
-    color: colors.text,
-    fontFamily: "monospace",
-    fontSize: 12,
-    lineHeight: 18,
-  },
-});
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
+    content: {
+      gap: spacing.section,
+      padding: spacing.screen,
+      paddingBottom: 48,
+    },
+    toolbar: {
+      alignItems: "center",
+      flexDirection: "row",
+      gap: 14,
+    },
+    backButton: {
+      backgroundColor: colors.surface,
+      borderColor: colors.border,
+      borderRadius: radii.button,
+      borderWidth: 1,
+      minHeight: 48,
+      paddingHorizontal: 13,
+      paddingVertical: 9,
+    },
+    backButtonText: {
+      color: colors.brand,
+      fontSize: typography.label,
+      fontWeight: "700",
+    },
+    title: {
+      color: colors.text,
+      flex: 1,
+      fontSize: typography.title,
+      fontWeight: "800",
+    },
+    introduction: {
+      color: colors.textMuted,
+      fontSize: typography.body,
+      lineHeight: 22,
+    },
+    section: {
+      gap: 8,
+    },
+    sectionTitle: {
+      color: colors.text,
+      fontSize: typography.heading,
+      fontWeight: "800",
+    },
+    licenseCard: {
+      backgroundColor: colors.surface,
+      borderColor: colors.border,
+      borderRadius: radii.card,
+      borderWidth: 1,
+      padding: 16,
+    },
+    licenseText: {
+      color: colors.text,
+      fontFamily: "monospace",
+      fontSize: 12,
+      lineHeight: 18,
+    },
+  });
+}

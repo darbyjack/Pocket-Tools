@@ -7,6 +7,24 @@ export const NOTIFICATION_STATUS_PALETTE = {
   neutral: { background: "#eaecf0", text: "#344054" },
 } as const satisfies Record<NotificationStatusTone, { background: string; text: string }>;
 
+export function statusBadgePalette(colors: {
+  readonly successBackground: string;
+  readonly success: string;
+  readonly warningBackground: string;
+  readonly warning: string;
+  readonly dangerBackground: string;
+  readonly danger: string;
+  readonly surfaceMuted: string;
+  readonly textMuted: string;
+}) {
+  return {
+    positive: { background: colors.successBackground, text: colors.success },
+    warning: { background: colors.warningBackground, text: colors.warning },
+    negative: { background: colors.dangerBackground, text: colors.danger },
+    neutral: { background: colors.surfaceMuted, text: colors.textMuted },
+  } as const satisfies Record<NotificationStatusTone, { background: string; text: string }>;
+}
+
 export function contrastRatio(foreground: string, background: string): number {
   const foregroundLuminance = relativeLuminance(foreground);
   const backgroundLuminance = relativeLuminance(background);

@@ -1,4 +1,5 @@
 import { getDatabase } from "./database-connection.ts";
+import { withSerializedTransaction } from "./database-transaction-queue.ts";
 import { cancelNotificationsForRemovedToolInTransaction } from "./notification-registry.ts";
 
 export async function deleteInstalledMiniAppWithNotifications(
@@ -6,7 +7,7 @@ export async function deleteInstalledMiniAppWithNotifications(
   deleteData: boolean,
 ): Promise<void> {
   const database = await getDatabase();
-  await database.withTransactionAsync(async () => {
+  await withSerializedTransaction(database, async () => {
     const removedAt = new Date().toISOString();
     await cancelNotificationsForRemovedToolInTransaction(database, appId, removedAt);
     await database.runAsync("DELETE FROM installed_mini_apps WHERE app_id = ?", appId);

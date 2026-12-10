@@ -293,7 +293,11 @@ export function useMiniApp(
   const goBack = useCallback(async () => {
     if (inspection === null) return;
     const step = popScreenHistory(screenHistory.current);
-    if (step === null) return;
+    if (step === null) {
+      // Keep the shell label in sync if a stale Back callback runs after a source reset.
+      setCanGoBack(false);
+      return;
+    }
     const revision = interactionRevision.current + 1;
     interactionRevision.current = revision;
     const isCurrent = () => interactionRevision.current === revision;
@@ -344,7 +348,7 @@ export function useMiniApp(
               return true;
             },
           },
-          options?.debounce === true ? undefined : 0,
+          options?.debounce === true ? options.debounceMilliseconds : 0,
         );
       } catch (caught) {
         if (!isCurrent()) throw caught;

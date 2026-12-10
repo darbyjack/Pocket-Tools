@@ -104,6 +104,10 @@ function visit(value: unknown, path: string, supportsSdk12: boolean): unknown {
     exactKeys(value, ["type", "setting", "label"], path);
   }
 
+  if (value.type === "metric" && Object.prototype.hasOwnProperty.call(value, "emphasis")) {
+    if (!supportsSdk12) fail(path, "Metric emphasis requires SDK 1.2.");
+  }
+
   const isBadge = value.type === "badge";
   if (isBadge) {
     if (!supportsSdk12) fail(path, "Badge nodes require SDK 1.2.");
@@ -162,6 +166,14 @@ function visit(value: unknown, path: string, supportsSdk12: boolean): unknown {
 
   if (isActionControl && iconPresent) {
     validateIcon(value.icon, `${path}.icon`, supportsSdk12);
+  }
+  if (
+    isActionControl &&
+    (Object.prototype.hasOwnProperty.call(value, "tone") ||
+      Object.prototype.hasOwnProperty.call(value, "active")) &&
+    !supportsSdk12
+  ) {
+    fail(path, "Action tone and active state require SDK 1.2.");
   }
   if (leadingIconPresent) {
     validateIcon(value.leadingIcon, `${path}.leadingIcon`, supportsSdk12);

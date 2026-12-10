@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
-import { colors, radii } from "./theme";
+import { useThemeStyles } from "./ThemeProvider";
+import { radii, type ThemeColors } from "./theme";
 
 export interface ErrorNoticeProps {
   readonly detail: string;
@@ -11,6 +12,7 @@ export interface ErrorNoticeProps {
 
 export function ErrorNotice({ detail, message, title }: ErrorNoticeProps) {
   const [visibleDetail, setVisibleDetail] = useState<string | null>(null);
+  const styles = useThemeStyles(createStyles);
   const showDetails = visibleDetail === detail;
 
   return (
@@ -35,38 +37,40 @@ export function ErrorNotice({ detail, message, title }: ErrorNoticeProps) {
   );
 }
 
-const styles = StyleSheet.create({
-  card: {
-    backgroundColor: colors.dangerBackground,
-    borderColor: colors.dangerBorder,
-    borderRadius: radii.card,
-    borderWidth: 1,
-    gap: 8,
-    padding: 16,
-  },
-  title: {
-    color: colors.danger,
-    fontSize: 16,
-    fontWeight: "800",
-  },
-  message: {
-    color: colors.danger,
-    fontSize: 14,
-    lineHeight: 20,
-  },
-  detailsButton: {
-    alignSelf: "flex-start",
-    paddingVertical: 4,
-  },
-  detailsButtonText: {
-    color: colors.danger,
-    fontSize: 13,
-    fontWeight: "700",
-  },
-  detail: {
-    color: colors.danger,
-    fontFamily: "monospace",
-    fontSize: 12,
-    lineHeight: 18,
-  },
-});
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
+    card: {
+      backgroundColor: colors.dangerBackground,
+      borderColor: colors.dangerBorder,
+      borderRadius: radii.card,
+      borderWidth: 1,
+      gap: 8,
+      padding: 16,
+    },
+    title: {
+      color: colors.danger,
+      fontSize: 16,
+      fontWeight: "800",
+    },
+    message: {
+      color: colors.danger,
+      fontSize: 14,
+      lineHeight: 20,
+    },
+    detailsButton: {
+      alignSelf: "flex-start",
+      paddingVertical: 4,
+    },
+    detailsButtonText: {
+      color: colors.danger,
+      fontSize: 13,
+      fontWeight: "700",
+    },
+    detail: {
+      color: colors.danger,
+      fontFamily: "monospace",
+      fontSize: 12,
+      lineHeight: 18,
+    },
+  });
+}

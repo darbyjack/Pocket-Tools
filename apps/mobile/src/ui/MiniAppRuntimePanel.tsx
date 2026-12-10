@@ -6,7 +6,8 @@ import { useMiniApp } from "../useMiniApp";
 import { ErrorNotice } from "./ErrorNotice";
 import { FeedbackNotice } from "./FeedbackNotice";
 import { MiniAppRenderer } from "./MiniAppRenderer";
-import { colors, spacing } from "./theme";
+import { useThemeStyles } from "./ThemeProvider";
+import { spacing, type ThemeColors } from "./theme";
 
 export interface MiniAppRuntimePanelProps {
   readonly source: string | null;
@@ -35,6 +36,7 @@ export function MiniAppRuntimePanel({
   onNavigationStateChange,
   onBack,
 }: MiniAppRuntimePanelProps) {
+  const styles = useThemeStyles(createStyles);
   const {
     error,
     feedback,
@@ -134,18 +136,20 @@ export function MiniAppRuntimePanel({
   );
 }
 
-const styles = StyleSheet.create({
-  centered: {
-    alignItems: "center",
-    gap: 12,
-    justifyContent: "center",
-    minHeight: 240,
-  },
-  loadingText: {
-    color: colors.textMuted,
-    fontSize: 15,
-  },
-  runtime: {
-    gap: spacing.item,
-  },
-});
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
+    centered: {
+      alignItems: "center",
+      gap: 12,
+      justifyContent: "center",
+      minHeight: 240,
+    },
+    loadingText: {
+      color: colors.textMuted,
+      fontSize: 15,
+    },
+    runtime: {
+      gap: spacing.item,
+    },
+  });
+}

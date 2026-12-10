@@ -11,6 +11,7 @@ import {
 } from "./backup";
 import { readPortableMiniAppBackup } from "./backup-version-dispatch";
 import { getDatabase } from "./database-connection";
+import { withSerializedTransaction } from "./database-transaction-queue";
 import { getInstalledMiniApp, type InstalledMiniApp } from "./database";
 import {
   readDesiredNotificationRequests,
@@ -136,7 +137,7 @@ export async function restoreMiniAppBackup(
 
   const database = await getDatabase();
   try {
-    await database.withTransactionAsync(async () => {
+    await withSerializedTransaction(database, async () => {
       const existing = await database.getFirstAsync<{ readonly app_id: string }>(
         "SELECT app_id FROM installed_mini_apps WHERE app_id = ?",
         parsed.app.id,
