@@ -42,6 +42,12 @@ import { createHostBackup } from "./src/storage/host-backup-storage";
 import { deleteInstalledMiniAppWithNotifications } from "./src/storage/notification-removal";
 import { listActiveTimerAppIds } from "./src/storage/active-timers";
 import { ErrorNotice } from "./src/ui/ErrorNotice";
+import { ConfirmationDialog } from "./src/ui/ConfirmationDialog";
+import {
+  removeToolConfirmation,
+  rollbackToolConfirmation,
+  type ConfirmationDialogConfig,
+} from "./src/ui/confirmation-dialog-actions";
 import { HostBackupEditor } from "./src/ui/HostBackupEditor";
 import { HostSettings } from "./src/ui/HostSettings";
 import { InstalledMiniAppRunner } from "./src/ui/InstalledMiniAppRunner";
@@ -62,6 +68,9 @@ export default function App() {
   const [loading, setLoading] = useState(true);
   const [startupError, setStartupError] = useState<string | null>(null);
   const [pendingNotificationUrl, setPendingNotificationUrl] = useState<string | null>(null);
+  const [confirmationDialog, setConfirmationDialog] = useState<ConfirmationDialogConfig | null>(
+    null,
+  );
 
   useEffect(() => {
     const subscription = BackHandler.addEventListener("hardwareBackPress", () => {
@@ -229,46 +238,36 @@ export default function App() {
         }
       };
 
-      Alert.alert(`Remove ${app.name}?`, "Keep its saved data for a later reinstall?", [
-        { text: "Cancel", style: "cancel" },
-        {
-          text: "Keep data",
-          style: "destructive",
-          onPress: () => void remove(false),
-        },
-        {
-          text: "Remove data too",
-          style: "destructive",
-          onPress: () => void remove(true),
-        },
-      ]);
+      setConfirmationDialog(
+        removeToolConfirmation(
+          app.name,
+          () => void remove(false),
+          () => void remove(true),
+        ),
+      );
     },
     [refreshApps],
   );
 
   const rollback = useCallback(
     (app: InstalledMiniApp) => {
-      Alert.alert(`Roll back ${app.name}?`, "This restores the previous script version.", [
-        { text: "Cancel", style: "cancel" },
-        {
-          text: "Roll back",
-          onPress: () => {
-            void (async () => {
-              try {
-                const inspection = await inspectMiniApp(app.lastKnownGoodSource);
-                await rollbackInstalledMiniApp(app.id, inspection);
-                await refreshApps();
-                setRoute({ name: "run", appId: app.id });
-              } catch (caught) {
-                Alert.alert(
-                  "Rollback failed",
-                  caught instanceof Error ? caught.message : String(caught),
-                );
-              }
-            })();
-          },
-        },
-      ]);
+      const performRollback = () => {
+        void (async () => {
+          try {
+            const inspection = await inspectMiniApp(app.lastKnownGoodSource);
+            await rollbackInstalledMiniApp(app.id, inspection);
+            await refreshApps();
+            setRoute({ name: "run", appId: app.id });
+          } catch (caught) {
+            Alert.alert(
+              "Rollback failed",
+              caught instanceof Error ? caught.message : String(caught),
+            );
+          }
+        })();
+      };
+
+      setConfirmationDialog(rollbackToolConfirmation(app.name, performRollback));
     },
     [refreshApps],
   );
@@ -442,6 +441,10 @@ export default function App() {
         style={styles.safeArea}
       >
         {content}
+        <ConfirmationDialog
+          confirmation={confirmationDialog}
+          onDismiss={() => setConfirmationDialog(null)}
+        />
       </SafeAreaView>
     </SafeAreaProvider>
   );
