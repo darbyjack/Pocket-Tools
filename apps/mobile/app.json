@@ -10,6 +10,7 @@
     "plugins": [
       "expo-dev-client",
       "./plugins/with-short-cmake-staging.cjs",
+      "./plugins/with-android-instrumentation.cjs",
       [
         "expo-build-properties",
         {
