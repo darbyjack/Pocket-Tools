@@ -71,6 +71,24 @@ test("parses exactly one APK signing certificate", () => {
   });
 });
 
+test("parses Build Tools 37 signer metadata", () => {
+  const buildTools37Output = `Verifies
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Number of signers: 1
+V3.0 Signer: certificate DN: CN=Pocket Tools Test Release
+V3.0 Signer: certificate SHA-256 digest: 1b94d579b44eb9ad216011d68fbb31a8e06dc1d714d5a2184379041330c3cd26`;
+  assert.deepEqual(parseApksignerOutput(buildTools37Output), {
+    signers: [
+      {
+        index: 1,
+        subject: "CN=Pocket Tools Test Release",
+        sha256: "1b94d579b44eb9ad216011d68fbb31a8e06dc1d714d5a2184379041330c3cd26",
+      },
+    ],
+  });
+});
+
 test("validates a release APK inspection", () => {
   const result = validateApkInspection({
     badging: parseAapt2Badging(badgingText),
