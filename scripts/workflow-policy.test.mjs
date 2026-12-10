@@ -91,6 +91,15 @@ test("pins the production signer and GitHub-hosted Android SDK manager", async (
   );
 });
 
+test("installs the published API 37.2 package in Android build workflows", async () => {
+  const { ci, release } = await workflows();
+  const buildWorkflows = `${ci}\n${release}`;
+
+  assert.doesNotMatch(buildWorkflows, /platforms;android-37(?:\s|["\\])/u);
+  assert.equal(buildWorkflows.match(/platforms;android-37\.2/gu)?.length, 3);
+  assert.equal(buildWorkflows.match(/build-tools;37\.0\.0/gu)?.length, 3);
+});
+
 test("pins the permitted external actions to immutable commits", async () => {
   const { ci, pages, release } = await workflows();
   const usesLines = `${ci}\n${pages}\n${release}`
