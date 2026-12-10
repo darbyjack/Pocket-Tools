@@ -2,7 +2,8 @@ import { useState } from "react";
 import { Pressable, StyleSheet, Text } from "react-native";
 import * as Clipboard from "expo-clipboard";
 
-import { colors, radii } from "./theme.ts";
+import { useThemeStyles } from "./ThemeProvider.tsx";
+import { radii, type ThemeColors } from "./theme.ts";
 
 export function ClipboardPasteButton({
   onPaste,
@@ -12,6 +13,7 @@ export function ClipboardPasteButton({
   readonly onError: (message: string) => void;
 }) {
   const [busy, setBusy] = useState(false);
+  const styles = useThemeStyles(createStyles);
 
   const paste = async () => {
     if (busy) return;
@@ -44,24 +46,26 @@ export function ClipboardPasteButton({
   );
 }
 
-const styles = StyleSheet.create({
-  button: {
-    alignSelf: "flex-start",
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
-    borderRadius: radii.button,
-    borderWidth: 1,
-    justifyContent: "center",
-    minHeight: 48,
-    paddingHorizontal: 14,
-    paddingVertical: 10,
-  },
-  text: {
-    color: colors.brand,
-    fontSize: 14,
-    fontWeight: "700",
-  },
-  pressed: {
-    opacity: 0.72,
-  },
-});
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
+    button: {
+      alignSelf: "flex-start",
+      backgroundColor: colors.surface,
+      borderColor: colors.border,
+      borderRadius: radii.button,
+      borderWidth: 1,
+      justifyContent: "center",
+      minHeight: 48,
+      paddingHorizontal: 14,
+      paddingVertical: 10,
+    },
+    text: {
+      color: colors.brand,
+      fontSize: 14,
+      fontWeight: "700",
+    },
+    pressed: {
+      opacity: 0.72,
+    },
+  });
+}

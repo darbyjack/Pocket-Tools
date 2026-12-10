@@ -58,9 +58,12 @@ import { MiniAppLibrary } from "./src/ui/MiniAppLibrary";
 import { MiniAppManagement } from "./src/ui/MiniAppManagement";
 import { NotificationSettings } from "./src/ui/NotificationSettings";
 import { ToolNotificationSettings } from "./src/ui/ToolNotificationSettings";
-import { colors, radii } from "./src/ui/theme";
+import { useTheme, useThemeStyles } from "./src/ui/ThemeProvider";
+import { radii, type ThemeColors } from "./src/ui/theme";
 
 export default function App() {
+  const { colorScheme } = useTheme();
+  const styles = useThemeStyles(createStyles);
   const [apps, setApps] = useState<readonly InstalledMiniApp[]>([]);
   const [route, setRoute] = useState<AppRoute>({ name: "library" });
   const [activeTimerAppIds, setActiveTimerAppIds] = useState<ReadonlySet<string>>(() => new Set());
@@ -150,6 +153,9 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    // Startup already reconciles notifications after database initialization. Registering the
+    // resume handler earlier lets the first active event race the startup transactions.
+    if (loading) return;
     const subscription = AppState.addEventListener("change", (state) => {
       if (state !== "active") return;
       void reconcileHostNotifications().catch((caught: unknown) => {
@@ -157,7 +163,7 @@ export default function App() {
       });
     });
     return () => subscription.remove();
-  }, []);
+  }, [loading]);
 
   useEffect(() => {
     if (loading || pendingNotificationUrl === null) return;
@@ -434,7 +440,7 @@ export default function App() {
 
   return (
     <SafeAreaProvider initialMetrics={initialWindowMetrics}>
-      <StatusBar style="dark" />
+      <StatusBar style={colorScheme === "dark" ? "light" : "dark"} />
       <SafeAreaView
         edges={["top", "right", "bottom", "left"]}
         mode="padding"
@@ -465,53 +471,55 @@ async function loadActiveTimerAppIds(
   }
 }
 
-const styles = StyleSheet.create({
-  safeArea: {
-    backgroundColor: colors.background,
-    flex: 1,
-  },
-  centered: {
-    alignItems: "center",
-    flex: 1,
-    gap: 12,
-    justifyContent: "center",
-    padding: 24,
-  },
-  loadingText: {
-    color: colors.textMuted,
-    fontSize: 15,
-  },
-  errorContainer: {
-    padding: 18,
-  },
-  missingCard: {
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
-    borderRadius: radii.card,
-    borderWidth: 1,
-    gap: 10,
-    margin: 18,
-    padding: 18,
-  },
-  missingTitle: {
-    color: colors.text,
-    fontSize: 18,
-    fontWeight: "800",
-  },
-  missingText: {
-    color: colors.textMuted,
-    fontSize: 14,
-  },
-  returnButton: {
-    alignSelf: "flex-start",
-    backgroundColor: colors.brand,
-    borderRadius: radii.button,
-    paddingHorizontal: 14,
-    paddingVertical: 10,
-  },
-  returnButtonText: {
-    color: colors.surface,
-    fontSize: 14,
-    fontWeight: "700",
-  },
-});
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
+    safeArea: {
+      backgroundColor: colors.background,
+      flex: 1,
+    },
+    centered: {
+      alignItems: "center",
+      flex: 1,
+      gap: 12,
+      justifyContent: "center",
+      padding: 24,
+    },
+    loadingText: {
+      color: colors.textMuted,
+      fontSize: 15,
+    },
+    errorContainer: {
+      padding: 18,
+    },
+    missingCard: {
+      backgroundColor: colors.surface,
+      borderColor: colors.border,
+      borderRadius: radii.card,
+      borderWidth: 1,
+      gap: 10,
+      margin: 18,
+      padding: 18,
+    },
+    missingTitle: {
+      color: colors.text,
+      fontSize: 18,
+      fontWeight: "800",
+    },
+    missingText: {
+      color: colors.textMuted,
+      fontSize: 14,
+    },
+    returnButton: {
+      alignSelf: "flex-start",
+      backgroundColor: colors.brand,
+      borderRadius: radii.button,
+      paddingHorizontal: 14,
+      paddingVertical: 10,
+    },
+    returnButtonText: {
+      color: colors.onBrand,
+      fontSize: 14,
+      fontWeight: "700",
+    },
+  });
+}

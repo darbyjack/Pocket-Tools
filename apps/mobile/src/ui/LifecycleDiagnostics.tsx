@@ -10,12 +10,15 @@ import {
 } from "../diagnostics/lifecycle";
 import type { DiagnosticCheck, TimerRecoveryCheckpoint } from "../diagnostics/types";
 import { ScreenScrollView } from "./ScreenScrollView";
+import { useThemeStyles } from "./ThemeProvider";
+import { type ThemeColors } from "./theme";
 
 export interface LifecycleDiagnosticsProps {
   readonly onBack: () => void;
 }
 
 export function LifecycleDiagnostics({ onBack }: LifecycleDiagnosticsProps) {
+  const styles = useThemeStyles(createStyles);
   const [checks, setChecks] = useState<readonly DiagnosticCheck[]>([]);
   const [checkpoint, setCheckpoint] = useState<TimerRecoveryCheckpoint | null>(null);
   const [loading, setLoading] = useState(true);
@@ -244,6 +247,7 @@ function ActionButton({
   readonly onPress: () => void;
   readonly primary?: boolean;
 }) {
+  const styles = useThemeStyles(createStyles);
   return (
     <Pressable
       accessibilityRole="button"
@@ -262,198 +266,200 @@ function ActionButton({
   );
 }
 
-const styles = StyleSheet.create({
-  content: {
-    gap: 18,
-    padding: 18,
-    paddingBottom: 48,
-  },
-  headingRow: {
-    alignItems: "center",
-    flexDirection: "row",
-    gap: 14,
-  },
-  headingCopy: {
-    flex: 1,
-    gap: 3,
-  },
-  eyebrow: {
-    color: "#475467",
-    fontSize: 12,
-    fontWeight: "700",
-    letterSpacing: 0.6,
-    textTransform: "uppercase",
-  },
-  title: {
-    color: "#101828",
-    fontSize: 24,
-    fontWeight: "800",
-  },
-  secondaryButton: {
-    backgroundColor: "#ffffff",
-    borderColor: "#d0d5dd",
-    borderRadius: 10,
-    borderWidth: 1,
-    paddingHorizontal: 13,
-    paddingVertical: 9,
-  },
-  secondaryButtonText: {
-    color: "#344054",
-    fontSize: 14,
-    fontWeight: "700",
-  },
-  infoCard: {
-    backgroundColor: "#eff8ff",
-    borderColor: "#b2ddff",
-    borderRadius: 14,
-    borderWidth: 1,
-    gap: 5,
-    padding: 14,
-  },
-  infoTitle: {
-    color: "#175cd3",
-    fontSize: 15,
-    fontWeight: "800",
-  },
-  infoText: {
-    color: "#1849a9",
-    fontSize: 13,
-    lineHeight: 19,
-  },
-  section: {
-    backgroundColor: "#ffffff",
-    borderColor: "#e4e7ec",
-    borderRadius: 16,
-    borderWidth: 1,
-    gap: 12,
-    padding: 16,
-  },
-  sectionTitle: {
-    color: "#101828",
-    fontSize: 17,
-    fontWeight: "800",
-  },
-  mutedText: {
-    color: "#667085",
-    fontSize: 14,
-    lineHeight: 20,
-  },
-  actionButton: {
-    alignItems: "center",
-    backgroundColor: "#ffffff",
-    borderColor: "#d0d5dd",
-    borderRadius: 11,
-    borderWidth: 1,
-    justifyContent: "center",
-    minHeight: 44,
-    paddingHorizontal: 14,
-  },
-  primaryButton: {
-    backgroundColor: "#172033",
-    borderColor: "#172033",
-  },
-  actionButtonText: {
-    color: "#344054",
-    fontSize: 14,
-    fontWeight: "700",
-  },
-  primaryButtonText: {
-    color: "#ffffff",
-  },
-  disabled: {
-    opacity: 0.45,
-  },
-  loadingRow: {
-    alignItems: "center",
-    flexDirection: "row",
-    gap: 10,
-  },
-  pendingCard: {
-    backgroundColor: "#fffaeb",
-    borderColor: "#fedf89",
-    borderRadius: 12,
-    borderWidth: 1,
-    gap: 5,
-    padding: 13,
-  },
-  pendingTitle: {
-    color: "#93370d",
-    fontSize: 14,
-    fontWeight: "800",
-  },
-  pendingText: {
-    color: "#93370d",
-    fontSize: 13,
-    lineHeight: 19,
-  },
-  command: {
-    backgroundColor: "#101828",
-    borderRadius: 10,
-    color: "#f2f4f7",
-    fontFamily: "monospace",
-    fontSize: 12,
-    lineHeight: 18,
-    padding: 12,
-  },
-  errorCard: {
-    backgroundColor: "#fff1f0",
-    borderColor: "#fda29b",
-    borderRadius: 14,
-    borderWidth: 1,
-    gap: 5,
-    padding: 14,
-  },
-  errorTitle: {
-    color: "#912018",
-    fontSize: 15,
-    fontWeight: "800",
-  },
-  errorText: {
-    color: "#b42318",
-    fontFamily: "monospace",
-    fontSize: 13,
-    lineHeight: 18,
-  },
-  results: {
-    gap: 10,
-  },
-  resultCard: {
-    backgroundColor: "#ffffff",
-    borderColor: "#e4e7ec",
-    borderRadius: 14,
-    borderWidth: 1,
-    gap: 7,
-    padding: 14,
-  },
-  resultHeading: {
-    alignItems: "center",
-    flexDirection: "row",
-    gap: 10,
-    justifyContent: "space-between",
-  },
-  resultTitle: {
-    color: "#101828",
-    flex: 1,
-    fontSize: 15,
-    fontWeight: "800",
-  },
-  resultStatus: {
-    fontSize: 11,
-    fontWeight: "900",
-    letterSpacing: 0.5,
-  },
-  passed: {
-    color: "#067647",
-  },
-  failed: {
-    color: "#b42318",
-  },
-  pending: {
-    color: "#b54708",
-  },
-  resultDetail: {
-    color: "#475467",
-    fontSize: 13,
-    lineHeight: 19,
-  },
-});
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
+    content: {
+      gap: 18,
+      padding: 18,
+      paddingBottom: 48,
+    },
+    headingRow: {
+      alignItems: "center",
+      flexDirection: "row",
+      gap: 14,
+    },
+    headingCopy: {
+      flex: 1,
+      gap: 3,
+    },
+    eyebrow: {
+      color: colors.textMuted,
+      fontSize: 12,
+      fontWeight: "700",
+      letterSpacing: 0.6,
+      textTransform: "uppercase",
+    },
+    title: {
+      color: colors.text,
+      fontSize: 24,
+      fontWeight: "800",
+    },
+    secondaryButton: {
+      backgroundColor: colors.surface,
+      borderColor: colors.border,
+      borderRadius: 10,
+      borderWidth: 1,
+      paddingHorizontal: 13,
+      paddingVertical: 9,
+    },
+    secondaryButtonText: {
+      color: colors.textMuted,
+      fontSize: 14,
+      fontWeight: "700",
+    },
+    infoCard: {
+      backgroundColor: colors.infoBackground,
+      borderColor: colors.infoBorder,
+      borderRadius: 14,
+      borderWidth: 1,
+      gap: 5,
+      padding: 14,
+    },
+    infoTitle: {
+      color: colors.info,
+      fontSize: 15,
+      fontWeight: "800",
+    },
+    infoText: {
+      color: colors.info,
+      fontSize: 13,
+      lineHeight: 19,
+    },
+    section: {
+      backgroundColor: colors.surface,
+      borderColor: colors.border,
+      borderRadius: 16,
+      borderWidth: 1,
+      gap: 12,
+      padding: 16,
+    },
+    sectionTitle: {
+      color: colors.text,
+      fontSize: 17,
+      fontWeight: "800",
+    },
+    mutedText: {
+      color: colors.textMuted,
+      fontSize: 14,
+      lineHeight: 20,
+    },
+    actionButton: {
+      alignItems: "center",
+      backgroundColor: colors.surface,
+      borderColor: colors.border,
+      borderRadius: 11,
+      borderWidth: 1,
+      justifyContent: "center",
+      minHeight: 44,
+      paddingHorizontal: 14,
+    },
+    primaryButton: {
+      backgroundColor: colors.brand,
+      borderColor: colors.brand,
+    },
+    actionButtonText: {
+      color: colors.textMuted,
+      fontSize: 14,
+      fontWeight: "700",
+    },
+    primaryButtonText: {
+      color: colors.onBrand,
+    },
+    disabled: {
+      opacity: 0.45,
+    },
+    loadingRow: {
+      alignItems: "center",
+      flexDirection: "row",
+      gap: 10,
+    },
+    pendingCard: {
+      backgroundColor: colors.warningBackground,
+      borderColor: colors.warningBorder,
+      borderRadius: 12,
+      borderWidth: 1,
+      gap: 5,
+      padding: 13,
+    },
+    pendingTitle: {
+      color: colors.warning,
+      fontSize: 14,
+      fontWeight: "800",
+    },
+    pendingText: {
+      color: colors.warning,
+      fontSize: 13,
+      lineHeight: 19,
+    },
+    command: {
+      backgroundColor: colors.codeBackground,
+      borderRadius: 10,
+      color: colors.codeText,
+      fontFamily: "monospace",
+      fontSize: 12,
+      lineHeight: 18,
+      padding: 12,
+    },
+    errorCard: {
+      backgroundColor: colors.dangerBackground,
+      borderColor: colors.dangerBorder,
+      borderRadius: 14,
+      borderWidth: 1,
+      gap: 5,
+      padding: 14,
+    },
+    errorTitle: {
+      color: colors.danger,
+      fontSize: 15,
+      fontWeight: "800",
+    },
+    errorText: {
+      color: colors.danger,
+      fontFamily: "monospace",
+      fontSize: 13,
+      lineHeight: 18,
+    },
+    results: {
+      gap: 10,
+    },
+    resultCard: {
+      backgroundColor: colors.surface,
+      borderColor: colors.border,
+      borderRadius: 14,
+      borderWidth: 1,
+      gap: 7,
+      padding: 14,
+    },
+    resultHeading: {
+      alignItems: "center",
+      flexDirection: "row",
+      gap: 10,
+      justifyContent: "space-between",
+    },
+    resultTitle: {
+      color: colors.text,
+      flex: 1,
+      fontSize: 15,
+      fontWeight: "800",
+    },
+    resultStatus: {
+      fontSize: 11,
+      fontWeight: "900",
+      letterSpacing: 0.5,
+    },
+    passed: {
+      color: colors.success,
+    },
+    failed: {
+      color: colors.danger,
+    },
+    pending: {
+      color: colors.warning,
+    },
+    resultDetail: {
+      color: colors.textMuted,
+      fontSize: 13,
+      lineHeight: 19,
+    },
+  });
+}

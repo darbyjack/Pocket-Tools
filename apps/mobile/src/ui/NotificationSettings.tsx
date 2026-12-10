@@ -12,13 +12,15 @@ import {
 import { ErrorNotice } from "./ErrorNotice.tsx";
 import { ScreenScrollView } from "./ScreenScrollView.tsx";
 import { StatusBadge } from "./StatusBadge.tsx";
-import { colors, radii, spacing } from "./theme.ts";
+import { useThemeStyles } from "./ThemeProvider.tsx";
+import { radii, spacing, typography, type ThemeColors } from "./theme.ts";
 
 export interface NotificationSettingsProps {
   readonly onBack: () => void;
 }
 
 export function NotificationSettings({ onBack }: NotificationSettingsProps) {
+  const styles = useThemeStyles(createStyles);
   const [status, setStatus] = useState<HostNotificationStatus | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -161,6 +163,7 @@ function StatusRow({
   readonly value: string;
   readonly tone?: "positive" | "warning" | "negative";
 }) {
+  const styles = useThemeStyles(createStyles);
   return (
     <View style={styles.statusRow}>
       <Text style={styles.statusLabel}>{label}</Text>
@@ -184,6 +187,7 @@ function ActionButton({
   readonly onPress: () => void;
   readonly primary?: boolean;
 }) {
+  const styles = useThemeStyles(createStyles);
   return (
     <Pressable
       accessibilityRole="button"
@@ -209,107 +213,109 @@ function errorMessage(caught: unknown): string {
   return caught instanceof Error ? caught.message : String(caught);
 }
 
-const styles = StyleSheet.create({
-  content: {
-    gap: spacing.section,
-    padding: spacing.screen,
-    paddingBottom: 48,
-  },
-  toolbar: {
-    alignItems: "center",
-    flexDirection: "row",
-    gap: 14,
-  },
-  backButton: {
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
-    borderRadius: radii.button,
-    borderWidth: 1,
-    minHeight: 48,
-    paddingHorizontal: 13,
-    paddingVertical: 9,
-  },
-  backButtonText: {
-    color: colors.brand,
-    fontSize: 14,
-    fontWeight: "700",
-  },
-  title: {
-    color: colors.text,
-    flex: 1,
-    fontSize: 24,
-    fontWeight: "800",
-  },
-  loading: {
-    alignItems: "center",
-    flexDirection: "row",
-    gap: 10,
-  },
-  card: {
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
-    borderRadius: radii.card,
-    borderWidth: 1,
-    overflow: "hidden",
-  },
-  statusRow: {
-    alignItems: "center",
-    borderBottomColor: colors.border,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    flexDirection: "row",
-    gap: 12,
-    minHeight: 50,
-    paddingHorizontal: 16,
-    paddingVertical: 11,
-  },
-  statusLabel: {
-    color: colors.text,
-    flex: 1,
-    fontSize: 15,
-    fontWeight: "600",
-  },
-  statusValue: {
-    color: colors.textMuted,
-    fontSize: 14,
-    fontWeight: "600",
-  },
-  actions: {
-    alignItems: "flex-start",
-    flexDirection: "row",
-    flexWrap: "wrap",
-    gap: 9,
-  },
-  actionButton: {
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
-    borderRadius: radii.button,
-    borderWidth: 1,
-    justifyContent: "center",
-    minHeight: 48,
-    paddingHorizontal: 14,
-    paddingVertical: 10,
-  },
-  primaryButton: {
-    backgroundColor: colors.brand,
-    borderColor: colors.brand,
-  },
-  actionText: {
-    color: colors.brand,
-    fontSize: 14,
-    fontWeight: "700",
-  },
-  primaryText: {
-    color: colors.surface,
-  },
-  disabled: {
-    opacity: 0.45,
-  },
-  pressed: {
-    opacity: 0.72,
-  },
-  muted: {
-    color: colors.textMuted,
-    fontSize: 13,
-    lineHeight: 19,
-  },
-});
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
+    content: {
+      gap: spacing.section,
+      padding: spacing.screen,
+      paddingBottom: 48,
+    },
+    toolbar: {
+      alignItems: "center",
+      flexDirection: "row",
+      gap: 14,
+    },
+    backButton: {
+      backgroundColor: colors.surface,
+      borderColor: colors.border,
+      borderRadius: radii.button,
+      borderWidth: 1,
+      minHeight: 48,
+      paddingHorizontal: 13,
+      paddingVertical: 9,
+    },
+    backButtonText: {
+      color: colors.brand,
+      fontSize: typography.label,
+      fontWeight: "700",
+    },
+    title: {
+      color: colors.text,
+      flex: 1,
+      fontSize: typography.title,
+      fontWeight: "800",
+    },
+    loading: {
+      alignItems: "center",
+      flexDirection: "row",
+      gap: 10,
+    },
+    card: {
+      backgroundColor: colors.surface,
+      borderColor: colors.border,
+      borderRadius: radii.card,
+      borderWidth: 1,
+      overflow: "hidden",
+    },
+    statusRow: {
+      alignItems: "center",
+      borderBottomColor: colors.border,
+      borderBottomWidth: StyleSheet.hairlineWidth,
+      flexDirection: "row",
+      gap: 12,
+      minHeight: 50,
+      paddingHorizontal: 16,
+      paddingVertical: 11,
+    },
+    statusLabel: {
+      color: colors.text,
+      flex: 1,
+      fontSize: typography.body,
+      fontWeight: "600",
+    },
+    statusValue: {
+      color: colors.textMuted,
+      fontSize: typography.label,
+      fontWeight: "600",
+    },
+    actions: {
+      alignItems: "flex-start",
+      flexDirection: "row",
+      flexWrap: "wrap",
+      gap: 9,
+    },
+    actionButton: {
+      backgroundColor: colors.surface,
+      borderColor: colors.border,
+      borderRadius: radii.button,
+      borderWidth: 1,
+      justifyContent: "center",
+      minHeight: 48,
+      paddingHorizontal: 14,
+      paddingVertical: 10,
+    },
+    primaryButton: {
+      backgroundColor: colors.brand,
+      borderColor: colors.brand,
+    },
+    actionText: {
+      color: colors.brand,
+      fontSize: typography.label,
+      fontWeight: "700",
+    },
+    primaryText: {
+      color: colors.onBrand,
+    },
+    disabled: {
+      opacity: 0.45,
+    },
+    pressed: {
+      opacity: 0.72,
+    },
+    muted: {
+      color: colors.textMuted,
+      fontSize: typography.caption,
+      lineHeight: 19,
+    },
+  });
+}

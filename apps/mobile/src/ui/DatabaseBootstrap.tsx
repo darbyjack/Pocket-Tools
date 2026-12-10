@@ -3,7 +3,8 @@ import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
 
 import App from "../../App";
 import { getDatabase } from "../storage/database-connection";
-import { colors, radii } from "./theme";
+import { useTheme, useThemeStyles } from "./ThemeProvider";
+import { radii, type ThemeColors } from "./theme";
 
 type BootstrapState =
   | { readonly status: "loading" }
@@ -11,6 +12,8 @@ type BootstrapState =
   | { readonly status: "error"; readonly message: string };
 
 export function DatabaseBootstrap() {
+  const theme = useTheme();
+  const styles = useThemeStyles(createStyles);
   const [state, setState] = useState<BootstrapState>({ status: "loading" });
 
   useEffect(() => {
@@ -31,12 +34,12 @@ export function DatabaseBootstrap() {
     };
   }, []);
 
-  if (state.status === "ready") return <App />;
+  if (state.status === "ready" && theme.ready) return <App />;
 
   return (
     <View style={styles.screen}>
       <View style={styles.card}>
-        {state.status === "loading" ? (
+        {state.status !== "error" || !theme.ready ? (
           <>
             <ActivityIndicator />
             <Text style={styles.title}>Preparing Pocket Tools</Text>
@@ -53,30 +56,32 @@ export function DatabaseBootstrap() {
   );
 }
 
-const styles = StyleSheet.create({
-  screen: {
-    flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-    padding: 24,
-    backgroundColor: colors.background,
-  },
-  card: {
-    width: "100%",
-    maxWidth: 520,
-    gap: 12,
-    padding: 20,
-    borderRadius: radii.card,
-    backgroundColor: colors.surface,
-  },
-  title: {
-    fontSize: 20,
-    fontWeight: "700",
-    color: colors.text,
-  },
-  message: {
-    fontSize: 15,
-    lineHeight: 22,
-    color: colors.textMuted,
-  },
-});
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
+    screen: {
+      flex: 1,
+      alignItems: "center",
+      justifyContent: "center",
+      padding: 24,
+      backgroundColor: colors.background,
+    },
+    card: {
+      width: "100%",
+      maxWidth: 520,
+      gap: 12,
+      padding: 20,
+      borderRadius: radii.card,
+      backgroundColor: colors.surface,
+    },
+    title: {
+      fontSize: 20,
+      fontWeight: "700",
+      color: colors.text,
+    },
+    message: {
+      fontSize: 15,
+      lineHeight: 22,
+      color: colors.textMuted,
+    },
+  });
+}

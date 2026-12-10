@@ -29,7 +29,8 @@ import {
 } from "../storage/database";
 import { ErrorNotice } from "./ErrorNotice";
 import { MiniAppRuntimePanel } from "./MiniAppRuntimePanel";
-import { colors, radii, spacing } from "./theme";
+import { useTheme, useThemeStyles } from "./ThemeProvider";
+import { radii, spacing, type ThemeColors } from "./theme";
 
 export type MiniAppEditorMode = "create" | "duplicate" | "edit";
 
@@ -51,6 +52,8 @@ interface PreviewSession extends CandidateInspection {
 
 export function MiniAppEditor({ installed, mode, onCancel, onSaved }: MiniAppEditorProps) {
   const { fontScale } = useWindowDimensions();
+  const theme = useTheme();
+  const styles = useThemeStyles(createStyles);
   const [source, setSource] = useState(installed?.activeSource ?? NEW_MINI_APP_TEMPLATE);
   const [wrapLines, setWrapLines] = useState(true);
   const [editorWidth, setEditorWidth] = useState(0);
@@ -253,8 +256,8 @@ export function MiniAppEditor({ installed, mode, onCancel, onSaved }: MiniAppEdi
               multiline
               onChangeText={invalidateSource}
               placeholder="Paste a Pocket Tools script"
-              placeholderTextColor="#98a2b3"
-              selectionColor={colors.accent}
+              placeholderTextColor={theme.colors.textSubtle}
+              selectionColor={theme.colors.accent}
               spellCheck={false}
               style={[
                 styles.editor,
@@ -329,6 +332,7 @@ function EditorButton({
   readonly onPress: () => void;
   readonly primary?: boolean;
 }) {
+  const styles = useThemeStyles(createStyles);
   return (
     <Pressable
       accessibilityRole="button"
@@ -350,166 +354,168 @@ function EditorButton({
   );
 }
 
-const styles = StyleSheet.create({
-  content: {
-    gap: 16,
-    padding: spacing.screen,
-    paddingBottom: 16,
-  },
-  screen: {
-    flex: 1,
-  },
-  toolbar: {
-    alignItems: "center",
-    flexDirection: "row",
-    flexWrap: "wrap",
-    gap: 14,
-  },
-  title: {
-    color: colors.text,
-    flex: 1,
-    fontSize: 22,
-    fontWeight: "800",
-    minWidth: 120,
-  },
-  secondaryButton: {
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
-    borderRadius: radii.button,
-    borderWidth: 1,
-    justifyContent: "center",
-    minHeight: 48,
-    paddingHorizontal: 13,
-    paddingVertical: 9,
-  },
-  secondaryButtonText: {
-    color: colors.brand,
-    fontSize: 14,
-    fontWeight: "700",
-  },
-  notice: {
-    backgroundColor: "#fffaeb",
-    borderColor: "#fedf89",
-    borderRadius: radii.button,
-    borderWidth: 1,
-    padding: 13,
-  },
-  noticeText: {
-    color: "#93370d",
-    fontSize: 13,
-  },
-  editor: {
-    backgroundColor: colors.text,
-    borderColor: "#344054",
-    borderRadius: radii.card,
-    borderWidth: 1,
-    color: "#f2f4f7",
-    fontFamily: "monospace",
-    fontSize: 13,
-    lineHeight: 19,
-    minHeight: 420,
-    padding: 14,
-  },
-  editorViewport: {
-    alignSelf: "stretch",
-    minHeight: 420,
-  },
-  wrapToggle: {
-    alignItems: "center",
-    alignSelf: "flex-start",
-    flexDirection: "row",
-    flexWrap: "wrap",
-    gap: 10,
-    justifyContent: "space-between",
-    minHeight: 48,
-    paddingVertical: 6,
-  },
-  wrapToggleText: {
-    color: colors.text,
-    fontSize: 14,
-    fontWeight: "700",
-  },
-  wrapToggleHint: {
-    color: colors.textMuted,
-    fontSize: 13,
-  },
-  stickyToolbar: {
-    backgroundColor: colors.background,
-    borderTopColor: colors.border,
-    borderTopWidth: StyleSheet.hairlineWidth,
-    paddingHorizontal: spacing.screen,
-    paddingTop: 10,
-    paddingBottom: 8,
-  },
-  buttonRow: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    gap: 9,
-  },
-  editorButton: {
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
-    borderRadius: radii.button,
-    borderWidth: 1,
-    alignItems: "center",
-    flex: 1,
-    justifyContent: "center",
-    minHeight: 48,
-    minWidth: 92,
-    paddingHorizontal: 8,
-    paddingVertical: 9,
-  },
-  editorButtonPrimary: {
-    backgroundColor: colors.brand,
-    borderColor: colors.brand,
-  },
-  editorButtonDisabled: {
-    opacity: 0.45,
-  },
-  editorButtonText: {
-    color: colors.brand,
-    fontSize: 14,
-    fontWeight: "700",
-  },
-  editorButtonPrimaryText: {
-    color: colors.surface,
-  },
-  pressed: {
-    opacity: 0.72,
-  },
-  successCard: {
-    backgroundColor: colors.successBackground,
-    borderColor: colors.successBorder,
-    borderRadius: radii.button,
-    borderWidth: 1,
-    padding: 13,
-  },
-  successText: {
-    color: colors.success,
-    fontSize: 13,
-  },
-  previewCard: {
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
-    borderRadius: radii.card,
-    borderWidth: 1,
-    gap: 14,
-    padding: 14,
-  },
-  previewHeading: {
-    alignItems: "center",
-    flexDirection: "row",
-    gap: 10,
-    justifyContent: "space-between",
-  },
-  previewTitle: {
-    color: colors.text,
-    fontSize: 17,
-    fontWeight: "800",
-  },
-  previewStatus: {
-    color: colors.textMuted,
-    fontSize: 12,
-    fontWeight: "700",
-  },
-});
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
+    content: {
+      gap: 16,
+      padding: spacing.screen,
+      paddingBottom: 16,
+    },
+    screen: {
+      flex: 1,
+    },
+    toolbar: {
+      alignItems: "center",
+      flexDirection: "row",
+      flexWrap: "wrap",
+      gap: 14,
+    },
+    title: {
+      color: colors.text,
+      flex: 1,
+      fontSize: 22,
+      fontWeight: "800",
+      minWidth: 120,
+    },
+    secondaryButton: {
+      backgroundColor: colors.surface,
+      borderColor: colors.border,
+      borderRadius: radii.button,
+      borderWidth: 1,
+      justifyContent: "center",
+      minHeight: 48,
+      paddingHorizontal: 13,
+      paddingVertical: 9,
+    },
+    secondaryButtonText: {
+      color: colors.brand,
+      fontSize: 14,
+      fontWeight: "700",
+    },
+    notice: {
+      backgroundColor: colors.warningBackground,
+      borderColor: colors.warningBorder,
+      borderRadius: radii.button,
+      borderWidth: 1,
+      padding: 13,
+    },
+    noticeText: {
+      color: colors.warning,
+      fontSize: 13,
+    },
+    editor: {
+      backgroundColor: colors.codeBackground,
+      borderColor: colors.border,
+      borderRadius: radii.card,
+      borderWidth: 1,
+      color: colors.codeText,
+      fontFamily: "monospace",
+      fontSize: 13,
+      lineHeight: 19,
+      minHeight: 420,
+      padding: 14,
+    },
+    editorViewport: {
+      alignSelf: "stretch",
+      minHeight: 420,
+    },
+    wrapToggle: {
+      alignItems: "center",
+      alignSelf: "flex-start",
+      flexDirection: "row",
+      flexWrap: "wrap",
+      gap: 10,
+      justifyContent: "space-between",
+      minHeight: 48,
+      paddingVertical: 6,
+    },
+    wrapToggleText: {
+      color: colors.text,
+      fontSize: 14,
+      fontWeight: "700",
+    },
+    wrapToggleHint: {
+      color: colors.textMuted,
+      fontSize: 13,
+    },
+    stickyToolbar: {
+      backgroundColor: colors.background,
+      borderTopColor: colors.border,
+      borderTopWidth: StyleSheet.hairlineWidth,
+      paddingHorizontal: spacing.screen,
+      paddingTop: 10,
+      paddingBottom: 8,
+    },
+    buttonRow: {
+      flexDirection: "row",
+      flexWrap: "wrap",
+      gap: 9,
+    },
+    editorButton: {
+      backgroundColor: colors.surface,
+      borderColor: colors.border,
+      borderRadius: radii.button,
+      borderWidth: 1,
+      alignItems: "center",
+      flex: 1,
+      justifyContent: "center",
+      minHeight: 48,
+      minWidth: 92,
+      paddingHorizontal: 8,
+      paddingVertical: 9,
+    },
+    editorButtonPrimary: {
+      backgroundColor: colors.brand,
+      borderColor: colors.brand,
+    },
+    editorButtonDisabled: {
+      opacity: 0.45,
+    },
+    editorButtonText: {
+      color: colors.brand,
+      fontSize: 14,
+      fontWeight: "700",
+    },
+    editorButtonPrimaryText: {
+      color: colors.onBrand,
+    },
+    pressed: {
+      opacity: 0.72,
+    },
+    successCard: {
+      backgroundColor: colors.successBackground,
+      borderColor: colors.successBorder,
+      borderRadius: radii.button,
+      borderWidth: 1,
+      padding: 13,
+    },
+    successText: {
+      color: colors.success,
+      fontSize: 13,
+    },
+    previewCard: {
+      backgroundColor: colors.surface,
+      borderColor: colors.border,
+      borderRadius: radii.card,
+      borderWidth: 1,
+      gap: 14,
+      padding: 14,
+    },
+    previewHeading: {
+      alignItems: "center",
+      flexDirection: "row",
+      gap: 10,
+      justifyContent: "space-between",
+    },
+    previewTitle: {
+      color: colors.text,
+      fontSize: 17,
+      fontWeight: "800",
+    },
+    previewStatus: {
+      color: colors.textMuted,
+      fontSize: 12,
+      fontWeight: "700",
+    },
+  });
+}

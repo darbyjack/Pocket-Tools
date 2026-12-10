@@ -1,6 +1,7 @@
 import { StyleSheet, Text, View } from "react-native";
 
-import { NOTIFICATION_STATUS_PALETTE, type NotificationStatusTone } from "./status-badge.ts";
+import { useTheme } from "./ThemeProvider.tsx";
+import { statusBadgePalette, type NotificationStatusTone } from "./status-badge.ts";
 
 export function StatusBadge({
   label,
@@ -9,7 +10,8 @@ export function StatusBadge({
   readonly label: string;
   readonly tone: NotificationStatusTone;
 }) {
-  const palette = NOTIFICATION_STATUS_PALETTE[tone];
+  const { colors } = useTheme();
+  const palette = statusBadgePalette(colors)[tone];
   return (
     <View
       accessible

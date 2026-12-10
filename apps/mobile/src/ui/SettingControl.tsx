@@ -7,7 +7,10 @@ import type {
   SerializableValue,
   SettingDefinition,
 } from "../model";
-import type { SettingChangeOptions } from "../runtime/setting-update-queue.ts";
+import {
+  LIVE_NUMERIC_INPUT_DEBOUNCE_MILLISECONDS,
+  type SettingChangeOptions,
+} from "../runtime/setting-update-queue.ts";
 import {
   dateStringToLocalDate,
   dateTimeStringToDate,
@@ -27,7 +30,8 @@ import {
   parseNumberInputDraft,
   stepNumberInputValue,
 } from "./number-input-hints.ts";
-import { colors, radii } from "./theme.ts";
+import { useThemeStyles } from "./ThemeProvider.tsx";
+import { radii, type ThemeColors } from "./theme.ts";
 
 interface SettingControlProps {
   readonly name: string;
@@ -39,6 +43,7 @@ interface SettingControlProps {
   readonly minLines?: MultilineLineCount;
   readonly step?: number;
   readonly decimalPlaces?: NumberInputDecimalPlaces;
+  readonly compact?: boolean;
   readonly onChange: (
     name: string,
     value: SerializableValue,
@@ -56,8 +61,10 @@ export function SettingControl({
   minLines,
   step,
   decimalPlaces,
+  compact = false,
   onChange,
 }: SettingControlProps) {
+  const styles = useThemeStyles(createStyles);
   if (definition.type === "boolean") {
     return (
       <View style={styles.toggleRow}>
@@ -138,6 +145,7 @@ export function SettingControl({
         value={typeof value === "string" ? value : definition.default}
         label={label}
         multiline={multiline}
+        compact={compact}
         {...(minLines === undefined ? {} : { minLines })}
         {...(placeholder === undefined ? {} : { placeholder })}
         onChange={onChange}
@@ -151,6 +159,7 @@ export function SettingControl({
       definition={definition}
       value={typeof value === "number" ? value : definition.default}
       label={label}
+      compact={compact}
       {...(step === undefined ? {} : { step })}
       {...(decimalPlaces === undefined ? {} : { decimalPlaces })}
       onChange={onChange}
@@ -167,6 +176,7 @@ interface MultiSelectSettingProps {
 }
 
 function MultiSelectSetting({ name, definition, value, label, onChange }: MultiSelectSettingProps) {
+  const styles = useThemeStyles(createStyles);
   let persistedValues = definition.default;
   try {
     persistedValues = normalizeMultiSelectValue(definition, value, `settings.${name}`);
@@ -273,6 +283,7 @@ interface TemporalSettingProps {
 }
 
 function TemporalSetting({ name, definition, value, label, onChange }: TemporalSettingProps) {
+  const styles = useThemeStyles(createStyles);
   const [showPicker, setShowPicker] = useState(false);
   const selectedDate =
     definition.type === "date" ? dateStringToLocalDate(value) : dateTimeStringToDate(value);
@@ -347,6 +358,7 @@ interface TextSettingProps {
   readonly placeholder?: string;
   readonly multiline: boolean;
   readonly minLines?: MultilineLineCount;
+  readonly compact: boolean;
   readonly onChange: (
     name: string,
     value: SerializableValue,
@@ -362,8 +374,10 @@ function TextSetting({
   placeholder,
   multiline,
   minLines,
+  compact,
   onChange,
 }: TextSettingProps) {
+  const styles = useThemeStyles(createStyles);
   const [draft, setDraft] = useState(value);
   const [focused, setFocused] = useState(false);
   const focusedRef = useRef(false);
@@ -396,7 +410,7 @@ function TextSetting({
   const visibleLines = minLines ?? DEFAULT_MULTILINE_LINES;
 
   return (
-    <View style={styles.field}>
+    <View style={[styles.field, compact ? styles.compactField : null]}>
       <Text style={styles.label}>{label}</Text>
       {definition.description === undefined ? null : (
         <Text style={styles.description}>{definition.description}</Text>
@@ -438,6 +452,7 @@ interface NumberSettingProps {
   readonly label: string;
   readonly step?: number;
   readonly decimalPlaces?: NumberInputDecimalPlaces;
+  readonly compact: boolean;
   readonly onChange: (
     name: string,
     value: SerializableValue,
@@ -452,8 +467,10 @@ function NumberSetting({
   label,
   step,
   decimalPlaces,
+  compact,
   onChange,
 }: NumberSettingProps) {
+  const styles = useThemeStyles(createStyles);
   const [draft, setDraft] = useState(formatNumberInputValue(value, decimalPlaces));
   const [focused, setFocused] = useState(false);
   const focusedRef = useRef(false);
@@ -497,6 +514,15 @@ function NumberSetting({
     publish(nextValue);
   };
 
+  const currentStepValue = parseNumberInputDraft(draft, normalizationOptions) ?? value;
+  const stepOptions = step === undefined ? undefined : { ...normalizationOptions, step };
+  const decreaseDisabled =
+    stepOptions === undefined ||
+    stepNumberInputValue(currentStepValue, -1, stepOptions) === currentStepValue;
+  const increaseDisabled =
+    stepOptions === undefined ||
+    stepNumberInputValue(currentStepValue, 1, stepOptions) === currentStepValue;
+
   const stepLabel = step === undefined ? undefined : formatNumberInputValue(step, decimalPlaces);
   const accessibilityHint =
     stepLabel === undefined
@@ -513,7 +539,10 @@ function NumberSetting({
         setDraft(nextDraft);
         const nextValue = parseCompleteNumberInputDraft(nextDraft, normalizationOptions);
         if (nextValue !== undefined) {
-          void onChange(name, nextValue, { debounce: true }).catch(() => undefined);
+          void onChange(name, nextValue, {
+            debounce: true,
+            debounceMilliseconds: LIVE_NUMERIC_INPUT_DEBOUNCE_MILLISECONDS,
+          }).catch(() => undefined);
         }
       }}
       onFocus={() => {
@@ -533,7 +562,7 @@ function NumberSetting({
   );
 
   return (
-    <View style={styles.field}>
+    <View style={[styles.field, compact ? styles.compactField : null]}>
       <Text style={styles.label}>{label}</Text>
       {definition.description === undefined ? null : (
         <Text style={styles.description}>{definition.description}</Text>
@@ -543,8 +572,10 @@ function NumberSetting({
           <Pressable
             accessibilityLabel={`Decrease ${label} by ${stepLabel}`}
             accessibilityRole="button"
+            accessibilityState={{ disabled: decreaseDisabled }}
+            disabled={decreaseDisabled}
             onPress={() => adjust(-1)}
-            style={styles.stepButton}
+            style={[styles.stepButton, decreaseDisabled ? styles.stepButtonDisabled : null]}
           >
             <Text style={styles.stepButtonText}>−</Text>
           </Pressable>
@@ -563,8 +594,10 @@ function NumberSetting({
           <Pressable
             accessibilityLabel={`Increase ${label} by ${stepLabel}`}
             accessibilityRole="button"
+            accessibilityState={{ disabled: increaseDisabled }}
+            disabled={increaseDisabled}
             onPress={() => adjust(1)}
-            style={styles.stepButton}
+            style={[styles.stepButton, increaseDisabled ? styles.stepButtonDisabled : null]}
           >
             <Text style={styles.stepButtonText}>+</Text>
           </Pressable>
@@ -574,174 +607,184 @@ function NumberSetting({
   );
 }
 
-const styles = StyleSheet.create({
-  field: {
-    gap: 8,
-  },
-  toggleRow: {
-    alignItems: "center",
-    flexDirection: "row",
-    gap: 12,
-    justifyContent: "space-between",
-  },
-  copy: {
-    flex: 1,
-    gap: 4,
-  },
-  label: {
-    color: colors.text,
-    fontSize: 14,
-    fontWeight: "600",
-  },
-  description: {
-    color: colors.textMuted,
-    fontSize: 13,
-  },
-  selectionSummary: {
-    color: colors.textMuted,
-    fontSize: 12,
-  },
-  input: {
-    backgroundColor: colors.surfaceMuted,
-    borderColor: colors.border,
-    borderRadius: radii.button,
-    borderWidth: 1,
-    color: colors.text,
-    fontSize: 17,
-    minHeight: 48,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-  },
-  inputFocused: {
-    borderColor: colors.brand,
-  },
-  multilineInput: {
-    lineHeight: 24,
-  },
-  numberInputRow: {
-    alignItems: "stretch",
-    flexDirection: "row",
-    gap: 8,
-  },
-  numberInput: {
-    flex: 1,
-    minWidth: 0,
-  },
-  moneyInput: {
-    alignItems: "center",
-    backgroundColor: colors.surfaceMuted,
-    borderColor: colors.border,
-    borderRadius: radii.button,
-    borderWidth: 1,
-    flex: 1,
-    flexDirection: "row",
-    gap: 6,
-    minHeight: 48,
-    minWidth: 0,
-    paddingHorizontal: 14,
-  },
-  moneyInputText: {
-    backgroundColor: "transparent",
-    borderWidth: 0,
-    paddingHorizontal: 0,
-  },
-  moneySymbol: {
-    color: colors.textMuted,
-    fontSize: 17,
-  },
-  tabularNumbers: {
-    fontVariant: ["tabular-nums"],
-  },
-  stepButton: {
-    alignItems: "center",
-    backgroundColor: colors.surfaceMuted,
-    borderColor: colors.border,
-    borderRadius: radii.button,
-    borderWidth: 1,
-    justifyContent: "center",
-    minHeight: 48,
-    minWidth: 48,
-    paddingHorizontal: 12,
-  },
-  stepButtonText: {
-    color: colors.text,
-    fontSize: 24,
-    fontWeight: "700",
-  },
-  pickerButton: {
-    backgroundColor: colors.surfaceMuted,
-    borderColor: colors.border,
-    borderRadius: radii.button,
-    borderWidth: 1,
-    minHeight: 48,
-    paddingHorizontal: 14,
-    paddingVertical: 13,
-  },
-  pickerValue: {
-    color: colors.text,
-    fontSize: 17,
-    fontWeight: "600",
-  },
-  optionRow: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    gap: 8,
-  },
-  option: {
-    backgroundColor: colors.surfaceMuted,
-    borderColor: colors.border,
-    borderRadius: radii.button,
-    borderWidth: 1,
-    minHeight: 48,
-    paddingHorizontal: 14,
-    paddingVertical: 11,
-  },
-  optionSelected: {
-    backgroundColor: colors.brand,
-    borderColor: colors.brand,
-  },
-  optionDisabled: {
-    opacity: 0.55,
-  },
-  optionText: {
-    color: colors.text,
-    fontSize: 15,
-    fontWeight: "600",
-    textAlign: "center",
-  },
-  optionTextSelected: {
-    color: colors.surface,
-  },
-  multiSelectActions: {
-    flexDirection: "row",
-    gap: 8,
-    justifyContent: "flex-end",
-  },
-  secondaryAction: {
-    alignItems: "center",
-    borderColor: colors.border,
-    borderRadius: radii.button,
-    borderWidth: 1,
-    minHeight: 48,
-    paddingHorizontal: 14,
-    paddingVertical: 10,
-  },
-  secondaryActionText: {
-    color: colors.text,
-    fontSize: 14,
-    fontWeight: "700",
-  },
-  applyAction: {
-    alignItems: "center",
-    backgroundColor: colors.brand,
-    borderRadius: radii.button,
-    minHeight: 48,
-    paddingHorizontal: 14,
-    paddingVertical: 10,
-  },
-  applyActionText: {
-    color: colors.surface,
-    fontSize: 14,
-    fontWeight: "700",
-  },
-});
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
+    field: {
+      gap: 8,
+    },
+    compactField: {
+      flexBasis: "46%",
+      flexGrow: 1,
+      minWidth: 150,
+    },
+    toggleRow: {
+      alignItems: "center",
+      flexDirection: "row",
+      gap: 12,
+      justifyContent: "space-between",
+    },
+    copy: {
+      flex: 1,
+      gap: 4,
+    },
+    label: {
+      color: colors.text,
+      fontSize: 14,
+      fontWeight: "600",
+    },
+    description: {
+      color: colors.textMuted,
+      fontSize: 13,
+    },
+    selectionSummary: {
+      color: colors.textMuted,
+      fontSize: 12,
+    },
+    input: {
+      backgroundColor: colors.surfaceMuted,
+      borderColor: colors.border,
+      borderRadius: radii.button,
+      borderWidth: 1,
+      color: colors.text,
+      fontSize: 17,
+      minHeight: 48,
+      paddingHorizontal: 14,
+      paddingVertical: 12,
+    },
+    inputFocused: {
+      borderColor: colors.brand,
+    },
+    multilineInput: {
+      lineHeight: 24,
+    },
+    numberInputRow: {
+      alignItems: "stretch",
+      flexDirection: "row",
+      gap: 8,
+    },
+    numberInput: {
+      flex: 1,
+      minWidth: 0,
+    },
+    moneyInput: {
+      alignItems: "center",
+      backgroundColor: colors.surfaceMuted,
+      borderColor: colors.border,
+      borderRadius: radii.button,
+      borderWidth: 1,
+      flex: 1,
+      flexDirection: "row",
+      gap: 6,
+      minHeight: 48,
+      minWidth: 0,
+      paddingHorizontal: 14,
+    },
+    moneyInputText: {
+      backgroundColor: "transparent",
+      borderWidth: 0,
+      paddingHorizontal: 0,
+    },
+    moneySymbol: {
+      color: colors.textMuted,
+      fontSize: 17,
+    },
+    tabularNumbers: {
+      fontVariant: ["tabular-nums"],
+    },
+    stepButton: {
+      alignItems: "center",
+      backgroundColor: colors.surfaceMuted,
+      borderColor: colors.border,
+      borderRadius: radii.button,
+      borderWidth: 1,
+      justifyContent: "center",
+      minHeight: 48,
+      minWidth: 48,
+      paddingHorizontal: 12,
+    },
+    stepButtonText: {
+      color: colors.text,
+      fontSize: 24,
+      fontWeight: "700",
+    },
+    stepButtonDisabled: {
+      opacity: 0.42,
+    },
+    pickerButton: {
+      backgroundColor: colors.surfaceMuted,
+      borderColor: colors.border,
+      borderRadius: radii.button,
+      borderWidth: 1,
+      minHeight: 48,
+      paddingHorizontal: 14,
+      paddingVertical: 13,
+    },
+    pickerValue: {
+      color: colors.text,
+      fontSize: 17,
+      fontWeight: "600",
+    },
+    optionRow: {
+      flexDirection: "row",
+      flexWrap: "wrap",
+      gap: 8,
+    },
+    option: {
+      backgroundColor: colors.surfaceMuted,
+      borderColor: colors.border,
+      borderRadius: radii.button,
+      borderWidth: 1,
+      minHeight: 48,
+      paddingHorizontal: 14,
+      paddingVertical: 11,
+    },
+    optionSelected: {
+      backgroundColor: colors.brand,
+      borderColor: colors.brand,
+    },
+    optionDisabled: {
+      opacity: 0.55,
+    },
+    optionText: {
+      color: colors.text,
+      fontSize: 15,
+      fontWeight: "600",
+      textAlign: "center",
+    },
+    optionTextSelected: {
+      color: colors.onBrand,
+    },
+    multiSelectActions: {
+      flexDirection: "row",
+      gap: 8,
+      justifyContent: "flex-end",
+    },
+    secondaryAction: {
+      alignItems: "center",
+      borderColor: colors.border,
+      borderRadius: radii.button,
+      borderWidth: 1,
+      minHeight: 48,
+      paddingHorizontal: 14,
+      paddingVertical: 10,
+    },
+    secondaryActionText: {
+      color: colors.text,
+      fontSize: 14,
+      fontWeight: "700",
+    },
+    applyAction: {
+      alignItems: "center",
+      backgroundColor: colors.brand,
+      borderRadius: radii.button,
+      minHeight: 48,
+      paddingHorizontal: 14,
+      paddingVertical: 10,
+    },
+    applyActionText: {
+      color: colors.surface,
+      fontSize: 14,
+      fontWeight: "700",
+    },
+  });
+}

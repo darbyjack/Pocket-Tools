@@ -5,7 +5,8 @@ import { formatDateTime } from "../runtime/display-format.ts";
 import type { DormantIconActionControl, DormantIconListItemNode } from "../runtime/sdk12-icons.ts";
 import { HostIcon } from "./HostIcon.tsx";
 import { invokeIsolatedListAction } from "./list-row-action.ts";
-import { colors, radii, spacing } from "./theme.ts";
+import { useThemeStyles } from "./ThemeProvider.tsx";
+import { radii, spacing, type ThemeColors } from "./theme.ts";
 
 interface ListItemControlProps {
   readonly node: ListItemNode;
@@ -14,6 +15,7 @@ interface ListItemControlProps {
 
 export function ListItemControl({ node, onInvokeAction }: ListItemControlProps) {
   const { fontScale } = useWindowDimensions();
+  const styles = useThemeStyles(createStyles);
   const iconNode = node as DormantIconListItemNode;
   const primaryAction = iconNode.primaryAction;
   const hasMultipleAccessories =
@@ -103,6 +105,7 @@ function ListActionButton({
   readonly index: number;
   readonly onInvokeAction: (control: ActionControl) => void;
 }) {
+  const styles = useThemeStyles(createStyles);
   const destructive = action.intent === "destructive";
   return (
     <Pressable
@@ -131,107 +134,109 @@ function ListActionButton({
   );
 }
 
-const styles = StyleSheet.create({
-  listItem: {
-    borderTopColor: colors.border,
-    borderTopWidth: 1,
-    gap: spacing.item,
-    paddingTop: spacing.item,
-  },
-  primaryAction: {
-    borderRadius: radii.button,
-    marginHorizontal: -8,
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-  },
-  primaryActionPressed: {
-    backgroundColor: colors.surfaceMuted,
-  },
-  listItemSummary: {
-    alignItems: "center",
-    flexDirection: "row",
-    gap: spacing.item,
-  },
-  listItemSummaryLargeText: {
-    alignItems: "flex-start",
-  },
-  leadingIcon: {
-    alignItems: "center",
-    justifyContent: "center",
-    minHeight: 32,
-    width: 32,
-  },
-  disabledSummary: {
-    opacity: 0.45,
-  },
-  summaryContent: {
-    flex: 1,
-    gap: 8,
-    minWidth: 0,
-  },
-  summaryMainRow: {
-    alignItems: "center",
-    flexDirection: "row",
-    gap: spacing.item,
-  },
-  listCopy: {
-    flex: 1,
-    gap: 3,
-    minWidth: 0,
-  },
-  listTitle: {
-    color: colors.text,
-    fontSize: 15,
-    fontWeight: "600",
-  },
-  listSubtitle: {
-    color: colors.textMuted,
-    fontSize: 13,
-  },
-  accessories: {
-    alignItems: "center",
-    flexDirection: "row",
-    flexShrink: 0,
-    gap: 8,
-  },
-  stackedAccessories: {
-    alignSelf: "flex-end",
-  },
-  listTrailing: {
-    color: colors.text,
-    fontSize: 15,
-    fontWeight: "700",
-  },
-  listActions: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    gap: 8,
-    justifyContent: "flex-end",
-  },
-  listAction: {
-    borderColor: colors.border,
-    borderRadius: radii.button,
-    borderWidth: 1,
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-  },
-  actionContent: {
-    alignItems: "center",
-    flexDirection: "row",
-    gap: 5,
-  },
-  destructiveListAction: {
-    borderColor: colors.dangerBorder,
-  },
-  disabledAction: {
-    opacity: 0.45,
-  },
-  listActionText: {
-    color: colors.textMuted,
-    fontSize: 14,
-    fontWeight: "700",
-  },
-  destructiveListActionText: {
-    color: colors.danger,
-  },
-});
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
+    listItem: {
+      borderTopColor: colors.border,
+      borderTopWidth: 1,
+      gap: spacing.item,
+      paddingTop: spacing.item,
+    },
+    primaryAction: {
+      borderRadius: radii.button,
+      marginHorizontal: -8,
+      paddingHorizontal: 8,
+      paddingVertical: 4,
+    },
+    primaryActionPressed: {
+      backgroundColor: colors.surfaceMuted,
+    },
+    listItemSummary: {
+      alignItems: "center",
+      flexDirection: "row",
+      gap: spacing.item,
+    },
+    listItemSummaryLargeText: {
+      alignItems: "flex-start",
+    },
+    leadingIcon: {
+      alignItems: "center",
+      justifyContent: "center",
+      minHeight: 32,
+      width: 32,
+    },
+    disabledSummary: {
+      opacity: 0.45,
+    },
+    summaryContent: {
+      flex: 1,
+      gap: 8,
+      minWidth: 0,
+    },
+    summaryMainRow: {
+      alignItems: "center",
+      flexDirection: "row",
+      gap: spacing.item,
+    },
+    listCopy: {
+      flex: 1,
+      gap: 3,
+      minWidth: 0,
+    },
+    listTitle: {
+      color: colors.text,
+      fontSize: 15,
+      fontWeight: "600",
+    },
+    listSubtitle: {
+      color: colors.textMuted,
+      fontSize: 13,
+    },
+    accessories: {
+      alignItems: "center",
+      flexDirection: "row",
+      flexShrink: 0,
+      gap: 8,
+    },
+    stackedAccessories: {
+      alignSelf: "flex-end",
+    },
+    listTrailing: {
+      color: colors.text,
+      fontSize: 15,
+      fontWeight: "700",
+    },
+    listActions: {
+      flexDirection: "row",
+      flexWrap: "wrap",
+      gap: 8,
+      justifyContent: "flex-end",
+    },
+    listAction: {
+      borderColor: colors.border,
+      borderRadius: radii.button,
+      borderWidth: 1,
+      paddingHorizontal: 12,
+      paddingVertical: 8,
+    },
+    actionContent: {
+      alignItems: "center",
+      flexDirection: "row",
+      gap: 5,
+    },
+    destructiveListAction: {
+      borderColor: colors.dangerBorder,
+    },
+    disabledAction: {
+      opacity: 0.45,
+    },
+    listActionText: {
+      color: colors.textMuted,
+      fontSize: 14,
+      fontWeight: "700",
+    },
+    destructiveListActionText: {
+      color: colors.danger,
+    },
+  });
+}

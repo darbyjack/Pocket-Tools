@@ -11,7 +11,8 @@ import type { NotificationRegistryEntry } from "../storage/notification-registry
 import { ErrorNotice } from "./ErrorNotice.tsx";
 import { ScreenScrollView } from "./ScreenScrollView.tsx";
 import { StatusBadge } from "./StatusBadge.tsx";
-import { colors, radii, spacing } from "./theme.ts";
+import { useThemeStyles } from "./ThemeProvider.tsx";
+import { radii, spacing, typography, type ThemeColors } from "./theme.ts";
 
 export interface ToolNotificationSettingsProps {
   readonly app: InstalledMiniApp;
@@ -19,6 +20,7 @@ export interface ToolNotificationSettingsProps {
 }
 
 export function ToolNotificationSettings({ app, onBack }: ToolNotificationSettingsProps) {
+  const styles = useThemeStyles(createStyles);
   const [entries, setEntries] = useState<readonly NotificationRegistryEntry[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -146,117 +148,119 @@ function errorMessage(caught: unknown): string {
   return caught instanceof Error ? caught.message : String(caught);
 }
 
-const styles = StyleSheet.create({
-  content: {
-    gap: spacing.item,
-    padding: spacing.screen,
-    paddingBottom: 48,
-  },
-  toolbar: {
-    alignItems: "flex-start",
-    flexDirection: "row",
-    gap: 14,
-  },
-  backButton: {
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
-    borderRadius: radii.button,
-    borderWidth: 1,
-    minHeight: 48,
-    paddingHorizontal: 13,
-    paddingVertical: 9,
-  },
-  backButtonText: {
-    color: colors.brand,
-    fontSize: 14,
-    fontWeight: "700",
-  },
-  titleCopy: {
-    flex: 1,
-    gap: 2,
-  },
-  title: {
-    color: colors.text,
-    fontSize: 24,
-    fontWeight: "800",
-  },
-  subtitle: {
-    color: colors.textMuted,
-    fontSize: 14,
-  },
-  loading: {
-    alignItems: "center",
-    flexDirection: "row",
-    gap: 10,
-  },
-  emptyCard: {
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
-    borderRadius: radii.card,
-    borderWidth: 1,
-    gap: 6,
-    padding: 16,
-  },
-  emptyTitle: {
-    color: colors.text,
-    fontSize: 17,
-    fontWeight: "700",
-  },
-  card: {
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
-    borderRadius: radii.card,
-    borderWidth: 1,
-    gap: 7,
-    padding: 16,
-  },
-  cardHeader: {
-    alignItems: "center",
-    flexDirection: "row",
-    flexWrap: "wrap",
-    gap: 12,
-  },
-  reminderTitle: {
-    color: colors.text,
-    flex: 1,
-    fontSize: 16,
-    fontWeight: "700",
-  },
-  body: {
-    color: colors.text,
-    fontSize: 14,
-    lineHeight: 20,
-  },
-  errorText: {
-    color: colors.danger,
-    fontSize: 13,
-    lineHeight: 18,
-  },
-  muted: {
-    color: colors.textMuted,
-    fontSize: 13,
-    lineHeight: 19,
-  },
-  cancelButton: {
-    alignSelf: "flex-start",
-    backgroundColor: colors.surface,
-    borderColor: colors.danger,
-    borderRadius: radii.button,
-    borderWidth: 1,
-    minHeight: 48,
-    paddingHorizontal: 14,
-    paddingVertical: 10,
-    justifyContent: "center",
-  },
-  cancelText: {
-    color: colors.danger,
-    fontSize: 14,
-    fontWeight: "700",
-  },
-  pressed: {
-    opacity: 0.72,
-  },
-});
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
+    content: {
+      gap: spacing.item,
+      padding: spacing.screen,
+      paddingBottom: 48,
+    },
+    toolbar: {
+      alignItems: "flex-start",
+      flexDirection: "row",
+      gap: 14,
+    },
+    backButton: {
+      backgroundColor: colors.surface,
+      borderColor: colors.border,
+      borderRadius: radii.button,
+      borderWidth: 1,
+      minHeight: 48,
+      paddingHorizontal: 13,
+      paddingVertical: 9,
+    },
+    backButtonText: {
+      color: colors.brand,
+      fontSize: typography.label,
+      fontWeight: "700",
+    },
+    titleCopy: {
+      flex: 1,
+      gap: 2,
+    },
+    title: {
+      color: colors.text,
+      fontSize: typography.title,
+      fontWeight: "800",
+    },
+    subtitle: {
+      color: colors.textMuted,
+      fontSize: typography.label,
+    },
+    loading: {
+      alignItems: "center",
+      flexDirection: "row",
+      gap: 10,
+    },
+    emptyCard: {
+      backgroundColor: colors.surface,
+      borderColor: colors.border,
+      borderRadius: radii.card,
+      borderWidth: 1,
+      gap: 6,
+      padding: 16,
+    },
+    emptyTitle: {
+      color: colors.text,
+      fontSize: typography.heading,
+      fontWeight: "700",
+    },
+    card: {
+      backgroundColor: colors.surface,
+      borderColor: colors.border,
+      borderRadius: radii.card,
+      borderWidth: 1,
+      gap: 7,
+      padding: 16,
+    },
+    cardHeader: {
+      alignItems: "center",
+      flexDirection: "row",
+      flexWrap: "wrap",
+      gap: 12,
+    },
+    reminderTitle: {
+      color: colors.text,
+      flex: 1,
+      fontSize: typography.body,
+      fontWeight: "700",
+    },
+    body: {
+      color: colors.text,
+      fontSize: typography.label,
+      lineHeight: 20,
+    },
+    errorText: {
+      color: colors.danger,
+      fontSize: typography.caption,
+      lineHeight: 18,
+    },
+    muted: {
+      color: colors.textMuted,
+      fontSize: typography.caption,
+      lineHeight: 19,
+    },
+    cancelButton: {
+      alignSelf: "flex-start",
+      backgroundColor: colors.surface,
+      borderColor: colors.danger,
+      borderRadius: radii.button,
+      borderWidth: 1,
+      minHeight: 48,
+      paddingHorizontal: 14,
+      paddingVertical: 10,
+      justifyContent: "center",
+    },
+    cancelText: {
+      color: colors.danger,
+      fontSize: typography.label,
+      fontWeight: "700",
+    },
+    pressed: {
+      opacity: 0.72,
+    },
+  });
+}
 
 function statusTone(
   entry: NotificationRegistryEntry,

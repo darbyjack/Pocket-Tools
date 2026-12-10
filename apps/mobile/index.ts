@@ -1,5 +1,11 @@
 import { registerRootComponent } from "expo";
+import { createElement } from "react";
 
 import { DatabaseBootstrap } from "./src/ui/DatabaseBootstrap";
+import { ThemeProvider } from "./src/ui/ThemeProvider";
 
-registerRootComponent(DatabaseBootstrap);
+function Root() {
+  return createElement(ThemeProvider, null, createElement(DatabaseBootstrap));
+}
+
+registerRootComponent(Root);

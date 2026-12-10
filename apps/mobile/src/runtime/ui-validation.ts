@@ -8,7 +8,18 @@ const MAXIMUM_LIST_ITEM_ACTIONS = 3;
 const IDENTIFIER_PATTERN = /^[a-z][A-Za-z0-9]*$/;
 const FORMATS = new Set(["plain", "money", "duration", "number"]);
 const ACTION_INTENTS = new Set(["default", "destructive"]);
-const ACTION_KEYS = ["label", "action", "input", "intent", "disabled", "confirmation"];
+const ACTION_TONES = new Set(["primary", "secondary", "tertiary", "destructive"]);
+const METRIC_EMPHASIS = new Set(["normal", "prominent"]);
+const ACTION_KEYS = [
+  "label",
+  "action",
+  "input",
+  "intent",
+  "disabled",
+  "confirmation",
+  "tone",
+  "active",
+];
 
 type PlainObject = Record<string, unknown>;
 type DisplayFormat = "plain" | "money" | "duration" | "number";
@@ -78,10 +89,16 @@ function visitNode(
       requireString(node.text, `${path}.text`, 0, 5_000);
       return node;
     case "metric": {
-      exactKeys(node, ["type", "label", "value", "format", "liveTimer"], path);
+      exactKeys(node, ["type", "label", "value", "format", "liveTimer", "emphasis"], path);
       requireString(node.label, `${path}.label`, 1, 120);
       const format = readFormat(node.format, `${path}.format`);
       requireFormattedValue(node.value, format, `${path}.value`);
+      if (node.emphasis !== undefined) {
+        if (!supportsSdk12(state)) fail(`${path}.emphasis`, "Metric emphasis requires SDK 1.2.");
+        if (typeof node.emphasis !== "string" || !METRIC_EMPHASIS.has(node.emphasis)) {
+          fail(`${path}.emphasis`, "Expected normal or prominent metric emphasis.");
+        }
+      }
       if (node.liveTimer !== undefined) {
         const liveTimer = requireObject(node.liveTimer, `${path}.liveTimer`);
         exactKeys(liveTimer, ["timerId", "ratePerHour"], `${path}.liveTimer`);
@@ -245,6 +262,21 @@ function validateActionControl(action: PlainObject, path: string, state: Validat
   }
   if (action.disabled !== undefined && typeof action.disabled !== "boolean") {
     fail(`${path}.disabled`, "Expected a boolean disabled state.");
+  }
+  if (action.tone !== undefined || action.active !== undefined) {
+    if (!supportsSdk12(state)) fail(path, "Action tone and active state require SDK 1.2.");
+  }
+  if (
+    action.tone !== undefined &&
+    (typeof action.tone !== "string" || !ACTION_TONES.has(action.tone))
+  ) {
+    fail(`${path}.tone`, "Expected primary, secondary, tertiary, or destructive action tone.");
+  }
+  if (action.active !== undefined && typeof action.active !== "boolean") {
+    fail(`${path}.active`, "Expected a boolean active state.");
+  }
+  if (action.tone === "destructive" && action.intent !== "destructive") {
+    fail(`${path}.tone`, "A destructive visual tone requires destructive action intent.");
   }
   if (action.confirmation !== undefined) {
     const confirmationPath = `${path}.confirmation`;
