@@ -9,9 +9,8 @@
 # previous value so `restore-settings` can put it back.
 #
 # Outputs go to phase4-results/<timestamp>-<subcommand>/ under the repo root
-# (override with PHASE4_RESULTS). phase4-results/ is NOT currently listed in
-# .gitignore: treat it as local evidence only, do not commit it (the
-# integrator may add it to .gitignore separately).
+# (override with PHASE4_RESULTS). phase4-results/ is gitignored local
+# evidence; do not commit it.
 #
 # Intended screenshot screens (captured on demand with `screenshots`; the
 # harness deliberately does not tap through the Expo UI -- navigation is
@@ -221,7 +220,9 @@ resolve_launcher_component() {
   fi
   if [[ -n "${component}" ]]; then
     if [[ "${component}" == .* ]]; then
-      printf '%s%s' "${PKG}" "${component}"
+      printf '%s/%s' "${PKG}" "${component}"
+    elif [[ "${component}" != *"/"* ]]; then
+      printf '%s/%s' "${PKG}" "${component}"
     else
       printf '%s' "${component}"
     fi
@@ -260,7 +261,7 @@ cmd_startups() {
     adb_cmd shell am force-stop "${PKG}" >/dev/null 2>&1 || true
     sleep 1
     out="$(adb_cmd shell am start -W -n "${component}" 2>&1 || true)"
-    printf '--- trial %s ---\n%s\n' "${trial}" "${out}" >>"${raw}"
+    printf -- '--- trial %s ---\n%s\n' "${trial}" "${out}" >>"${raw}"
     total="$(printf '%s\n' "${out}" | grep -oE 'TotalTime:[[:space:]]*[0-9]+' | grep -oE '[0-9]+$' || true)"
     if [[ -n "${total}" ]]; then
       printf 'trial %s: TotalTime=%s ms\n' "${trial}" "${total}"

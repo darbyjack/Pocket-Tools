@@ -510,3 +510,181 @@ Executed on the final integrated tree by the integrator (not a device run):
   touch-target dimensions, Light/Dark screenshots, video):** filled in §11
   from the emulator/device run when executed; anything the emulator cannot
   verify stays checked against `docs/PHASE4_DEVICE_CHECKLIST.md` on hardware.
+
+## 11. Final validation pass results (2026-12-11, emulator)
+
+Executed on this machine against PR #144 head `d5458a9` (the commit this
+section initially accompanies is docs + device-harness-script only; no app
+or native code changed, so the APKs below still correspond to the validated
+code). All device numbers in this section are **emulator** class unless
+stated otherwise; they do not substitute for the physical-device cells in
+§8. Evidence files were captured under `phase4-results/` (local only, not
+committed).
+
+**Correction to §10:** §10 anticipated the provenance wrapper
+(`release:android:sign`). The actual run signed **directly** with
+`scripts/android-release.mjs sign` (see Signing below), because the CI
+artifact contains no `<apk>.inspection.json` sibling. Adding that sibling
+to the `ci.yml` upload glob remains the cleaner long-term path and was not
+done in this pass, to keep the validated head at `d5458a9`.
+
+### 11.1 CI, artifacts, signing
+
+- CI run `48708478751` on `d5458a9`: **all jobs SUCCESS** — Classify, Fast
+  repository gate, Android smoke (`arm64-v8a`), Android smoke (`x86_64`),
+  CI/required. CodeQL: SUCCESS. Local `pnpm check` on the same tree:
+  **441 tests pass**.
+- Downloaded intermediates (`pocket-tools-intermediate-<abi>` artifacts),
+  each single-ABI (`lib/<abi>/` only), zipalign OK, unsigned
+  (`apksigner verify`: DOES NOT VERIFY / missing MANIFEST):
+
+  | ABI       | Bytes      | SHA-256                                                            |
+  | --------- | ---------- | ------------------------------------------------------------------ |
+  | x86_64    | 28,538,921 | `3db44588bb9b2486123a7102f85e4b830ed7ab264ad837a9e3bb9f4c49fcfc37` |
+  | arm64-v8a | 27,897,229 | `1d7f74ac950d0c5ad998c9d4d1669ae53128b2795183f6203fd21d0a8d4053e4` |
+
+- Signed evaluation APKs (disposable test key, **direct**
+  `android-release.mjs test-key` + `sign`; Java 17 temurin from mise —
+  the default Java 27 on this box must not be used for Gradle/apksigner):
+
+  | ABI       | Bytes      | SHA-256                                                            |
+  | --------- | ---------- | ------------------------------------------------------------------ |
+  | x86_64    | 28,599,324 | `64b2ed9ddf410283b2cfd6260a1a0d6bc21c934ebb8cdc8bfbe1d87f973b6693` |
+  | arm64-v8a | 27,956,312 | `3d92f8586277fbb9ae0ad364838e4474238e49a0bf7393a9ccbb3bf2434053ca` |
+
+  Certificate: `CN=Pocket Tools Test Release`, RSA-4096, SHA-256
+  `7013d8b7ab9cdc9274a6484775ed90625c951a84b895446e781b81499b0f94e7`;
+  apksigner v2+v3 verified (`--Werr` inside the sign step). Keystore was
+  generated under `/tmp/opencode/phase4-test-signing/` with matching
+  `ANDROID_RELEASE_KEYSTORE_PASSWORD`/`ANDROID_RELEASE_KEY_PASSWORD` and
+  deleted after signing. **Production signing untouched**; test-key APKs
+  must not be published as releases.
+
+### 11.2 Device and harness fixes made during this pass
+
+- **Device:** AVD `compose-weather-s24u-api36` (Pixel 8 profile, the
+  `feedline_api35` AVD named in the brief does not exist on this box and
+  there is no android-35 system image), `sdk_gphone64_x86_64`, Android 16
+  (API 36), 1440×3120 @ 505 dpi (456×988 dp), TalkBack present, KVM.
+  Baseline `font_scale` was 0.94 (pre-existing); restored to 0.94 after.
+- **Harness bug 1 (fixed):** `printf '--- trial …'` in `startups` aborted
+  under `set -e` (parsed as an option). Now `printf --`.
+- **Harness bug 2 (fixed):** with a prebuilt `apps/mobile/android`
+  present, `resolve_launcher_component` built
+  `com.darbyjack.pockettools.MainActivity` (missing `/`), so every
+  `am start -W -n` trial failed with `Bad component name`. The component
+  is now normalized to `pkg/class` form. Both fixes are in
+  `scripts/phase4-device-validation.sh` in this commit.
+
+### 11.3 Results
+
+| Area                                                                                             | Result (emulator)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Install (signed x86_64)                                                                          | Clean install; Library seeded with Tip Splitter + Bathroom Pay.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| Cold startup (`startups 10`, TotalTime = process → activity display, **not** pixel presentation) | n=10, **p50 454.50 ms, p95 480.55 ms, max 481 ms** (trials 401–481). No Phase 3 baseline exists to trend against (§3).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| Memory after startups                                                                            | **TOTAL PSS: 84,447 KB** (TOTAL RSS 223,576 KB).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| Host Diagnostics — immediate suite                                                               | **PASSED ×4**: namespace isolation, navigation state unchanged, failed invocation recovery, removal preserves/deletes as selected. Screenshot captured.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| Host Diagnostics — force-stop recovery                                                           | **PASSED**: checkpoint started 04:01:27Z; after `am force-stop`, `pidof` printed no PID (exit 1); after relaunch, “Durable timer recovered after relaunch” reconstructed 17.3 s from the persisted timestamp. Diagnostic state reset afterwards.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| Instrumentation (`PocketToolsAcceptanceTest`)                                                    | **2 tests PASSED** (`testNativeQuickJsInspectsAndRendersSdk10MiniApp`, `testNativeQuickJsInterruptsAnUntrustedInfiniteLoop`), 0 failures. First attempt failed at install with `INSTALL_FAILED_UPDATE_INCOMPATIBLE` from a leftover differently-signed build on this reused AVD; package removed and rerun passed (12 s, cached tasks).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| Backup → restore round-trip                                                                      | **PASS**: Back up everything (share-sheet JSON) → Copy text → mutate Tip inputs (81/100/100 → reset 80/20/2) → Restore everything → Paste backup from clipboard → Check (“2 tools, 2 records, 0 active timers”) → native “Replace everything?” confirm → silently routed to Library (**no success banner**, confirming G7) → Tip values reverted to 81/100/100.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| Keyboard — docked results                                                                        | **PASS** (Light and Dark): with Gboard numeric pad up, the live strip (“Bill plus tip / Per person”) is docked directly above the keyboard, updates per keystroke, and stays visible with the field scrolled mid-page (Party size edited at upper-mid page; steppers reachable). Closed-keyboard inline layout unchanged. Screenshot set captured.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| Keyboard — cursor stability                                                                      | **PASS**: Bill `805`, MOVE_HOME + insert `9` → `9805`, next digit `7` → `97805` (caret preserved across re-render, no jump-to-end). Method note: keystroke/caret edits used `adb input` (hardware-key events); the agent `type` action did not deliver characters while Gboard was the active IME.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| Motion / Reduce Motion live toggle                                                               | Toggled `transition_animation_scale` 1.0 → 0 → 1.0 **while the app stayed in foreground** (this is the exact value RN Android observes for `reduceMotionChanged`; Android’s “Remove animations” UI additionally zeroes the window/animator scales, which were not claimed tested). Navigation in both states completed with correct resting states and no relaunch. **Limitation:** animation _duration_ difference is not assertable from stills; the code path (ContentObserver → `reduceMotionChanged` → `motionDuration() = 0`) was verified in the bundled RN source. Visual confirmation stays on the physical checklist.                                                                                                                                                                                                                                                                                                                                    |
+| Haptics                                                                                          | **Not verified** — emulator exposes no `android.hardware.vibrator` feature/motor (`vibrateInputDevices=false`); tick feel cannot be judged or falsified here. Physical checklist §7 remains fully open.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| Max font scale (1.3) + max display (wm override 1080×2400)                                       | **PASS**: Library header, runner title, and cold-start loading title (“Preparing Pocket Tools”) wrap whole-word with no clipping or horizontal scroll; runner toolbar (Back + Manage + title) stays usable; Tip % and Party size at `100` show all digits and both stepper buttons. **Finding:** the cold-start bootstrap card rendered in the **light/system palette despite persisted Appearance=Dark** — `ThemeProvider` initializes mode to `"system"` until the persisted preference loads. Minor parity gap, recorded (not fixed in this validation pass).                                                                                                                                                                                                                                                                                                                                                                                                   |
+| Touch targets (measured, 505 dpi ⇒ 3.15625 px/dp)                                                | All measured targets ≥ 47.8 dp in both dimensions (151 px; 48 dp = 151.5 px, so within 1 px rendering rounding): Library Settings 47.8×47.8, Pin 47.8×48.2, Add tool 52.0 tall, tool rows ≥48.2, Search 48.2; Runner Back 73.8×47.8, Manage 74.1×47.8, Previous 78.6×47.8, steppers 47.8×47.8/48.2, fields 48.2; Settings rows 55.1, Appearance radios 48.2, Back 57.7×47.8.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| TalkBack traversal                                                                               | **Partial PASS (tree-level)**: with TalkBack bound, accessibility-tree order on Library, Tip Splitter runner, and Settings is logical/visual with correct roles and states (selected Appearance radio, stepper labels “Increase/Decrease … by 1”, metric labels carrying values). TalkBack focus visibly landed on the Bill field (green focus outline). In-stack button shows visible **Previous** with accessible name “Previous: back to previous tool screen” (`runner-navigation.ts`); root shows **Back** / “Back to tools”. System Back mirrored on-screen Back at both depths (in-stack → previous screen; root → Library). **Not verified:** spoken announcements (no audio) and voice invocation by the visible word — the docked strip’s `accessibilityLiveRegion="polite"` is code-verified, and the strip nodes appear after scroll content in the tree (footer position as designed), but announce-once speech remains physical-only (checklist §9). |
+| Light/Dark parity screenshots                                                                    | Native-resolution captures (1440×3120; max-scale captures at the 1080×2400 override) in both schemes: Library, Tip Splitter (prominent metric, keyboard+docked strip), Bathroom Pay idle **and** active, host confirmation dialog, Notifications settings, licenses with an entry expanded, Host Diagnostics results, restore editor/confirm/destination. Same layout/content per pair; text legible in both. Host dialog (Remove tool) shows Cancel / Keep data (primary) / Remove data too (destructive) legibly in both schemes. Delete-trip confirmation is a **native Alert** (system-themed, teal buttons) as documented in G3 — not host-token themed in either scheme.                                                                                                                                                                                                                                                                                     |
+| Video walkthrough                                                                                | Harness `screenrecord` (genuine live interaction; no slideshow fabrication). Take 1 rejected (57.9 s, 119 frames ≈ 2.1 fps avg — too sparse). **Take 2 kept:** `phase4-walkthrough.mp4`, 46.24 s container timeline, 241 frames (avg ≈ 5.2 fps VFR), 720×1280. Android `screenrecord` refused the native 1440×3120 AVC size (err −22) and fell back to 720×1280, and it encodes a frame only when the display changes, so frame rate is inherently sparse during static dwell; content (scroll/search, typing with docked strip, Start/End trip with ticking timer, theme toggle, Diagnostics) was driven live and verified by extracted frames at 5/15/25/35/45 s (all distinct). Smooth-constant-fps capture remains a physical-device item.                                                                                                                                                                                                                     |
+
+### 11.4 Input latency (≥30 trials, clocks kept separate)
+
+Method (PHASE4_VALIDATION.md §2): **debug build** (reused
+`app-debug.apk` from the instrumentation build, same prebuild tree) with
+JS served by local Metro (`__DEV__` enables `[PocketToolsInputPerf]`
+logging; the release build emits nothing). Scenario (a): Tip Splitter
+Bill amount edits, 33 fills with distinct values (101–133) via
+agent-device `fill --settle` (wall ≈ 70 s total, ≈ 1.4 s/fill incl.
+harness settle polling — that overhead is outside the trace clock, which
+starts at `updateSetting` in JS). First 3 discarded as warm-up; **n=30
+kept**.
+
+| Clock                                                       | n                  | p50 (ms)                                                        | p95 (ms)   | max (ms) |
+| ----------------------------------------------------------- | ------------------ | --------------------------------------------------------------- | ---------- | -------- |
+| (a) input → React commit (`inputToReactCommitMs`)           | 30                 | **145.38**                                                      | **168.06** | 209.58   |
+| (b) frame-scheduling delay → rAF (`frameSchedulingDelayMs`) | 0 non-null in logs | n/a                                                             | n/a        | n/a      |
+| (c) pixel presentation                                      | —                  | **not observed, never claimed** (`presentationObserved: false`) |            |          |
+
+Clock (a) breakdown p50/p95 (kept n=30): debounce 64.51/76.63 ms (the
+~60 ms text-input debounce dominates by design), SQLite 25.94/41.96 ms
+(2 invocations/edit), QuickJS 31.01/36.44 ms, React commit 23.49/30.36 ms.
+
+Comparison, stated plainly:
+
+- **Target (p50 ≤ 130 ms / p95 ≤ 220 ms): NOT met on this run** — p50
+  145.38 ms exceeds 130 ms; p95 168.06 ms is within 220 ms.
+- Versus the Phase 3 final baseline (physical device, p50 130 / p95 237
+  ms): this emulator/debug+Metro run is +15 ms at p50 and −69 ms at p95.
+  These are **different measurement classes** (emulator CPU/storage and
+  unminified Dev JS vs the Phase 3 device run — e.g. SQLite p50 25.94 ms
+  here vs 7.04 ms in the sourced Phase 3 breakdown), so this neither
+  confirms a regression nor meets the target. **The target verdict
+  requires the §2 protocol on a named physical device** (checklist §5).
+- Clock (b): 0 non-null values in the log lines (expected: the app logs
+  at commit before the rAF callback fills the value — harness note). No
+  rAF claim is made from these logs, and empty ≠ zero.
+- Scenario coverage beyond (a), verified by log counts: Bathroom Pay
+  Start/End trip actions emit **no** InputPerf samples (they do not pass
+  through `updateSetting`), and Library search typing emits **none**
+  (filtered list updated, 0 samples) — clocks for those scenarios are
+  not instrumented by the existing trace and remain unmeasured.
+  Indicative only (below the ≥30 protocol): Tip % stepper taps emit one
+  sample each (5 taps → 5 samples, commit 78.0–96.9 ms, minimal debounce
+  10.7–19.4 ms).
+
+### 11.5 Remaining limitations — physical-device checklist (verbatim open items)
+
+Everything below stays open on `docs/PHASE4_DEVICE_CHECKLIST.md` and must
+be executed on hardware; emulator results above do not close them:
+
+- §5/§2: “30-trial runs on a named device; commit / rAF / pixel-present
+  reported separately” — including the p50 ≤ 130 / p95 ≤ 220 ms target
+  verdict against the Phase 3 final baseline (130/237 ms). Clock (b)
+  needs an in-memory summary export or Densely sampled rAF logging, not
+  commit-time logs; clock (c) needs Perfetto / `dumpsys gfxinfo
+  framestats` / frame-diffed recording. Bathroom Start/End and Library
+  search have no InputPerf instrumentation to measure yet.
+- §6: visual confirmation that fades/slides resolve to zero duration
+  with Reduce Motion on, and return when toggled off mid-run (only the
+  live-toggle path + resting states were verified here).
+- §7 (all): “Feel each one on the device motor” — stepper tick,
+  select tick, pin tick, Bathroom Start/End pulses, destructive-confirm
+  pulse. (`timerComplete` is deliberately unwired; do not fail it.)
+- §9: TalkBack **spoken** traversal, live-region announce-once per
+  settled value, and voice invocation (“Tap Previous” / “Tap Back”)
+  using the visible label; hardware Back was verified here, voice was not.
+- §8: Notifications permission/exact-alarm flows against real Android
+  settings screens; reminder delivery after app close. (Here: statuses
+  Not allowed / Blocked / Access needed rendered in both schemes only.)
+- §11 restore item is **closed** by the round-trip in §11.3 (including
+  the G7 no-banner routing, observed on device); backup file-picker
+  restore (vs clipboard paste) and single-tool restore destination were
+  not separately exercised.
+- Video smoothness: constant-frame-rate capture on hardware
+  (`screenrecord` at native resolution) replacing the 720×1280 VFR
+  emulator take.
+- Appearance persistence after relaunch was observed implicitly (Dark
+  survived multiple `--relaunch` cycles and the System→Dark live switch
+  applied instantly without restart); the bootstrap light-flash in §11.3
+  should be re-checked on hardware and fixed as a follow-up if unwanted.
+
+### 11.6 Cleanup performed
+
+Emulator shut down via the device panel; Metro dev server stopped;
+device settings restored (`font_scale` 0.94, wm size reset,
+`transition_animation_scale` 1.0, TalkBack service removed,
+`show_ime_with_hard_keyboard` and default IME handled during the keyboard
+checks); disposable test keystore deleted; PR #144 left **unmerged** for
+review. A freshly generated `apps/mobile/android` prebuild tree and the
+`phase4-results/` evidence directory remain locally (both uncommitted;
+`phase4-results/` is gitignored local evidence).
