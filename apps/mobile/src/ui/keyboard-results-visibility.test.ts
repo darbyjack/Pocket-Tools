@@ -185,19 +185,21 @@ test("keeps results inline for non-docking hosts even when metrics are visible",
   );
 });
 
-test("isInlineRangeVisible uses any-overlap against the scrolled viewport", () => {
+test("isInlineRangeVisible requires a majority of the range to be visible", () => {
   const base = { rangeTopDp: 500, rangeHeightDp: 100, viewportHeightDp: 400 };
   // Fully below the fold.
   assert.equal(isInlineRangeVisible({ ...base, scrollOffsetY: 0 }), false);
   // Fully above the viewport after scrolling past.
   assert.equal(isInlineRangeVisible({ ...base, scrollOffsetY: 700 }), false);
-  // Partial overlap at the bottom edge.
-  assert.equal(isInlineRangeVisible({ ...base, scrollOffsetY: 200 }), true);
-  // Partial overlap at the top edge.
+  // Majority obscured at the bottom edge (40 of 100 visible) -> dock.
+  assert.equal(isInlineRangeVisible({ ...base, scrollOffsetY: 140 }), false);
+  // Exactly half visible at either edge counts as visible.
+  assert.equal(isInlineRangeVisible({ ...base, scrollOffsetY: 150 }), true);
   assert.equal(isInlineRangeVisible({ ...base, scrollOffsetY: 550 }), true);
   // Fully inside.
   assert.equal(isInlineRangeVisible({ ...base, scrollOffsetY: 300 }), true);
-  // Exact boundary contact is not visible.
+  assert.equal(isInlineRangeVisible({ ...base, scrollOffsetY: 200 }), true);
+  // Exact boundary contact has zero overlap.
   assert.equal(isInlineRangeVisible({ ...base, scrollOffsetY: 600 }), false);
   assert.equal(isInlineRangeVisible({ ...base, scrollOffsetY: 100 }), false);
 });

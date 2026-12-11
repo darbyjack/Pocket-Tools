@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ElementRef, type RefObject } from "react";
 import {
   Alert,
   Keyboard,
@@ -18,7 +18,7 @@ import type {
   TimerSnapshot,
 } from "../model.ts";
 import { formatDisplayValue, formatDuration } from "../runtime/display-format.ts";
-import { collectLiveMetrics, firstLiveMetricTopLevelIndex } from "../runtime/keyboard-results.ts";
+import { collectLiveMetrics } from "../runtime/keyboard-results.ts";
 import type { SettingChangeOptions } from "../runtime/setting-update-queue.ts";
 import { metricValue, settingIsVisible, timerElapsedSeconds } from "../runtime/protocol.ts";
 import {
@@ -112,33 +112,74 @@ export function MiniAppRenderer({
   const liveMetrics = keyboardVisible ? collectLiveMetrics(page.children) : [];
 
   const inlineLayoutReporting = onInlineResultsLayout !== undefined;
-  const probeIndex = inlineLayoutReporting ? firstLiveMetricTopLevelIndex(page.children) : -1;
-  const probeIndexRef = useRef(probeIndex);
-  probeIndexRef.current = probeIndex;
+  const allLiveMetrics = inlineLayoutReporting ? collectLiveMetrics(page.children) : [];
+  const firstLiveMetric = allLiveMetrics[0];
+  const lastLiveMetric = allLiveMetrics.at(-1);
+  const pageRef = useRef<ElementRef<typeof View>>(null);
   const pageTopRef = useRef<number | undefined>(undefined);
-  const probeLayoutRef = useRef<{ index: number; y: number; height: number } | null>(null);
-  const reportInlineLayout = useCallback(() => {
+  const firstMetricRef = useRef<ElementRef<typeof Text> | null>(null);
+  const lastMetricRef = useRef<ElementRef<typeof Text> | null>(null);
+  const measureInlineResults = useCallback(() => {
     if (onInlineResultsLayout === undefined) return;
-    const pageTop = pageTopRef.current;
-    const probe = probeLayoutRef.current;
-    if (pageTop === undefined || probe === null || probe.index !== probeIndexRef.current) {
-      return;
-    }
-    onInlineResultsLayout({ topDp: pageTop + probe.y, heightDp: probe.height });
+    const pageNode = pageRef.current;
+    const firstNode = firstMetricRef.current;
+    if (pageNode === null || firstNode === null) return;
+    firstNode.measureLayout(
+      pageNode,
+      (_x, y, _width, height) => {
+        const finish = (bottomDp: number) => {
+          const pageTop = pageTopRef.current;
+          if (pageTop === undefined) return;
+          onInlineResultsLayout({ topDp: pageTop + y, heightDp: Math.max(bottomDp - y, 0) });
+        };
+        const lastNode = lastMetricRef.current;
+        if (lastNode === null || lastNode === firstNode) {
+          finish(y + height);
+          return;
+        }
+        lastNode.measureLayout(
+          pageNode,
+          (_lx, ly, _lw, lh) => finish(ly + lh),
+          () => undefined,
+        );
+      },
+      () => undefined,
+    );
   }, [onInlineResultsLayout]);
 
   useEffect(() => {
-    if (inlineLayoutReporting && probeIndex === -1) {
+    if (!inlineLayoutReporting) return;
+    if (firstLiveMetric === undefined) {
       onInlineResultsLayout?.(null);
+      return;
     }
-  }, [inlineLayoutReporting, onInlineResultsLayout, probeIndex]);
+    measureInlineResults();
+  }, [
+    firstLiveMetric,
+    inlineLayoutReporting,
+    keyboardVisible,
+    lastLiveMetric,
+    measureInlineResults,
+    onInlineResultsLayout,
+    page,
+  ]);
+
+  const probeRefs = inlineLayoutReporting
+    ? {
+        firstRef: firstMetricRef,
+        lastRef: lastMetricRef,
+        firstNode: firstLiveMetric,
+        lastNode: lastLiveMetric,
+      }
+    : undefined;
 
   return (
     <View
       onLayout={(event) => {
         pageTopRef.current = event.nativeEvent.layout.y;
-        reportInlineLayout();
+        measureInlineResults();
       }}
+      ref={pageRef}
       style={[styles.page, keyboardVisible ? styles.pageKeyboardVisible : null]}
     >
       {liveMetrics.length === 0 || hideKeyboardResultsStrip === true ? null : (
@@ -155,38 +196,21 @@ export function MiniAppRenderer({
       <Text accessibilityLabel={page.title} accessibilityRole="header" style={styles.pageTitle}>
         {pageTitleLines}
       </Text>
-      {page.children.map((node, index) => {
-        const nodeView = (
-          <NodeView
-            key={`${node.type}-${index}`}
-            node={node as DormantRenderableNode}
-            settings={settings}
-            settingValues={settingValues}
-            timers={timers}
-            nowMilliseconds={nowMilliseconds}
-            onAction={onAction}
-            onNavigate={onNavigate}
-            onSettingChange={onSettingChange}
-            compactFields={keyboardVisible}
-          />
-        );
-        if (!inlineLayoutReporting || index !== probeIndex) return nodeView;
-        return (
-          <View
-            key={`${node.type}-${index}-probe`}
-            onLayout={(event) => {
-              probeLayoutRef.current = {
-                index,
-                y: event.nativeEvent.layout.y,
-                height: event.nativeEvent.layout.height,
-              };
-              reportInlineLayout();
-            }}
-          >
-            {nodeView}
-          </View>
-        );
-      })}
+      {page.children.map((node, index) => (
+        <NodeView
+          key={`${node.type}-${index}`}
+          node={node as DormantRenderableNode}
+          settings={settings}
+          settingValues={settingValues}
+          timers={timers}
+          nowMilliseconds={nowMilliseconds}
+          onAction={onAction}
+          onNavigate={onNavigate}
+          onSettingChange={onSettingChange}
+          compactFields={keyboardVisible}
+          probeRefs={probeRefs}
+        />
+      ))}
     </View>
   );
 }
@@ -252,8 +276,16 @@ function useClock(active: boolean): number {
   return now;
 }
 
+interface MetricProbeRefs {
+  readonly firstRef: RefObject<ElementRef<typeof Text> | null>;
+  readonly lastRef: RefObject<ElementRef<typeof Text> | null>;
+  readonly firstNode: unknown;
+  readonly lastNode: unknown;
+}
+
 interface NodeViewProps {
   readonly node: DormantRenderableNode;
+  readonly probeRefs?: MetricProbeRefs | undefined;
   readonly settings: Readonly<Record<string, SettingDefinition>>;
   readonly settingValues: Readonly<Record<string, SerializableValue>>;
   readonly timers: Readonly<Record<string, TimerSnapshot>>;
@@ -280,6 +312,7 @@ function NodeView(props: NodeViewProps) {
     onNavigate,
     onSettingChange,
     compactFields,
+    probeRefs,
   } = props;
 
   const renderChildren = (
@@ -298,6 +331,7 @@ function NodeView(props: NodeViewProps) {
         onNavigate={onNavigate}
         onSettingChange={onSettingChange}
         compactFields={childCompactFields}
+        probeRefs={probeRefs}
       />
     ));
 
@@ -412,6 +446,13 @@ function NodeView(props: NodeViewProps) {
           <Text style={styles.metricLabel}>{node.label}</Text>
           <Text
             maxFontSizeMultiplier={1.6}
+            ref={
+              probeRefs !== undefined && node === probeRefs.firstNode
+                ? probeRefs.firstRef
+                : probeRefs !== undefined && node === probeRefs.lastNode
+                  ? probeRefs.lastRef
+                  : undefined
+            }
             style={[
               styles.metricValue,
               styles.tabularNumbers,

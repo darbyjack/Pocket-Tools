@@ -44,6 +44,7 @@ export function InstalledMiniAppRunner({
 
   const [scrollOffsetY, setScrollOffsetY] = useState(0);
   const [viewportHeightDp, setViewportHeightDp] = useState<number | undefined>(undefined);
+  const [dockHeightDp, setDockHeightDp] = useState(0);
 
   const [dockedResults, setDockedResults] = useState<DockedKeyboardResults | null>(null);
   const handleDockedKeyboardResultsChange = useCallback((dock: DockedKeyboardResults | null) => {
@@ -62,7 +63,10 @@ export function InstalledMiniAppRunner({
       contentContainerStyle={styles.content}
       footer={
         dockedResults === null ? undefined : (
-          <View style={styles.keyboardResultsDock}>
+          <View
+            onLayout={(event) => setDockHeightDp(event.nativeEvent.layout.height)}
+            style={styles.keyboardResultsDock}
+          >
             <KeyboardResultsStrip
               items={dockedResults.items}
               {...(dockedResults.maxHeightDp === undefined
@@ -106,7 +110,15 @@ export function InstalledMiniAppRunner({
       <MiniAppRuntimePanel
         dockKeyboardResults
         keyboardResultsScrollOffsetY={scrollOffsetY}
-        keyboardResultsViewportHeightDp={viewportHeightDp}
+        keyboardResultsViewportHeightDp={
+          // The docked footer shrinks the ScrollView viewport that
+          // onLayout reports; add its height back while it is mounted so
+          // inline visibility is judged against the keyboard-only
+          // viewport, not a dock-deflated one.
+          viewportHeightDp === undefined
+            ? undefined
+            : viewportHeightDp + (dockedResults === null ? 0 : dockHeightDp)
+        }
         initialScreen={initialScreen}
         {...(initialScreenInput === undefined ? {} : { initialScreenInput })}
         onBack={onBack}

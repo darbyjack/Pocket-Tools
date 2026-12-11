@@ -35,11 +35,15 @@ export interface KeyboardResultsPlacementInput {
 }
 
 /**
- * Any-overlap viewport test in content coordinates (dp): the range
- * [rangeTopDp, rangeTopDp + rangeHeightDp) against the scrolled viewport
- * [scrollOffsetY, scrollOffsetY + viewportHeightDp). Returns `undefined`
- * when any input is missing or degenerate, so callers fall back to
- * treating visibility as unknown.
+ * Majority-visible viewport test in content coordinates (dp): the range
+ * [rangeTopDp, rangeTopDp + rangeHeightDp) counts as visible when at
+ * least half of its height overlaps the scrolled viewport
+ * [scrollOffsetY, scrollOffsetY + viewportHeightDp). A strict
+ * full-containment rule would dock for sub-pixel padding/leading
+ * overflow even when every glyph is readable; any-overlap would miss
+ * a mostly-hidden results block. Returns `undefined` when any input is
+ * missing or degenerate, so callers fall back to treating visibility
+ * as unknown.
  */
 export function isInlineRangeVisible(input: {
   readonly rangeTopDp: number;
@@ -62,7 +66,8 @@ export function isInlineRangeVisible(input: {
   }
   const rangeBottomDp = rangeTopDp + rangeHeightDp;
   const viewportBottomDp = scrollOffsetY + viewportHeightDp;
-  return rangeTopDp < viewportBottomDp && rangeBottomDp > scrollOffsetY;
+  const overlapDp = Math.min(rangeBottomDp, viewportBottomDp) - Math.max(rangeTopDp, scrollOffsetY);
+  return overlapDp >= rangeHeightDp / 2;
 }
 
 export interface KeyboardResultsPlacementDecision {
