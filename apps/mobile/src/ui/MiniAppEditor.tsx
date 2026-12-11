@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ElementRef } from "react";
 import {
   KeyboardAvoidingView,
   Platform,
@@ -29,6 +29,7 @@ import {
 } from "../storage/database";
 import { ErrorNotice } from "./ErrorNotice";
 import { MiniAppRuntimePanel } from "./MiniAppRuntimePanel";
+import { miniAppSourceLine, sourceLineStart, tokenizeSourceLine } from "./source-highlighting";
 import { useTheme, useThemeStyles } from "./ThemeProvider";
 import { radii, spacing, type ThemeColors } from "./theme";
 
@@ -57,6 +58,7 @@ export function MiniAppEditor({ installed, mode, onCancel, onSaved }: MiniAppEdi
   const [source, setSource] = useState(installed?.activeSource ?? NEW_MINI_APP_TEMPLATE);
   const [wrapLines, setWrapLines] = useState(true);
   const [editorWidth, setEditorWidth] = useState(0);
+  const [editorScroll, setEditorScroll] = useState({ x: 0, y: 0 });
   const [candidate, setCandidate] = useState<CandidateInspection | null>(null);
   const [preview, setPreview] = useState<PreviewSession | null>(null);
   const [previewReadySource, setPreviewReadySource] = useState<string | null>(null);
@@ -64,6 +66,8 @@ export function MiniAppEditor({ installed, mode, onCancel, onSaved }: MiniAppEdi
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const inputRef = useRef<ElementRef<typeof TextInput>>(null);
+  const [errorLine, setErrorLine] = useState<number | null>(null);
 
   useEffect(
     () => () => {
@@ -91,6 +95,7 @@ export function MiniAppEditor({ installed, mode, onCancel, onSaved }: MiniAppEdi
       setPreviewError(null);
       setMessage(null);
       setError(null);
+      setErrorLine(null);
       if (previousPreview !== null) {
         void clearAppData(previousPreview.storageId);
       }
@@ -101,6 +106,7 @@ export function MiniAppEditor({ installed, mode, onCancel, onSaved }: MiniAppEdi
   const handleValidate = useCallback(async () => {
     setBusy(true);
     setError(null);
+    setErrorLine(null);
     setMessage(null);
     try {
       const inspection = await validateCandidate(source);
@@ -108,7 +114,9 @@ export function MiniAppEditor({ installed, mode, onCancel, onSaved }: MiniAppEdi
       setMessage("Script checked. Preview it before saving.");
     } catch (caught) {
       setCandidate(null);
-      setError(formatMiniAppError(caught));
+      const message = formatMiniAppError(caught);
+      setError(message);
+      setErrorLine(miniAppSourceLine(message));
     } finally {
       setBusy(false);
     }
@@ -117,6 +125,7 @@ export function MiniAppEditor({ installed, mode, onCancel, onSaved }: MiniAppEdi
   const handlePreview = useCallback(async () => {
     setBusy(true);
     setError(null);
+    setErrorLine(null);
     setMessage(null);
     setPreviewError(null);
     setPreviewReadySource(null);
@@ -136,7 +145,9 @@ export function MiniAppEditor({ installed, mode, onCancel, onSaved }: MiniAppEdi
     } catch (caught) {
       setPreview(null);
       setCandidate(null);
-      setError(formatMiniAppError(caught));
+      const message = formatMiniAppError(caught);
+      setError(message);
+      setErrorLine(miniAppSourceLine(message));
     } finally {
       setBusy(false);
     }
@@ -177,7 +188,9 @@ export function MiniAppEditor({ installed, mode, onCancel, onSaved }: MiniAppEdi
       if (preview !== null) await clearAppData(preview.storageId);
       onSaved(saved);
     } catch (caught) {
-      setError(formatMiniAppError(caught));
+      const message = formatMiniAppError(caught);
+      setError(message);
+      setErrorLine(miniAppSourceLine(message));
     } finally {
       setBusy(false);
     }
@@ -193,7 +206,26 @@ export function MiniAppEditor({ installed, mode, onCancel, onSaved }: MiniAppEdi
   const canSave =
     !busy && isCurrentSourceApproved(source, candidate?.source ?? null, previewReadySource);
   const longestLine = Math.max(1, ...source.split(/\r?\n/u).map((line) => [...line].length));
-  const unwrappedWidth = Math.max(editorWidth, Math.ceil(longestLine * 13 * fontScale * 0.62 + 28));
+  const sourceLines = source.split(/\r?\n/u);
+  const lineNumberGutterWidth = Math.max(
+    42,
+    18 + String(sourceLines.length).length * 8 * fontScale,
+  );
+  const codeViewportWidth = Math.max(1, editorWidth - lineNumberGutterWidth);
+  const unwrappedWidth = Math.max(
+    codeViewportWidth,
+    Math.ceil(longestLine * 13 * fontScale * 0.62 + 28 * fontScale),
+  );
+
+  const jumpToErrorLine = () => {
+    if (errorLine === null) return;
+    const offset = sourceLineStart(source, errorLine);
+    if (offset === null) return;
+    inputRef.current?.focus();
+    requestAnimationFrame(() =>
+      inputRef.current?.setNativeProps({ selection: { start: offset, end: offset } }),
+    );
+  };
 
   return (
     <KeyboardAvoidingView
@@ -242,32 +274,93 @@ export function MiniAppEditor({ installed, mode, onCancel, onSaved }: MiniAppEdi
           onLayout={(event) => setEditorWidth(event.nativeEvent.layout.width)}
           style={styles.editorViewport}
         >
-          <ScrollView
-            horizontal={!wrapLines}
-            keyboardShouldPersistTaps="always"
-            nestedScrollEnabled
-            showsHorizontalScrollIndicator={!wrapLines}
+          <View
+            accessible={false}
+            style={[styles.lineNumberGutter, { width: lineNumberGutterWidth }]}
           >
-            <TextInput
-              accessibilityLabel="Mini-app JavaScript source code"
-              accessibilityHint="Edit the script. Check, preview, and save actions stay available above the keyboard."
-              autoCapitalize="none"
-              autoCorrect={false}
-              multiline
-              onChangeText={invalidateSource}
-              placeholder="Paste a Pocket Tools script"
-              placeholderTextColor={theme.colors.textSubtle}
-              selectionColor={theme.colors.accent}
-              spellCheck={false}
+            <Text
+              accessible={false}
+              allowFontScaling={false}
               style={[
-                styles.editor,
-                { width: wrapLines ? editorWidth || undefined : unwrappedWidth },
+                styles.lineNumbers,
+                { fontSize: 13 * fontScale, lineHeight: 19 * fontScale },
+                { transform: [{ translateY: -editorScroll.y }] },
               ]}
-              textAlignVertical="top"
-              textBreakStrategy="simple"
-              value={source}
-            />
-          </ScrollView>
+            >
+              {sourceLines.map((_, index) => `${index + 1}\n`).join("")}
+            </Text>
+          </View>
+          <View style={styles.editorCodeViewport}>
+            <ScrollView
+              horizontal={!wrapLines}
+              keyboardShouldPersistTaps="always"
+              nestedScrollEnabled
+              showsHorizontalScrollIndicator={!wrapLines}
+            >
+              <View
+                style={[
+                  styles.editorCodeCanvas,
+                  { width: wrapLines ? codeViewportWidth : unwrappedWidth },
+                ]}
+              >
+                <Text
+                  accessible={false}
+                  allowFontScaling={false}
+                  pointerEvents="none"
+                  style={[
+                    styles.highlightedSource,
+                    {
+                      fontSize: 13 * fontScale,
+                      lineHeight: 19 * fontScale,
+                      left: 14 * fontScale,
+                      right: 14 * fontScale,
+                      top: 14 * fontScale,
+                      transform: [{ translateY: -editorScroll.y }],
+                    },
+                  ]}
+                >
+                  {sourceLines.map((line, index) => (
+                    <Text key={index}>
+                      {tokenizeSourceLine(line).map((token, tokenIndex) => (
+                        <Text key={tokenIndex} style={highlightStyle(token.kind, styles)}>
+                          {token.text}
+                        </Text>
+                      ))}
+                      {index < sourceLines.length - 1 ? "\n" : ""}
+                    </Text>
+                  ))}
+                </Text>
+                <TextInput
+                  ref={inputRef}
+                  accessibilityLabel="Mini-app JavaScript source code"
+                  accessibilityHint="Edit the script. Check, preview, and save actions stay available above the keyboard."
+                  allowFontScaling={false}
+                  autoCapitalize="none"
+                  autoCorrect={false}
+                  multiline
+                  onChangeText={invalidateSource}
+                  onScroll={(event) => setEditorScroll(event.nativeEvent.contentOffset)}
+                  placeholder="Paste a Pocket Tools script"
+                  placeholderTextColor={theme.colors.textSubtle}
+                  selectionColor={theme.colors.accent}
+                  spellCheck={false}
+                  style={[
+                    styles.editor,
+                    {
+                      fontSize: 13 * fontScale,
+                      lineHeight: 19 * fontScale,
+                      opacity: 0,
+                      padding: 14 * fontScale,
+                      width: wrapLines ? codeViewportWidth : unwrappedWidth,
+                    },
+                  ]}
+                  textAlignVertical="top"
+                  textBreakStrategy="simple"
+                  value={source}
+                />
+              </View>
+            </ScrollView>
+          </View>
         </View>
 
         {message === null ? null : (
@@ -277,11 +370,23 @@ export function MiniAppEditor({ installed, mode, onCancel, onSaved }: MiniAppEdi
         )}
 
         {error === null ? null : (
-          <ErrorNotice
-            detail={error}
-            message="Check the script and try again."
-            title="This script isn’t ready"
-          />
+          <View style={styles.errorGroup}>
+            {errorLine === null ? null : (
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={`Go to source line ${errorLine}`}
+                onPress={jumpToErrorLine}
+                style={styles.errorLineButton}
+              >
+                <Text style={styles.errorLineButtonText}>Go to line {errorLine}</Text>
+              </Pressable>
+            )}
+            <ErrorNotice
+              detail={error}
+              message="Check the script and try again."
+              title="This script isn’t ready"
+            />
+          </View>
         )}
 
         {preview === null ? null : (
@@ -354,6 +459,24 @@ function EditorButton({
   );
 }
 
+function highlightStyle(
+  kind: "plain" | "keyword" | "string" | "comment" | "number",
+  styles: ReturnType<typeof createStyles>,
+) {
+  switch (kind) {
+    case "keyword":
+      return styles.highlightKeyword;
+    case "string":
+      return styles.highlightString;
+    case "comment":
+      return styles.highlightComment;
+    case "number":
+      return styles.highlightNumber;
+    default:
+      return styles.highlightPlain;
+  }
+}
+
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
     content: {
@@ -404,11 +527,9 @@ function createStyles(colors: ThemeColors) {
       fontSize: 13,
     },
     editor: {
-      backgroundColor: colors.codeBackground,
-      borderColor: colors.border,
-      borderRadius: radii.card,
-      borderWidth: 1,
-      color: colors.codeText,
+      backgroundColor: "transparent",
+      borderWidth: 0,
+      color: "rgba(0, 0, 0, 0)",
       fontFamily: "monospace",
       fontSize: 13,
       lineHeight: 19,
@@ -417,7 +538,83 @@ function createStyles(colors: ThemeColors) {
     },
     editorViewport: {
       alignSelf: "stretch",
+      flexDirection: "row",
       minHeight: 420,
+    },
+    lineNumberGutter: {
+      backgroundColor: colors.codeBackground,
+      borderColor: colors.border,
+      borderBottomLeftRadius: radii.card,
+      borderTopLeftRadius: radii.card,
+      borderWidth: 1,
+      borderRightWidth: 0,
+      minHeight: 420,
+      overflow: "hidden",
+      paddingTop: 14,
+      width: 42,
+    },
+    lineNumbers: {
+      color: colors.textSubtle,
+      fontFamily: "monospace",
+      fontSize: 13,
+      lineHeight: 19,
+      textAlign: "right",
+    },
+    editorCodeViewport: {
+      flex: 1,
+      minHeight: 420,
+      overflow: "hidden",
+    },
+    editorCodeCanvas: {
+      backgroundColor: colors.codeBackground,
+      borderColor: colors.border,
+      borderBottomRightRadius: radii.card,
+      borderTopRightRadius: radii.card,
+      borderWidth: 1,
+      minHeight: 420,
+      position: "relative",
+    },
+    highlightedSource: {
+      color: colors.codeText,
+      fontFamily: "monospace",
+      fontSize: 13,
+      left: 14,
+      lineHeight: 19,
+      position: "absolute",
+      right: 14,
+      top: 14,
+    },
+    highlightPlain: {
+      color: colors.codeText,
+    },
+    highlightKeyword: {
+      color: colors.accent,
+      fontWeight: "700",
+    },
+    highlightString: {
+      color: colors.success,
+    },
+    highlightComment: {
+      color: colors.textSubtle,
+      fontStyle: "italic",
+    },
+    highlightNumber: {
+      color: colors.warning,
+    },
+    errorGroup: {
+      gap: 6,
+    },
+    errorLineButton: {
+      alignSelf: "flex-start",
+      minHeight: 48,
+      justifyContent: "center",
+      paddingHorizontal: 12,
+    },
+    errorLineButtonText: {
+      color: colors.danger,
+      fontSize: 14,
+      fontWeight: "700",
+      textDecorationLine: "underline",
     },
     wrapToggle: {
       alignItems: "center",

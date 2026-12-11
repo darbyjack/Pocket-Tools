@@ -1,4 +1,3336 @@
 {
   "projectLicenseText": "                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n      \"Licensor\" shall mean the copyright owner or entity authorized by\n      the copyright owner that is granting the License.\n\n      \"Legal Entity\" shall mean the union of the acting entity and all\n      other entities that control, are controlled by, or are under common\n      control with that entity. For the purposes of this definition,\n      \"control\" means (i) the power, direct or indirect, to cause the\n      direction or management of such entity, whether by contract or\n      otherwise, or (ii) ownership of fifty percent (50%) or more of the\n      outstanding shares, or (iii) beneficial ownership of such entity.\n\n      \"You\" (or \"Your\") shall mean an individual or Legal Entity\n      exercising permissions granted by this License.\n\n      \"Source\" form shall mean the preferred form for making modifications,\n      including but not limited to software source code, documentation\n      source, and configuration files.\n\n      \"Object\" form shall mean any form resulting from mechanical\n      transformation or translation of a Source form, including but\n      not limited to compiled object code, generated documentation,\n      and conversions to other media types.\n\n      \"Work\" shall mean the work of authorship, whether in Source or\n      Object form, made available under the License, as indicated by a\n      copyright notice that is included in or attached to the work\n      (an example is provided in the Appendix below).\n\n      \"Derivative Works\" shall mean any work, whether in Source or Object\n      form, that is based on (or derived from) the Work and for which the\n      editorial revisions, annotations, elaborations, or other modifications\n      represent, as a whole, an original work of authorship. For the purposes\n      of this License, Derivative Works shall not include works that remain\n      separable from, or merely link (or bind by name) to the interfaces of,\n      the Work and Derivative Works thereof.\n\n      \"Contribution\" shall mean any work of authorship, including\n      the original version of the Work and any modifications or additions\n      to that Work or Derivative Works thereof, that is intentionally\n      submitted to Licensor for inclusion in the Work by the copyright owner\n      or by an individual or Legal Entity authorized to submit on behalf of\n      the copyright owner. For the purposes of this definition, \"submitted\"\n      means any form of electronic, verbal, or written communication sent\n      to the Licensor or its representatives, including but not limited to\n      communication on electronic mailing lists, source code control systems,\n      and issue tracking systems that are managed by, or on behalf of, the\n      Licensor for the purpose of discussing and improving the Work, but\n      excluding communication that is conspicuously marked or otherwise\n      designated in writing by the copyright owner as \"Not a Contribution.\"\n\n      \"Contributor\" shall mean Licensor and any individual or Legal Entity\n      on behalf of whom a Contribution has been received by Licensor and\n      subsequently incorporated within the Work.\n\n   2. Grant of Copyright License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      copyright license to reproduce, prepare Derivative Works of,\n      publicly display, publicly perform, sublicense, and distribute the\n      Work and such Derivative Works in Source or Object form.\n\n   3. Grant of Patent License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      (except as stated in this section) patent license to make, have made,\n      use, offer to sell, sell, import, and otherwise transfer the Work,\n      where such license applies only to those patent claims licensable\n      by such Contributor that are necessarily infringed by their\n      Contribution(s) alone or by combination of their Contribution(s)\n      with the Work to which such Contribution(s) was submitted. If You\n      institute patent litigation against any entity (including a\n      cross-claim or counterclaim in a lawsuit) alleging that the Work\n      or a Contribution incorporated within the Work constitutes direct\n      or contributory patent infringement, then any patent licenses\n      granted to You under this License for that Work shall terminate\n      as of the date such litigation is filed.\n\n   4. Redistribution. You may reproduce and distribute copies of the\n      Work or Derivative Works thereof in any medium, with or without\n      modifications, and in Source or Object form, provided that You\n      meet the following conditions:\n\n      (a) You must give any other recipients of the Work or\n          Derivative Works a copy of this License; and\n\n      (b) You must cause any modified files to carry prominent notices\n          stating that You changed the files; and\n\n      (c) You must retain, in the Source form of any Derivative Works\n          that You distribute, all copyright, patent, trademark, and\n          attribution notices from the Source form of the Work,\n          excluding those notices that do not pertain to any part of\n          the Derivative Works; and\n\n      (d) If the Work includes a \"NOTICE\" text file as part of its\n          distribution, then any Derivative Works that You distribute must\n          include a readable copy of the attribution notices contained\n          within such NOTICE file, excluding those notices that do not\n          pertain to any part of the Derivative Works, in at least one\n          of the following places: within a NOTICE text file distributed\n          as part of the Derivative Works; within the Source form or\n          documentation, if provided along with the Derivative Works; or,\n          within a display generated by the Derivative Works, if and\n          wherever such third-party notices normally appear. The contents\n          of the NOTICE file are for informational purposes only and\n          do not modify the License. You may add Your own attribution\n          notices within Derivative Works that You distribute, alongside\n          or as an addendum to the NOTICE text from the Work, provided\n          that such additional attribution notices cannot be construed\n          as modifying the License.\n\n      You may add Your own copyright statement to Your modifications and\n      may provide additional or different license terms and conditions\n      for use, reproduction, or distribution of Your modifications, or\n      for any such Derivative Works as a whole, provided Your use,\n      reproduction, and distribution of the Work otherwise complies with\n      the conditions stated in this License.\n\n   5. Submission of Contributions. Unless You explicitly state otherwise,\n      any Contribution intentionally submitted for inclusion in the Work\n      by You to the Licensor shall be under the terms and conditions of\n      this License, without any additional terms or conditions.\n      Notwithstanding the above, nothing herein shall supersede or modify\n      the terms of any separate license agreement you may have executed\n      with Licensor regarding such Contributions.\n\n   6. Trademarks. This License does not grant permission to use the trade\n      names, trademarks, service marks, or product names of the Licensor,\n      except as required for reasonable and customary use in describing the\n      origin of the Work and reproducing the content of the NOTICE file.\n\n   7. Disclaimer of Warranty. Unless required by applicable law or\n      agreed to in writing, Licensor provides the Work (and each\n      Contributor provides its Contributions) on an \"AS IS\" BASIS,\n      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or\n      implied, including, without limitation, any warranties or conditions\n      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A\n      PARTICULAR PURPOSE. You are solely responsible for determining the\n      appropriateness of using or redistributing the Work and assume any\n      risks associated with Your exercise of permissions under this License.\n\n   8. Limitation of Liability. In no event and under no legal theory,\n      whether in tort (including negligence), contract, or otherwise,\n      unless required by applicable law (such as deliberate and grossly\n      negligent acts) or agreed to in writing, shall any Contributor be\n      liable to You for damages, including any direct, indirect, special,\n      incidental, or consequential damages of any character arising as a\n      result of this License or out of the use or inability to use the\n      Work (including but not limited to damages for loss of goodwill,\n      work stoppage, computer failure or malfunction, or any and all\n      other commercial damages or losses), even if such Contributor\n      has been advised of the possibility of such damages.\n\n   9. Accepting Warranty or Additional Liability. While redistributing\n      the Work or Derivative Works thereof, You may choose to offer,\n      and charge a fee for, acceptance of support, warranty, indemnity,\n      or other liability obligations and/or rights consistent with this\n      License. However, in accepting such obligations, You may act only\n      on Your own behalf and on Your sole responsibility, not on behalf\n      of any other Contributor, and only if You agree to indemnify,\n      defend, and hold each Contributor harmless for any liability\n      incurred by, or claims asserted against, such Contributor by reason\n      of your accepting any such warranty or additional liability.\n\n   END OF TERMS AND CONDITIONS\n\n   APPENDIX: How to apply the Apache License to your work.\n\n      To apply the Apache License to your work, attach the following\n      boilerplate notice, with the fields enclosed by brackets \"[]\"\n      replaced with your own identifying information. (Don't include\n      the brackets!)  The text should be enclosed in the appropriate\n      comment syntax for the file format. We also recommend that a\n      file or class name and description of purpose be included on the\n      same \"printed page\" as the copyright notice for easier\n      identification within third-party archives.\n\n   Copyright [yyyy] [name of copyright owner]\n\n   Licensed under the Apache License, Version 2.0 (the \"License\");\n   you may not use this file except in compliance with the License.\n   You may obtain a copy of the License at\n\n       http://www.apache.org/licenses/LICENSE-2.0\n\n   Unless required by applicable law or agreed to in writing, software\n   distributed under the License is distributed on an \"AS IS\" BASIS,\n   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n   See the License for the specific language governing permissions and\n   limitations under the License.\n",
-  "thirdPartyNoticesText": "# Third-Party Notices\n\nPocket Tools includes or redistributes the components and assets listed below. Generated dependency inventories supplement this maintained notice file; they do not replace full license text where redistribution requires it.\n\n## QuickJS-NG\n\nPocket Tools embeds QuickJS-NG at commit `fd0a0210b7be00957751871e7e01b8291268fc29` (version 0.15.1).\n\nThe MIT License (MIT)\n\nCopyright (c) 2017-2026 Fabrice Bellard\nCopyright (c) 2017-2024 Charlie Gordon\nCopyright (c) 2023-2026 Ben Noordhuis\nCopyright (c) 2023-2026 Saúl Ibarra Corretgé\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in\nall copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN\nTHE SOFTWARE.\n\n## quickjs-emscripten and synchronized QuickJS-NG WASM packages\n\nThe authoring tools use `quickjs-emscripten` and its synchronized QuickJS-NG WebAssembly packages.\n\nThe MIT License\n\nquickjs-emscripten copyright (c) 2019-2024 Jake Teton-Landis\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n\n## React Native Vector Icons\n\nPocket Tools uses `@react-native-vector-icons/lucide` to package and render the Lucide icon font.\n\nMIT License\n\nCopyright (c) 2015 Joel Arvidsson\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in\nall copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n\n## Lucide icons and font material\n\nISC License\n\nCopyright (c) 2026 Lucide Icons and Contributors\n\nPermission to use, copy, modify, and/or distribute this software for any\npurpose with or without fee is hereby granted, provided that the above\ncopyright notice and this permission notice appear in all copies.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\" AND THE AUTHOR DISCLAIMS ALL WARRANTIES\nWITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF\nMERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR\nANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES\nWHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN\nACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF\nOR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.\n\n## Feather-derived Lucide glyphs\n\nSome glyphs distributed by Lucide are derived from the Feather project.\n\nThe MIT License (MIT)\n\nCopyright (c) 2013-present Cole Bemis\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in\nall copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n\n## caniuse-lite and Can I Use data\n\nThe locked JavaScript dependency graph includes `caniuse-lite` version `1.0.30001806`, which redistributes browser compatibility data from caniuse.com.\n\nThe data is licensed under the Creative Commons Attribution 4.0 International license (`CC-BY-4.0`). The source is caniuse.com, created and maintained by Alexis Deveria with project contributors. Pocket Tools does not modify the packaged data.\n\nLicense: https://creativecommons.org/licenses/by/4.0/\nSource: https://caniuse.com/\n\n## glob and Blue Oak licensed packages\n\nThe locked JavaScript dependency graph includes `glob` version `13.0.6`, licensed under the Blue Oak Model License 1.0.0 (`BlueOak-1.0.0`).\n\n# Blue Oak Model License\n\nVersion 1.0.0\n\n## Purpose\n\nThis license gives everyone as much permission to work with this software as possible, while protecting contributors from liability.\n\n## Acceptance\n\nIn order to receive this license, you must agree to its rules. The rules of this license are both obligations under that agreement and conditions to your license. You must not do anything with this software that triggers a rule that you cannot or will not follow.\n\n## Copyright\n\nEach contributor licenses you to do everything with this software that would otherwise infringe that contributor's copyright in it.\n\n## Notices\n\nYou must ensure that everyone who gets a copy of any part of this software from you, with or without changes, also gets the text of this license or a link to <https://blueoakcouncil.org/license/1.0.0>.\n\n## Excuse\n\nIf anyone notifies you in writing that you have not complied with Notices, you can keep your license by taking all practical steps to comply within 30 days after the notice. If you do not do so, your license ends immediately.\n\n## Patent\n\nEach contributor licenses you to do everything with this software that would otherwise infringe any patent claims they can license or become able to license.\n\n## Reliability\n\nNo contributor can revoke this license.\n\n## No Liability\n\nAs far as the law allows, this software comes as is, without any warranty or condition, and no contributor will be liable to anyone for any damages related to this software or this license, under any kind of legal claim.\n\n## Lightning CSS\n\nThe locked JavaScript dependency graph includes `lightningcss` version `1.33.0` and the host-specific native package used by the build machine. Lightning CSS is licensed under the Mozilla Public License 2.0 (`MPL-2.0`).\n\nThe corresponding source code and complete license text are available from the upstream `parcel-bundler/lightningcss` `v1.33.0` source tag:\n\n- Source: https://github.com/parcel-bundler/lightningcss/tree/v1.33.0\n- License: https://github.com/parcel-bundler/lightningcss/blob/v1.33.0/LICENSE\n\nThis Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not distributed with a file, one can be obtained at https://mozilla.org/MPL/2.0/.\n\nPocket Tools does not modify Lightning CSS. When a Lightning CSS executable package is redistributed, recipients must be informed how to obtain the corresponding MPL-covered source; the source link above satisfies that release notice requirement.\n\n## node-forge\n\nThe locked JavaScript dependency graph includes `node-forge` version `1.4.0`. Upstream offers the package under either BSD-3-Clause or GPL-2.0 and permits recipients to choose either license without notification. Pocket Tools selects the BSD-3-Clause option.\n\nNew BSD License (3-clause)\nCopyright (c) 2010, Digital Bazaar, Inc.\nAll rights reserved.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are met:\n\n- Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.\n- Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.\n- Neither the name of Digital Bazaar, Inc. nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.\n\nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\" AND\nANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED\nWARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE\nDISCLAIMED. IN NO EVENT SHALL DIGITAL BAZAAR BE LIABLE FOR ANY DIRECT,\nINDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING,\nBUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,\nDATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY\nOF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING\nNEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE,\nEVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.\n\nSource and upstream dual-license statement:\nhttps://github.com/digitalbazaar/forge/tree/v1.4.0\n\n## Bolts Tasks\n\nThe locked Android release graph includes `com.parse.bolts:bolts-tasks` version `1.4.0`. Its Maven POM uses the generic label `BSD License`, while the exact upstream `1.4.0` source tag contains the following three-clause BSD license.\n\nBSD License\n\nFor Bolts software\n\nCopyright (c) 2013-present, Facebook, Inc. All rights reserved.\n\nRedistribution and use in source and binary forms, with or without modification,\nare permitted provided that the following conditions are met:\n\n- Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.\n- Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.\n- Neither the name Facebook nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.\n\nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\" AND\nANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED\nWARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE\nDISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR\nANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES\n(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;\nLOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON\nANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT\n(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS\nSOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.\n\nSource and exact release license:\nhttps://github.com/BoltsFramework/Bolts-Android/tree/1.4.0\n\n## Generated dependency notices\n\nThe complete production JavaScript and Android dependency closures are generated from the locked pnpm graph and resolved Gradle release graph. Unknown, missing, unlicensed, forbidden, or unresolved entries block publication until reviewed and recorded.\n"
+  "thirdPartyNoticesText": "# Third-Party Notices\n\nPocket Tools includes or redistributes the components and assets listed below. Generated dependency inventories supplement this maintained notice file; they do not replace full license text where redistribution requires it.\n\n## QuickJS-NG\n\nPocket Tools embeds QuickJS-NG at commit `fd0a0210b7be00957751871e7e01b8291268fc29` (version 0.15.1).\n\nThe MIT License (MIT)\n\nCopyright (c) 2017-2026 Fabrice Bellard\nCopyright (c) 2017-2024 Charlie Gordon\nCopyright (c) 2023-2026 Ben Noordhuis\nCopyright (c) 2023-2026 Saúl Ibarra Corretgé\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in\nall copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN\nTHE SOFTWARE.\n\n## quickjs-emscripten and synchronized QuickJS-NG WASM packages\n\nThe authoring tools use `quickjs-emscripten` and its synchronized QuickJS-NG WebAssembly packages.\n\nThe MIT License\n\nquickjs-emscripten copyright (c) 2019-2024 Jake Teton-Landis\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n\n## React Native Vector Icons\n\nPocket Tools uses `@react-native-vector-icons/lucide` to package and render the Lucide icon font.\n\nMIT License\n\nCopyright (c) 2015 Joel Arvidsson\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in\nall copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n\n## Lucide icons and font material\n\nISC License\n\nCopyright (c) 2026 Lucide Icons and Contributors\n\nPermission to use, copy, modify, and/or distribute this software for any\npurpose with or without fee is hereby granted, provided that the above\ncopyright notice and this permission notice appear in all copies.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\" AND THE AUTHOR DISCLAIMS ALL WARRANTIES\nWITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF\nMERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR\nANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES\nWHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN\nACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF\nOR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.\n\n## Feather-derived Lucide glyphs\n\nSome glyphs distributed by Lucide are derived from the Feather project.\n\nThe MIT License (MIT)\n\nCopyright (c) 2013-present Cole Bemis\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in\nall copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n\n## caniuse-lite and Can I Use data\n\nThe locked JavaScript dependency graph includes `caniuse-lite` version `1.0.30001806`, which redistributes browser compatibility data from caniuse.com.\n\nThe data is licensed under the Creative Commons Attribution 4.0 International license (`CC-BY-4.0`). The source is caniuse.com, created and maintained by Alexis Deveria with project contributors. Pocket Tools does not modify the packaged data.\n\nLicense: https://creativecommons.org/licenses/by/4.0/\nSource: https://caniuse.com/\n\n## glob and Blue Oak licensed packages\n\nThe locked JavaScript dependency graph includes `glob` version `13.0.6`, licensed under the Blue Oak Model License 1.0.0 (`BlueOak-1.0.0`).\n\n# Blue Oak Model License\n\nVersion 1.0.0\n\n## Purpose\n\nThis license gives everyone as much permission to work with this software as possible, while protecting contributors from liability.\n\n## Acceptance\n\nIn order to receive this license, you must agree to its rules. The rules of this license are both obligations under that agreement and conditions to your license. You must not do anything with this software that triggers a rule that you cannot or will not follow.\n\n## Copyright\n\nEach contributor licenses you to do everything with this software that would otherwise infringe that contributor's copyright in it.\n\n## Notices\n\nYou must ensure that everyone who gets a copy of any part of this software from you, with or without changes, also gets the text of this license or a link to <https://blueoakcouncil.org/license/1.0.0>.\n\n## Excuse\n\nIf anyone notifies you in writing that you have not complied with Notices, you can keep your license by taking all practical steps to comply within 30 days after the notice. If you do not do so, your license ends immediately.\n\n## Patent\n\nEach contributor licenses you to do everything with this software that would otherwise infringe any patent claims they can license or become able to license.\n\n## Reliability\n\nNo contributor can revoke this license.\n\n## No Liability\n\nAs far as the law allows, this software comes as is, without any warranty or condition, and no contributor will be liable to anyone for any damages related to this software or this license, under any kind of legal claim.\n\n## Lightning CSS\n\nThe locked JavaScript dependency graph includes `lightningcss` version `1.33.0` and the host-specific native package used by the build machine. Lightning CSS is licensed under the Mozilla Public License 2.0 (`MPL-2.0`).\n\nThe corresponding source code and complete license text are available from the upstream `parcel-bundler/lightningcss` `v1.33.0` source tag:\n\n- Source: https://github.com/parcel-bundler/lightningcss/tree/v1.33.0\n- License: https://github.com/parcel-bundler/lightningcss/blob/v1.33.0/LICENSE\n\nThis Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not distributed with a file, one can be obtained at https://mozilla.org/MPL/2.0/.\n\nPocket Tools does not modify Lightning CSS. When a Lightning CSS executable package is redistributed, recipients must be informed how to obtain the corresponding MPL-covered source; the source link above satisfies that release notice requirement.\n\n## node-forge\n\nThe locked JavaScript dependency graph includes `node-forge` version `1.4.4`. Upstream offers the package under either BSD-3-Clause or GPL-2.0 and permits recipients to choose either license without notification. Pocket Tools selects the BSD-3-Clause option.\n\nNew BSD License (3-clause)\nCopyright (c) 2010, Digital Bazaar, Inc.\nAll rights reserved.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are met:\n\n- Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.\n- Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.\n- Neither the name of Digital Bazaar, Inc. nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.\n\nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\" AND\nANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED\nWARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE\nDISCLAIMED. IN NO EVENT SHALL DIGITAL BAZAAR BE LIABLE FOR ANY DIRECT,\nINDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING,\nBUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,\nDATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY\nOF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING\nNEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE,\nEVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.\n\nSource and upstream dual-license statement:\nhttps://github.com/digitalbazaar/forge/tree/v1.4.4\n\n## Bolts Tasks\n\nThe locked Android release graph includes `com.parse.bolts:bolts-tasks` version `1.4.0`. Its Maven POM uses the generic label `BSD License`, while the exact upstream `1.4.0` source tag contains the following three-clause BSD license.\n\nBSD License\n\nFor Bolts software\n\nCopyright (c) 2013-present, Facebook, Inc. All rights reserved.\n\nRedistribution and use in source and binary forms, with or without modification,\nare permitted provided that the following conditions are met:\n\n- Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.\n- Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.\n- Neither the name Facebook nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.\n\nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\" AND\nANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED\nWARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE\nDISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR\nANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES\n(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;\nLOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON\nANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT\n(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS\nSOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.\n\nSource and exact release license:\nhttps://github.com/BoltsFramework/Bolts-Android/tree/1.4.0\n\n## Generated dependency notices\n\nThe complete production JavaScript and Android dependency closures are generated from the locked pnpm graph and resolved Gradle release graph. Unknown, missing, unlicensed, forbidden, or unresolved entries block publication until reviewed and recorded.\n",
+  "dependencyPackages": [
+    {
+      "name": "@babel/code-frame",
+      "version": "7.29.17",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/code-frame",
+      "version": "7.29.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/compat-data",
+      "version": "7.29.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/core",
+      "version": "7.29.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/generator",
+      "version": "7.29.17",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/generator",
+      "version": "7.29.8",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/helper-annotate-as-pure",
+      "version": "7.29.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/helper-compilation-targets",
+      "version": "7.29.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/helper-create-class-features-plugin",
+      "version": "7.29.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/helper-create-regexp-features-plugin",
+      "version": "7.29.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/helper-define-polyfill-provider",
+      "version": "0.6.8",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/helper-globals",
+      "version": "7.29.17",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/helper-globals",
+      "version": "7.29.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/helper-member-expression-to-functions",
+      "version": "7.29.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/helper-module-imports",
+      "version": "7.29.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/helper-module-transforms",
+      "version": "7.29.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/helper-optimise-call-expression",
+      "version": "7.29.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/helper-plugin-utils",
+      "version": "7.29.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/helper-remap-async-to-generator",
+      "version": "7.29.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/helper-replace-supers",
+      "version": "7.29.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/helper-skip-transparent-expression-wrappers",
+      "version": "7.29.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/helper-string-parser",
+      "version": "7.29.17",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/helper-validator-identifier",
+      "version": "7.29.17",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/helper-validator-identifier",
+      "version": "7.29.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/helper-validator-option",
+      "version": "7.29.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/helper-wrap-function",
+      "version": "7.29.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/helpers",
+      "version": "7.29.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/parser",
+      "version": "7.29.18",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/parser",
+      "version": "7.29.8",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/plugin-proposal-decorators",
+      "version": "7.29.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/plugin-proposal-export-default-from",
+      "version": "7.29.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/plugin-syntax-decorators",
+      "version": "7.29.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/plugin-syntax-dynamic-import",
+      "version": "7.8.3",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/plugin-syntax-export-default-from",
+      "version": "7.29.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/plugin-syntax-flow",
+      "version": "7.29.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/plugin-syntax-jsx",
+      "version": "7.29.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/plugin-syntax-nullish-coalescing-operator",
+      "version": "7.8.3",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/plugin-syntax-optional-chaining",
+      "version": "7.8.3",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/plugin-syntax-typescript",
+      "version": "7.29.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/plugin-transform-async-generator-functions",
+      "version": "7.29.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/plugin-transform-async-to-generator",
+      "version": "7.29.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/plugin-transform-block-scoping",
+      "version": "7.29.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/plugin-transform-class-properties",
+      "version": "7.29.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/plugin-transform-class-static-block",
+      "version": "7.29.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/plugin-transform-classes",
+      "version": "7.29.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/plugin-transform-destructuring",
+      "version": "7.29.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/plugin-transform-export-namespace-from",
+      "version": "7.29.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/plugin-transform-flow-strip-types",
+      "version": "7.29.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/plugin-transform-for-of",
+      "version": "7.29.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/plugin-transform-logical-assignment-operators",
+      "version": "7.29.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/plugin-transform-modules-commonjs",
+      "version": "7.29.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/plugin-transform-named-capturing-groups-regex",
+      "version": "7.29.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/plugin-transform-nullish-coalescing-operator",
+      "version": "7.29.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/plugin-transform-object-rest-spread",
+      "version": "7.29.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/plugin-transform-optional-catch-binding",
+      "version": "7.29.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/plugin-transform-optional-chaining",
+      "version": "7.29.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/plugin-transform-parameters",
+      "version": "7.29.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/plugin-transform-private-methods",
+      "version": "7.29.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/plugin-transform-private-property-in-object",
+      "version": "7.29.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/plugin-transform-react-display-name",
+      "version": "7.29.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/plugin-transform-react-jsx",
+      "version": "7.29.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/plugin-transform-react-jsx-development",
+      "version": "7.29.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/plugin-transform-react-pure-annotations",
+      "version": "7.29.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/plugin-transform-runtime",
+      "version": "7.29.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/plugin-transform-typescript",
+      "version": "7.29.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/plugin-transform-unicode-regex",
+      "version": "7.29.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/preset-typescript",
+      "version": "7.29.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/runtime",
+      "version": "7.29.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/template",
+      "version": "7.29.17",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/template",
+      "version": "7.29.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/traverse",
+      "version": "7.29.18",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/traverse",
+      "version": "7.29.8",
+      "license": "MIT"
+    },
+    {
+      "name": "@babel/types",
+      "version": "7.29.18",
+      "license": "MIT"
+    },
+    {
+      "name": "@expo/cli",
+      "version": "58.1.24",
+      "license": "MIT"
+    },
+    {
+      "name": "@expo/code-signing-certificates",
+      "version": "0.0.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@expo/config",
+      "version": "58.0.13",
+      "license": "MIT"
+    },
+    {
+      "name": "@expo/config-plugins",
+      "version": "58.0.14",
+      "license": "MIT"
+    },
+    {
+      "name": "@expo/config-types",
+      "version": "58.0.3",
+      "license": "MIT"
+    },
+    {
+      "name": "@expo/devcert",
+      "version": "1.2.2",
+      "license": "MIT"
+    },
+    {
+      "name": "@expo/devtools",
+      "version": "58.0.2",
+      "license": "MIT"
+    },
+    {
+      "name": "@expo/dom-webview",
+      "version": "58.0.2",
+      "license": "MIT"
+    },
+    {
+      "name": "@expo/env",
+      "version": "2.6.0",
+      "license": "MIT"
+    },
+    {
+      "name": "@expo/fingerprint",
+      "version": "0.22.0",
+      "license": "MIT"
+    },
+    {
+      "name": "@expo/image-utils",
+      "version": "0.12.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@expo/inline-modules",
+      "version": "0.2.11",
+      "license": "MIT"
+    },
+    {
+      "name": "@expo/json-file",
+      "version": "11.2.1",
+      "license": "MIT"
+    },
+    {
+      "name": "@expo/local-build-cache-provider",
+      "version": "58.0.13",
+      "license": "MIT"
+    },
+    {
+      "name": "@expo/log-box",
+      "version": "58.0.16",
+      "license": "MIT"
+    },
+    {
+      "name": "@expo/log-box-utils",
+      "version": "58.0.2",
+      "license": "MIT"
+    },
+    {
+      "name": "@expo/metro",
+      "version": "58.1.0",
+      "license": "MIT"
+    },
+    {
+      "name": "@expo/metro-config",
+      "version": "58.0.26",
+      "license": "MIT"
+    },
+    {
+      "name": "@expo/metro-file-map",
+      "version": "58.0.9",
+      "license": "MIT"
+    },
+    {
+      "name": "@expo/osascript",
+      "version": "2.8.1",
+      "license": "MIT"
+    },
+    {
+      "name": "@expo/package-manager",
+      "version": "1.14.2",
+      "license": "MIT"
+    },
+    {
+      "name": "@expo/platforms",
+      "version": "58.0.1",
+      "license": "MIT"
+    },
+    {
+      "name": "@expo/plist",
+      "version": "0.10.2",
+      "license": "MIT"
+    },
+    {
+      "name": "@expo/prebuild-config",
+      "version": "58.0.21",
+      "license": "MIT"
+    },
+    {
+      "name": "@expo/require-utils",
+      "version": "58.0.6",
+      "license": "MIT"
+    },
+    {
+      "name": "@expo/router-server",
+      "version": "58.0.26",
+      "license": "MIT"
+    },
+    {
+      "name": "@expo/schema-utils",
+      "version": "58.0.3",
+      "license": "MIT"
+    },
+    {
+      "name": "@expo/sdk-runtime-versions",
+      "version": "1.0.1",
+      "license": "MIT"
+    },
+    {
+      "name": "@expo/spawn-async",
+      "version": "1.8.0",
+      "license": "MIT"
+    },
+    {
+      "name": "@expo/sudo-prompt",
+      "version": "9.3.2",
+      "license": "MIT"
+    },
+    {
+      "name": "@expo/ui",
+      "version": "58.1.1",
+      "license": "MIT"
+    },
+    {
+      "name": "@expo/ws-tunnel",
+      "version": "2.1.1",
+      "license": "MIT"
+    },
+    {
+      "name": "@expo/xcpretty",
+      "version": "4.4.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@isaacs/ttlcache",
+      "version": "1.4.1",
+      "license": "ISC"
+    },
+    {
+      "name": "@jest/schemas",
+      "version": "29.6.3",
+      "license": "MIT"
+    },
+    {
+      "name": "@jest/types",
+      "version": "29.6.3",
+      "license": "MIT"
+    },
+    {
+      "name": "@jitl/quickjs-ffi-types",
+      "version": "0.32.0",
+      "license": "MIT"
+    },
+    {
+      "name": "@jitl/quickjs-ng-wasmfile-release-sync",
+      "version": "0.32.0",
+      "license": "MIT"
+    },
+    {
+      "name": "@jridgewell/gen-mapping",
+      "version": "0.3.13",
+      "license": "MIT"
+    },
+    {
+      "name": "@jridgewell/remapping",
+      "version": "2.3.5",
+      "license": "MIT"
+    },
+    {
+      "name": "@jridgewell/resolve-uri",
+      "version": "3.1.2",
+      "license": "MIT"
+    },
+    {
+      "name": "@jridgewell/source-map",
+      "version": "0.3.11",
+      "license": "MIT"
+    },
+    {
+      "name": "@jridgewell/sourcemap-codec",
+      "version": "1.5.5",
+      "license": "MIT"
+    },
+    {
+      "name": "@jridgewell/trace-mapping",
+      "version": "0.3.31",
+      "license": "MIT"
+    },
+    {
+      "name": "@oxc-project/types",
+      "version": "0.154.0",
+      "license": "MIT"
+    },
+    {
+      "name": "@react-native-vector-icons/common",
+      "version": "14.0.0",
+      "license": "MIT"
+    },
+    {
+      "name": "@react-native-vector-icons/lucide",
+      "version": "14.0.0",
+      "license": "MIT"
+    },
+    {
+      "name": "@react-native/asset-utils",
+      "version": "0.88.2",
+      "license": "MIT"
+    },
+    {
+      "name": "@react-native/babel-plugin-codegen",
+      "version": "0.88.2",
+      "license": "MIT"
+    },
+    {
+      "name": "@react-native/codegen",
+      "version": "0.88.2",
+      "license": "MIT"
+    },
+    {
+      "name": "@react-native/community-cli-plugin",
+      "version": "0.88.2",
+      "license": "MIT"
+    },
+    {
+      "name": "@react-native/debugger-frontend",
+      "version": "0.88.2",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "@react-native/debugger-shell",
+      "version": "0.88.2",
+      "license": "MIT"
+    },
+    {
+      "name": "@react-native/dev-middleware",
+      "version": "0.88.2",
+      "license": "MIT"
+    },
+    {
+      "name": "@react-native/gradle-plugin",
+      "version": "0.88.2",
+      "license": "MIT"
+    },
+    {
+      "name": "@react-native/js-polyfills",
+      "version": "0.88.2",
+      "license": "MIT"
+    },
+    {
+      "name": "@react-native/normalize-colors",
+      "version": "0.88.1",
+      "license": "MIT"
+    },
+    {
+      "name": "@react-native/normalize-colors",
+      "version": "0.88.2",
+      "license": "MIT"
+    },
+    {
+      "name": "@react-native/virtualized-lists",
+      "version": "0.88.2",
+      "license": "MIT"
+    },
+    {
+      "name": "@sinclair/typebox",
+      "version": "0.27.12",
+      "license": "MIT"
+    },
+    {
+      "name": "@types/babel__core",
+      "version": "7.20.5",
+      "license": "MIT"
+    },
+    {
+      "name": "@types/babel__generator",
+      "version": "7.27.0",
+      "license": "MIT"
+    },
+    {
+      "name": "@types/babel__template",
+      "version": "7.4.4",
+      "license": "MIT"
+    },
+    {
+      "name": "@types/babel__traverse",
+      "version": "7.28.0",
+      "license": "MIT"
+    },
+    {
+      "name": "@types/connect",
+      "version": "3.4.38",
+      "license": "MIT"
+    },
+    {
+      "name": "@types/istanbul-lib-coverage",
+      "version": "2.0.6",
+      "license": "MIT"
+    },
+    {
+      "name": "@types/istanbul-lib-report",
+      "version": "3.0.3",
+      "license": "MIT"
+    },
+    {
+      "name": "@types/istanbul-reports",
+      "version": "3.0.4",
+      "license": "MIT"
+    },
+    {
+      "name": "@types/node",
+      "version": "26.6.11",
+      "license": "MIT"
+    },
+    {
+      "name": "@types/react",
+      "version": "19.3.3",
+      "license": "MIT"
+    },
+    {
+      "name": "@types/source-map",
+      "version": "0.5.2",
+      "license": "MIT"
+    },
+    {
+      "name": "@types/ws",
+      "version": "7.4.7",
+      "license": "MIT"
+    },
+    {
+      "name": "@types/yargs",
+      "version": "17.0.35",
+      "license": "MIT"
+    },
+    {
+      "name": "@types/yargs-parser",
+      "version": "21.0.3",
+      "license": "MIT"
+    },
+    {
+      "name": "@typescript/typescript6",
+      "version": "6.0.2",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "@ungap/structured-clone",
+      "version": "1.3.3",
+      "license": "ISC"
+    },
+    {
+      "name": "@xmldom/xmldom",
+      "version": "0.8.13",
+      "license": "MIT"
+    },
+    {
+      "name": "@xmldom/xmldom",
+      "version": "0.9.12",
+      "license": "MIT"
+    },
+    {
+      "name": "2g",
+      "version": "1.0.1",
+      "license": "MIT"
+    },
+    {
+      "name": "accepts",
+      "version": "1.3.8",
+      "license": "MIT"
+    },
+    {
+      "name": "accepts",
+      "version": "2.0.0",
+      "license": "MIT"
+    },
+    {
+      "name": "acorn",
+      "version": "8.18.0",
+      "license": "MIT"
+    },
+    {
+      "name": "agent-base",
+      "version": "7.1.4",
+      "license": "MIT"
+    },
+    {
+      "name": "agent-cli-detector",
+      "version": "0.1.8",
+      "license": "MIT"
+    },
+    {
+      "name": "androidx.activity:activity",
+      "version": "1.8.2",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.activity:activity-compose",
+      "version": "1.8.2",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.activity:activity-ktx",
+      "version": "1.8.2",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.annotation:annotation",
+      "version": "1.9.1",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.annotation:annotation-experimental",
+      "version": "1.4.1",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.annotation:annotation-jvm",
+      "version": "1.9.1",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.appcompat:appcompat",
+      "version": "1.7.1",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.appcompat:appcompat-resources",
+      "version": "1.7.1",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.arch.core:core-common",
+      "version": "2.2.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.arch.core:core-runtime",
+      "version": "2.2.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.autofill:autofill",
+      "version": "1.3.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.cardview:cardview",
+      "version": "1.0.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.collection:collection",
+      "version": "1.5.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.collection:collection-jvm",
+      "version": "1.5.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.collection:collection-ktx",
+      "version": "1.5.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.compose.animation:animation",
+      "version": "1.11.0-beta02",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.compose.animation:animation-android",
+      "version": "1.11.0-beta02",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.compose.animation:animation-core",
+      "version": "1.11.0-beta02",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.compose.animation:animation-core-android",
+      "version": "1.11.0-beta02",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.compose.foundation:foundation",
+      "version": "1.11.0-beta02",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.compose.foundation:foundation-android",
+      "version": "1.11.0-beta02",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.compose.foundation:foundation-layout",
+      "version": "1.11.0-beta02",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.compose.foundation:foundation-layout-android",
+      "version": "1.11.0-beta02",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.compose.material:material-ripple",
+      "version": "1.11.0-beta02",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.compose.material:material-ripple-android",
+      "version": "1.11.0-beta02",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.compose.material3:material3",
+      "version": "1.5.0-alpha17",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.compose.material3:material3-android",
+      "version": "1.5.0-alpha17",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.compose.runtime:runtime",
+      "version": "1.11.0-beta02",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.compose.runtime:runtime-android",
+      "version": "1.11.0-beta02",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.compose.runtime:runtime-annotation",
+      "version": "1.11.0-beta02",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.compose.runtime:runtime-annotation-android",
+      "version": "1.11.0-beta02",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.compose.runtime:runtime-retain",
+      "version": "1.11.0-beta02",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.compose.runtime:runtime-retain-android",
+      "version": "1.11.0-beta02",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.compose.runtime:runtime-saveable",
+      "version": "1.11.0-beta02",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.compose.runtime:runtime-saveable-android",
+      "version": "1.11.0-beta02",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.compose.ui:ui",
+      "version": "1.11.0-beta02",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.compose.ui:ui-android",
+      "version": "1.11.0-beta02",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.compose.ui:ui-geometry",
+      "version": "1.11.0-beta02",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.compose.ui:ui-geometry-android",
+      "version": "1.11.0-beta02",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.compose.ui:ui-graphics",
+      "version": "1.11.0-beta02",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.compose.ui:ui-graphics-android",
+      "version": "1.11.0-beta02",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.compose.ui:ui-text",
+      "version": "1.11.0-beta02",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.compose.ui:ui-text-android",
+      "version": "1.11.0-beta02",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.compose.ui:ui-unit",
+      "version": "1.11.0-beta02",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.compose.ui:ui-unit-android",
+      "version": "1.11.0-beta02",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.compose.ui:ui-util",
+      "version": "1.11.0-beta02",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.compose.ui:ui-util-android",
+      "version": "1.11.0-beta02",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.concurrent:concurrent-futures",
+      "version": "1.1.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.constraintlayout:constraintlayout",
+      "version": "2.1.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.constraintlayout:constraintlayout-core",
+      "version": "1.0.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.coordinatorlayout:coordinatorlayout",
+      "version": "1.1.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.core:core",
+      "version": "1.18.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.core:core-ktx",
+      "version": "1.18.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.core:core-viewtree",
+      "version": "1.0.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.cursoradapter:cursoradapter",
+      "version": "1.0.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.customview:customview",
+      "version": "1.1.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.customview:customview-poolingcontainer",
+      "version": "1.0.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.databinding:viewbinding",
+      "version": "8.12.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.documentfile:documentfile",
+      "version": "1.1.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.drawerlayout:drawerlayout",
+      "version": "1.1.1",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.dynamicanimation:dynamicanimation",
+      "version": "1.1.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.emoji2:emoji2",
+      "version": "1.4.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.emoji2:emoji2-views-helper",
+      "version": "1.4.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.fragment:fragment",
+      "version": "1.8.9",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.fragment:fragment-ktx",
+      "version": "1.8.9",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.graphics:graphics-path",
+      "version": "1.0.1",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.graphics:graphics-shapes",
+      "version": "1.1.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.graphics:graphics-shapes-android",
+      "version": "1.1.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.interpolator:interpolator",
+      "version": "1.0.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.lifecycle:lifecycle-common",
+      "version": "2.10.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.lifecycle:lifecycle-common-java8",
+      "version": "2.10.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.lifecycle:lifecycle-common-jvm",
+      "version": "2.10.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.lifecycle:lifecycle-livedata",
+      "version": "2.10.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.lifecycle:lifecycle-livedata-core",
+      "version": "2.10.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.lifecycle:lifecycle-livedata-core-ktx",
+      "version": "2.10.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.lifecycle:lifecycle-process",
+      "version": "2.10.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.lifecycle:lifecycle-runtime",
+      "version": "2.10.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.lifecycle:lifecycle-runtime-android",
+      "version": "2.10.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.lifecycle:lifecycle-runtime-compose",
+      "version": "2.10.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.lifecycle:lifecycle-runtime-compose-android",
+      "version": "2.10.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.lifecycle:lifecycle-runtime-ktx",
+      "version": "2.10.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.lifecycle:lifecycle-runtime-ktx-android",
+      "version": "2.10.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.lifecycle:lifecycle-viewmodel",
+      "version": "2.10.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.lifecycle:lifecycle-viewmodel-android",
+      "version": "2.10.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.lifecycle:lifecycle-viewmodel-ktx",
+      "version": "2.10.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.lifecycle:lifecycle-viewmodel-savedstate",
+      "version": "2.10.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.lifecycle:lifecycle-viewmodel-savedstate-android",
+      "version": "2.10.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.loader:loader",
+      "version": "1.0.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.profileinstaller:profileinstaller",
+      "version": "1.4.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.recyclerview:recyclerview",
+      "version": "1.2.1",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.resourceinspection:resourceinspection-annotation",
+      "version": "1.0.1",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.savedstate:savedstate",
+      "version": "1.4.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.savedstate:savedstate-android",
+      "version": "1.4.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.savedstate:savedstate-compose",
+      "version": "1.4.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.savedstate:savedstate-compose-android",
+      "version": "1.4.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.savedstate:savedstate-ktx",
+      "version": "1.4.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.startup:startup-runtime",
+      "version": "1.1.1",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.swiperefreshlayout:swiperefreshlayout",
+      "version": "1.1.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.tracing:tracing",
+      "version": "1.2.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.tracing:tracing-ktx",
+      "version": "1.2.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.transition:transition",
+      "version": "1.6.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.vectordrawable:vectordrawable",
+      "version": "1.1.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.vectordrawable:vectordrawable-animated",
+      "version": "1.1.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.versionedparcelable:versionedparcelable",
+      "version": "1.1.1",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.viewpager:viewpager",
+      "version": "1.0.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.viewpager2:viewpager2",
+      "version": "1.0.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.window:window",
+      "version": "1.5.1",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.window:window-core",
+      "version": "1.5.1",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "androidx.window:window-core-android",
+      "version": "1.5.1",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "anser",
+      "version": "1.4.10",
+      "license": "MIT"
+    },
+    {
+      "name": "ansi-escapes",
+      "version": "4.3.2",
+      "license": "MIT"
+    },
+    {
+      "name": "ansi-regex",
+      "version": "4.1.1",
+      "license": "MIT"
+    },
+    {
+      "name": "ansi-regex",
+      "version": "5.0.1",
+      "license": "MIT"
+    },
+    {
+      "name": "ansi-styles",
+      "version": "3.2.1",
+      "license": "MIT"
+    },
+    {
+      "name": "ansi-styles",
+      "version": "4.3.0",
+      "license": "MIT"
+    },
+    {
+      "name": "ansi-styles",
+      "version": "5.2.0",
+      "license": "MIT"
+    },
+    {
+      "name": "arg",
+      "version": "5.0.2",
+      "license": "MIT"
+    },
+    {
+      "name": "argparse",
+      "version": "2.0.1",
+      "license": "Python-2.0"
+    },
+    {
+      "name": "asap",
+      "version": "2.0.6",
+      "license": "MIT"
+    },
+    {
+      "name": "await-lock",
+      "version": "2.2.2",
+      "license": "MIT"
+    },
+    {
+      "name": "babel-plugin-polyfill-corejs2",
+      "version": "0.4.17",
+      "license": "MIT"
+    },
+    {
+      "name": "babel-plugin-polyfill-corejs3",
+      "version": "0.13.0",
+      "license": "MIT"
+    },
+    {
+      "name": "babel-plugin-polyfill-regenerator",
+      "version": "0.6.8",
+      "license": "MIT"
+    },
+    {
+      "name": "babel-plugin-react-compiler",
+      "version": "1.0.0",
+      "license": "MIT"
+    },
+    {
+      "name": "babel-plugin-react-native-web",
+      "version": "0.21.4",
+      "license": "MIT"
+    },
+    {
+      "name": "babel-plugin-syntax-hermes-parser",
+      "version": "0.36.1",
+      "license": "MIT"
+    },
+    {
+      "name": "babel-plugin-transform-flow-enums",
+      "version": "0.0.2",
+      "license": "MIT"
+    },
+    {
+      "name": "babel-preset-expo",
+      "version": "58.0.29",
+      "license": "MIT"
+    },
+    {
+      "name": "balanced-match",
+      "version": "4.0.4",
+      "license": "MIT"
+    },
+    {
+      "name": "base64-js",
+      "version": "1.5.1",
+      "license": "MIT"
+    },
+    {
+      "name": "baseline-browser-mapping",
+      "version": "2.11.11",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "big-integer",
+      "version": "1.6.52",
+      "license": "Unlicense"
+    },
+    {
+      "name": "bplist-creator",
+      "version": "0.1.0",
+      "license": "MIT"
+    },
+    {
+      "name": "bplist-parser",
+      "version": "0.3.1",
+      "license": "MIT"
+    },
+    {
+      "name": "bplist-parser",
+      "version": "0.3.2",
+      "license": "MIT"
+    },
+    {
+      "name": "brace-expansion",
+      "version": "5.1.4",
+      "license": "MIT"
+    },
+    {
+      "name": "browserslist",
+      "version": "4.28.7",
+      "license": "MIT"
+    },
+    {
+      "name": "bser",
+      "version": "2.1.1",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "buffer-from",
+      "version": "1.1.2",
+      "license": "MIT"
+    },
+    {
+      "name": "bytes",
+      "version": "3.1.2",
+      "license": "MIT"
+    },
+    {
+      "name": "camelcase",
+      "version": "6.3.0",
+      "license": "MIT"
+    },
+    {
+      "name": "caniuse-lite",
+      "version": "1.0.30001806",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "chalk",
+      "version": "2.4.2",
+      "license": "MIT"
+    },
+    {
+      "name": "chalk",
+      "version": "4.1.2",
+      "license": "MIT"
+    },
+    {
+      "name": "ci-info",
+      "version": "3.9.0",
+      "license": "MIT"
+    },
+    {
+      "name": "cli-cursor",
+      "version": "2.1.0",
+      "license": "MIT"
+    },
+    {
+      "name": "cli-spinners",
+      "version": "2.9.2",
+      "license": "MIT"
+    },
+    {
+      "name": "cliui",
+      "version": "8.0.1",
+      "license": "ISC"
+    },
+    {
+      "name": "clone",
+      "version": "1.0.4",
+      "license": "MIT"
+    },
+    {
+      "name": "color-convert",
+      "version": "1.9.3",
+      "license": "MIT"
+    },
+    {
+      "name": "color-convert",
+      "version": "2.0.1",
+      "license": "MIT"
+    },
+    {
+      "name": "color-name",
+      "version": "1.1.3",
+      "license": "MIT"
+    },
+    {
+      "name": "color-name",
+      "version": "1.1.4",
+      "license": "MIT"
+    },
+    {
+      "name": "com.facebook.fbjni:fbjni",
+      "version": "0.7.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "com.facebook.fresco:animated-base",
+      "version": "3.6.0",
+      "license": "MIT"
+    },
+    {
+      "name": "com.facebook.fresco:animated-drawable",
+      "version": "3.6.0",
+      "license": "MIT"
+    },
+    {
+      "name": "com.facebook.fresco:animated-gif",
+      "version": "3.6.0",
+      "license": "MIT"
+    },
+    {
+      "name": "com.facebook.fresco:drawee",
+      "version": "3.6.0",
+      "license": "MIT"
+    },
+    {
+      "name": "com.facebook.fresco:fbcore",
+      "version": "3.6.0",
+      "license": "MIT"
+    },
+    {
+      "name": "com.facebook.fresco:fresco",
+      "version": "3.6.0",
+      "license": "MIT"
+    },
+    {
+      "name": "com.facebook.fresco:imagepipeline",
+      "version": "3.6.0",
+      "license": "MIT"
+    },
+    {
+      "name": "com.facebook.fresco:imagepipeline-base",
+      "version": "3.6.0",
+      "license": "MIT"
+    },
+    {
+      "name": "com.facebook.fresco:imagepipeline-native",
+      "version": "3.6.0",
+      "license": "MIT"
+    },
+    {
+      "name": "com.facebook.fresco:imagepipeline-okhttp3",
+      "version": "3.6.0",
+      "license": "MIT"
+    },
+    {
+      "name": "com.facebook.fresco:memory-type-ashmem",
+      "version": "3.6.0",
+      "license": "MIT"
+    },
+    {
+      "name": "com.facebook.fresco:memory-type-java",
+      "version": "3.6.0",
+      "license": "MIT"
+    },
+    {
+      "name": "com.facebook.fresco:memory-type-native",
+      "version": "3.6.0",
+      "license": "MIT"
+    },
+    {
+      "name": "com.facebook.fresco:middleware",
+      "version": "3.6.0",
+      "license": "MIT"
+    },
+    {
+      "name": "com.facebook.fresco:nativeimagefilters",
+      "version": "3.6.0",
+      "license": "MIT"
+    },
+    {
+      "name": "com.facebook.fresco:nativeimagetranscoder",
+      "version": "3.6.0",
+      "license": "MIT"
+    },
+    {
+      "name": "com.facebook.fresco:soloader",
+      "version": "3.6.0",
+      "license": "MIT"
+    },
+    {
+      "name": "com.facebook.fresco:ui-common",
+      "version": "3.6.0",
+      "license": "MIT"
+    },
+    {
+      "name": "com.facebook.fresco:ui-core",
+      "version": "3.6.0",
+      "license": "MIT"
+    },
+    {
+      "name": "com.facebook.fresco:urimod",
+      "version": "3.6.0",
+      "license": "MIT"
+    },
+    {
+      "name": "com.facebook.fresco:vito-options",
+      "version": "3.6.0",
+      "license": "MIT"
+    },
+    {
+      "name": "com.facebook.fresco:vito-renderer",
+      "version": "3.6.0",
+      "license": "MIT"
+    },
+    {
+      "name": "com.facebook.fresco:vito-source",
+      "version": "3.6.0",
+      "license": "MIT"
+    },
+    {
+      "name": "com.facebook.fresco:webpsupport",
+      "version": "3.6.0",
+      "license": "MIT"
+    },
+    {
+      "name": "com.facebook.hermes:hermes-android",
+      "version": "250829098.0.16",
+      "license": "MIT"
+    },
+    {
+      "name": "com.facebook.infer.annotation:infer-annotation",
+      "version": "0.18.0",
+      "license": "MIT"
+    },
+    {
+      "name": "com.facebook.react:react-android",
+      "version": "0.86.2",
+      "license": "MIT"
+    },
+    {
+      "name": "com.facebook.soloader:annotation",
+      "version": "0.12.1",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "com.facebook.soloader:nativeloader",
+      "version": "0.12.1",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "com.facebook.soloader:soloader",
+      "version": "0.12.1",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "com.facebook.yoga:proguard-annotations",
+      "version": "1.19.0",
+      "license": "MIT"
+    },
+    {
+      "name": "com.google.android.material:material",
+      "version": "1.13.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "com.google.code.findbugs:jsr305",
+      "version": "3.0.2",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "com.google.code.gson:gson",
+      "version": "2.8.6",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "com.google.errorprone:error_prone_annotations",
+      "version": "2.15.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "com.google.guava:listenablefuture",
+      "version": "1.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "com.parse.bolts:bolts-tasks",
+      "version": "1.4.0",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "com.squareup.okhttp3:okhttp",
+      "version": "4.9.2",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "com.squareup.okhttp3:okhttp-urlconnection",
+      "version": "4.9.2",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "com.squareup.okio:okio",
+      "version": "3.16.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "com.squareup.okio:okio-jvm",
+      "version": "3.16.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "com.squareup.zstd:zstd-kmp",
+      "version": "0.4.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "com.squareup.zstd:zstd-kmp-android",
+      "version": "0.4.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "com.squareup.zstd:zstd-kmp-okio",
+      "version": "0.4.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "com.squareup.zstd:zstd-kmp-okio-android",
+      "version": "0.4.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "commander",
+      "version": "12.1.0",
+      "license": "MIT"
+    },
+    {
+      "name": "commander",
+      "version": "2.20.3",
+      "license": "MIT"
+    },
+    {
+      "name": "commander",
+      "version": "7.2.0",
+      "license": "MIT"
+    },
+    {
+      "name": "commons-codec:commons-codec",
+      "version": "1.10",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "commons-io:commons-io",
+      "version": "1.4",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "compressible",
+      "version": "2.0.18",
+      "license": "MIT"
+    },
+    {
+      "name": "compression",
+      "version": "1.8.2",
+      "license": "MIT"
+    },
+    {
+      "name": "connect",
+      "version": "3.7.0",
+      "license": "MIT"
+    },
+    {
+      "name": "convert-source-map",
+      "version": "2.0.0",
+      "license": "MIT"
+    },
+    {
+      "name": "core-js-compat",
+      "version": "3.49.0",
+      "license": "MIT"
+    },
+    {
+      "name": "cross-spawn",
+      "version": "7.1.2",
+      "license": "MIT"
+    },
+    {
+      "name": "csstype",
+      "version": "3.2.3",
+      "license": "MIT"
+    },
+    {
+      "name": "debug",
+      "version": "2.6.9",
+      "license": "MIT"
+    },
+    {
+      "name": "debug",
+      "version": "3.2.7",
+      "license": "MIT"
+    },
+    {
+      "name": "debug",
+      "version": "4.4.3",
+      "license": "MIT"
+    },
+    {
+      "name": "defaults",
+      "version": "1.0.4",
+      "license": "MIT"
+    },
+    {
+      "name": "define-lazy-prop",
+      "version": "2.0.0",
+      "license": "MIT"
+    },
+    {
+      "name": "depd",
+      "version": "2.0.0",
+      "license": "MIT"
+    },
+    {
+      "name": "destroy",
+      "version": "1.2.0",
+      "license": "MIT"
+    },
+    {
+      "name": "detect-libc",
+      "version": "2.1.2",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "dnssd-advertise",
+      "version": "1.1.6",
+      "license": "MIT"
+    },
+    {
+      "name": "ee-first",
+      "version": "1.1.1",
+      "license": "MIT"
+    },
+    {
+      "name": "electron-to-chromium",
+      "version": "1.5.399",
+      "license": "ISC"
+    },
+    {
+      "name": "emoji-regex",
+      "version": "8.0.0",
+      "license": "MIT"
+    },
+    {
+      "name": "encodeurl",
+      "version": "1.0.2",
+      "license": "MIT"
+    },
+    {
+      "name": "encodeurl",
+      "version": "2.0.0",
+      "license": "MIT"
+    },
+    {
+      "name": "error-stack-parser",
+      "version": "2.1.4",
+      "license": "MIT"
+    },
+    {
+      "name": "es-errors",
+      "version": "1.3.0",
+      "license": "MIT"
+    },
+    {
+      "name": "escalade",
+      "version": "3.2.0",
+      "license": "MIT"
+    },
+    {
+      "name": "escape-html",
+      "version": "1.0.3",
+      "license": "MIT"
+    },
+    {
+      "name": "escape-string-regexp",
+      "version": "1.0.5",
+      "license": "MIT"
+    },
+    {
+      "name": "etag",
+      "version": "1.8.1",
+      "license": "MIT"
+    },
+    {
+      "name": "expo",
+      "version": "58.1.2",
+      "license": "MIT"
+    },
+    {
+      "name": "expo-asset",
+      "version": "58.0.21",
+      "license": "MIT"
+    },
+    {
+      "name": "expo-build-properties",
+      "version": "58.0.12",
+      "license": "MIT"
+    },
+    {
+      "name": "expo-clipboard",
+      "version": "58.0.4",
+      "license": "MIT"
+    },
+    {
+      "name": "expo-constants",
+      "version": "58.0.16",
+      "license": "MIT"
+    },
+    {
+      "name": "expo-dev-client",
+      "version": "58.0.22",
+      "license": "MIT"
+    },
+    {
+      "name": "expo-dev-launcher",
+      "version": "58.1.0",
+      "license": "MIT"
+    },
+    {
+      "name": "expo-dev-menu",
+      "version": "58.0.13",
+      "license": "MIT"
+    },
+    {
+      "name": "expo-dev-menu-interface",
+      "version": "58.0.2",
+      "license": "MIT"
+    },
+    {
+      "name": "expo-file-system",
+      "version": "58.0.17",
+      "license": "MIT"
+    },
+    {
+      "name": "expo-font",
+      "version": "58.0.12",
+      "license": "MIT"
+    },
+    {
+      "name": "expo-json-utils",
+      "version": "58.0.1",
+      "license": "MIT"
+    },
+    {
+      "name": "expo-keep-awake",
+      "version": "58.0.4",
+      "license": "MIT"
+    },
+    {
+      "name": "expo-manifests",
+      "version": "58.0.1",
+      "license": "MIT"
+    },
+    {
+      "name": "expo-modules-autolinking",
+      "version": "58.1.0",
+      "license": "MIT"
+    },
+    {
+      "name": "expo-modules-cli",
+      "version": "0.5.0",
+      "license": "MIT"
+    },
+    {
+      "name": "expo-modules-core",
+      "version": "58.2.1",
+      "license": "MIT"
+    },
+    {
+      "name": "expo-modules-jsi",
+      "version": "58.0.24",
+      "license": "MIT"
+    },
+    {
+      "name": "expo-modules-macros",
+      "version": "0.33.0",
+      "license": "MIT"
+    },
+    {
+      "name": "expo-server",
+      "version": "58.1.1",
+      "license": "MIT"
+    },
+    {
+      "name": "expo-sqlite",
+      "version": "58.0.18",
+      "license": "MIT"
+    },
+    {
+      "name": "expo-status-bar",
+      "version": "58.0.6",
+      "license": "MIT"
+    },
+    {
+      "name": "expo-system-ui",
+      "version": "58.0.7",
+      "license": "MIT"
+    },
+    {
+      "name": "expo-updates-interface",
+      "version": "58.0.1",
+      "license": "MIT"
+    },
+    {
+      "name": "expo.modules.asset:expo.modules.asset",
+      "version": "57.0.8",
+      "license": "MIT"
+    },
+    {
+      "name": "expo.modules.ui:expo.modules.ui",
+      "version": "57.0.8",
+      "license": "MIT"
+    },
+    {
+      "name": "expo.modules.webview:expo.modules.webview",
+      "version": "57.0.1",
+      "license": "MIT"
+    },
+    {
+      "name": "exponential-backoff",
+      "version": "3.1.3",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "fb-dotslash",
+      "version": "0.5.8",
+      "license": "(MIT OR Apache-2.0)"
+    },
+    {
+      "name": "fb-watchman",
+      "version": "2.0.2",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "fdir",
+      "version": "6.5.0",
+      "license": "MIT"
+    },
+    {
+      "name": "fetch-nodeshim",
+      "version": "0.4.10",
+      "license": "MIT"
+    },
+    {
+      "name": "fetch-nodeshim",
+      "version": "0.4.11",
+      "license": "MIT"
+    },
+    {
+      "name": "finalhandler",
+      "version": "1.1.2",
+      "license": "MIT"
+    },
+    {
+      "name": "find-up",
+      "version": "8.0.0",
+      "license": "MIT"
+    },
+    {
+      "name": "flow-enums-runtime",
+      "version": "0.0.6",
+      "license": "MIT"
+    },
+    {
+      "name": "flow-estree",
+      "version": "0.327.0",
+      "license": "MIT"
+    },
+    {
+      "name": "flow-estree",
+      "version": "0.336.0",
+      "license": "MIT"
+    },
+    {
+      "name": "flow-estree",
+      "version": "0.340.0",
+      "license": "MIT"
+    },
+    {
+      "name": "flow-parser",
+      "version": "0.327.0",
+      "license": "MIT"
+    },
+    {
+      "name": "flow-parser",
+      "version": "0.336.0",
+      "license": "MIT"
+    },
+    {
+      "name": "flow-parser",
+      "version": "0.340.0",
+      "license": "MIT"
+    },
+    {
+      "name": "fresh",
+      "version": "0.5.2",
+      "license": "MIT"
+    },
+    {
+      "name": "function-bind",
+      "version": "1.1.2",
+      "license": "MIT"
+    },
+    {
+      "name": "gensync",
+      "version": "1.0.0-beta.2",
+      "license": "MIT"
+    },
+    {
+      "name": "get-caller-file",
+      "version": "2.0.5",
+      "license": "ISC"
+    },
+    {
+      "name": "graceful-fs",
+      "version": "4.2.11",
+      "license": "ISC"
+    },
+    {
+      "name": "has-flag",
+      "version": "3.0.0",
+      "license": "MIT"
+    },
+    {
+      "name": "has-flag",
+      "version": "4.0.0",
+      "license": "MIT"
+    },
+    {
+      "name": "hasown",
+      "version": "2.0.4",
+      "license": "MIT"
+    },
+    {
+      "name": "hermes-compiler",
+      "version": "260318099.0.5",
+      "license": "MIT"
+    },
+    {
+      "name": "hermes-estree",
+      "version": "0.36.1",
+      "license": "MIT"
+    },
+    {
+      "name": "hermes-parser",
+      "version": "0.36.1",
+      "license": "MIT"
+    },
+    {
+      "name": "host.exp.exponent:expo.modules.clipboard",
+      "version": "57.0.1",
+      "license": "MIT"
+    },
+    {
+      "name": "host.exp.exponent:expo.modules.filesystem",
+      "version": "57.0.1",
+      "license": "MIT"
+    },
+    {
+      "name": "host.exp.exponent:expo.modules.font",
+      "version": "57.0.1",
+      "license": "MIT"
+    },
+    {
+      "name": "host.exp.exponent:expo.modules.keepawake",
+      "version": "57.0.1",
+      "license": "MIT"
+    },
+    {
+      "name": "host.exp.exponent:expo.modules.sqlite",
+      "version": "57.0.1",
+      "license": "MIT"
+    },
+    {
+      "name": "host.exp.exponent:expo.modules.statusbar",
+      "version": "57.0.1",
+      "license": "MIT"
+    },
+    {
+      "name": "hosted-git-info",
+      "version": "7.0.2",
+      "license": "ISC"
+    },
+    {
+      "name": "http-errors",
+      "version": "2.0.1",
+      "license": "MIT"
+    },
+    {
+      "name": "https-proxy-agent",
+      "version": "7.0.6",
+      "license": "MIT"
+    },
+    {
+      "name": "ignore",
+      "version": "5.3.2",
+      "license": "MIT"
+    },
+    {
+      "name": "inherits",
+      "version": "2.0.4",
+      "license": "ISC"
+    },
+    {
+      "name": "invariant",
+      "version": "2.2.4",
+      "license": "MIT"
+    },
+    {
+      "name": "io.github.lukmccall.pika:pika-api",
+      "version": "0.3.2",
+      "license": "MIT"
+    },
+    {
+      "name": "is-core-module",
+      "version": "2.16.2",
+      "license": "MIT"
+    },
+    {
+      "name": "is-docker",
+      "version": "2.2.1",
+      "license": "MIT"
+    },
+    {
+      "name": "is-fullwidth-code-point",
+      "version": "3.0.0",
+      "license": "MIT"
+    },
+    {
+      "name": "is-wsl",
+      "version": "2.2.0",
+      "license": "MIT"
+    },
+    {
+      "name": "isexe",
+      "version": "2.0.0",
+      "license": "ISC"
+    },
+    {
+      "name": "javax.inject:javax.inject",
+      "version": "1",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "jest-get-type",
+      "version": "29.6.3",
+      "license": "MIT"
+    },
+    {
+      "name": "jest-util",
+      "version": "29.7.0",
+      "license": "MIT"
+    },
+    {
+      "name": "jest-validate",
+      "version": "29.7.0",
+      "license": "MIT"
+    },
+    {
+      "name": "jest-worker",
+      "version": "29.7.0",
+      "license": "MIT"
+    },
+    {
+      "name": "jimp-compact",
+      "version": "0.16.1",
+      "license": "MIT"
+    },
+    {
+      "name": "js-tokens",
+      "version": "4.0.0",
+      "license": "MIT"
+    },
+    {
+      "name": "js-yaml",
+      "version": "4.3.1",
+      "license": "MIT"
+    },
+    {
+      "name": "jsc-safe-url",
+      "version": "0.2.4",
+      "license": "0BSD"
+    },
+    {
+      "name": "jsesc",
+      "version": "3.1.0",
+      "license": "MIT"
+    },
+    {
+      "name": "json5",
+      "version": "2.2.3",
+      "license": "MIT"
+    },
+    {
+      "name": "kleur",
+      "version": "3.0.3",
+      "license": "MIT"
+    },
+    {
+      "name": "lan-network",
+      "version": "0.2.1",
+      "license": "MIT"
+    },
+    {
+      "name": "leven",
+      "version": "3.1.0",
+      "license": "MIT"
+    },
+    {
+      "name": "lightningcss",
+      "version": "1.33.0",
+      "license": "MPL-2.0"
+    },
+    {
+      "name": "locate-path",
+      "version": "8.0.0",
+      "license": "MIT"
+    },
+    {
+      "name": "lodash.debounce",
+      "version": "4.0.8",
+      "license": "MIT"
+    },
+    {
+      "name": "lodash.throttle",
+      "version": "4.1.1",
+      "license": "MIT"
+    },
+    {
+      "name": "log-symbols",
+      "version": "2.2.0",
+      "license": "MIT"
+    },
+    {
+      "name": "loose-envify",
+      "version": "1.4.0",
+      "license": "MIT"
+    },
+    {
+      "name": "lru-cache",
+      "version": "10.4.3",
+      "license": "ISC"
+    },
+    {
+      "name": "lru-cache",
+      "version": "5.1.1",
+      "license": "ISC"
+    },
+    {
+      "name": "memoize-one",
+      "version": "5.2.1",
+      "license": "MIT"
+    },
+    {
+      "name": "merge-stream",
+      "version": "2.0.0",
+      "license": "MIT"
+    },
+    {
+      "name": "metro",
+      "version": "0.87.3",
+      "license": "MIT"
+    },
+    {
+      "name": "metro",
+      "version": "0.88.1",
+      "license": "MIT"
+    },
+    {
+      "name": "metro-babel-transformer",
+      "version": "0.87.3",
+      "license": "MIT"
+    },
+    {
+      "name": "metro-babel-transformer",
+      "version": "0.88.1",
+      "license": "MIT"
+    },
+    {
+      "name": "metro-cache",
+      "version": "0.87.3",
+      "license": "MIT"
+    },
+    {
+      "name": "metro-cache",
+      "version": "0.88.1",
+      "license": "MIT"
+    },
+    {
+      "name": "metro-cache-key",
+      "version": "0.87.3",
+      "license": "MIT"
+    },
+    {
+      "name": "metro-cache-key",
+      "version": "0.88.1",
+      "license": "MIT"
+    },
+    {
+      "name": "metro-config",
+      "version": "0.87.3",
+      "license": "MIT"
+    },
+    {
+      "name": "metro-config",
+      "version": "0.88.1",
+      "license": "MIT"
+    },
+    {
+      "name": "metro-core",
+      "version": "0.87.3",
+      "license": "MIT"
+    },
+    {
+      "name": "metro-core",
+      "version": "0.88.1",
+      "license": "MIT"
+    },
+    {
+      "name": "metro-file-map",
+      "version": "0.87.3",
+      "license": "MIT"
+    },
+    {
+      "name": "metro-file-map",
+      "version": "0.88.1",
+      "license": "MIT"
+    },
+    {
+      "name": "metro-minify-terser",
+      "version": "0.87.3",
+      "license": "MIT"
+    },
+    {
+      "name": "metro-minify-terser",
+      "version": "0.88.1",
+      "license": "MIT"
+    },
+    {
+      "name": "metro-resolver",
+      "version": "0.87.3",
+      "license": "MIT"
+    },
+    {
+      "name": "metro-resolver",
+      "version": "0.88.1",
+      "license": "MIT"
+    },
+    {
+      "name": "metro-runtime",
+      "version": "0.87.3",
+      "license": "MIT"
+    },
+    {
+      "name": "metro-runtime",
+      "version": "0.88.1",
+      "license": "MIT"
+    },
+    {
+      "name": "metro-source-map",
+      "version": "0.87.3",
+      "license": "MIT"
+    },
+    {
+      "name": "metro-source-map",
+      "version": "0.88.1",
+      "license": "MIT"
+    },
+    {
+      "name": "metro-symbolicate",
+      "version": "0.87.3",
+      "license": "MIT"
+    },
+    {
+      "name": "metro-symbolicate",
+      "version": "0.88.1",
+      "license": "MIT"
+    },
+    {
+      "name": "metro-transform-plugins",
+      "version": "0.87.3",
+      "license": "MIT"
+    },
+    {
+      "name": "metro-transform-plugins",
+      "version": "0.88.1",
+      "license": "MIT"
+    },
+    {
+      "name": "metro-transform-worker",
+      "version": "0.87.3",
+      "license": "MIT"
+    },
+    {
+      "name": "metro-transform-worker",
+      "version": "0.88.1",
+      "license": "MIT"
+    },
+    {
+      "name": "mime",
+      "version": "1.6.0",
+      "license": "MIT"
+    },
+    {
+      "name": "mime-db",
+      "version": "1.52.0",
+      "license": "MIT"
+    },
+    {
+      "name": "mime-db",
+      "version": "1.54.0",
+      "license": "MIT"
+    },
+    {
+      "name": "mime-types",
+      "version": "2.1.35",
+      "license": "MIT"
+    },
+    {
+      "name": "mime-types",
+      "version": "3.0.2",
+      "license": "MIT"
+    },
+    {
+      "name": "mimic-fn",
+      "version": "1.2.0",
+      "license": "MIT"
+    },
+    {
+      "name": "minimatch",
+      "version": "10.2.6",
+      "license": "BlueOak-1.0.0"
+    },
+    {
+      "name": "ms",
+      "version": "2.0.0",
+      "license": "MIT"
+    },
+    {
+      "name": "ms",
+      "version": "2.1.3",
+      "license": "MIT"
+    },
+    {
+      "name": "multitars",
+      "version": "1.0.3",
+      "license": "MIT"
+    },
+    {
+      "name": "nanoid",
+      "version": "3.3.16",
+      "license": "MIT"
+    },
+    {
+      "name": "negotiator",
+      "version": "0.6.3",
+      "license": "MIT"
+    },
+    {
+      "name": "negotiator",
+      "version": "0.6.4",
+      "license": "MIT"
+    },
+    {
+      "name": "negotiator",
+      "version": "1.0.0",
+      "license": "MIT"
+    },
+    {
+      "name": "node-forge",
+      "version": "1.4.4",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "node-int64",
+      "version": "0.4.0",
+      "license": "MIT"
+    },
+    {
+      "name": "node-releases",
+      "version": "2.0.51",
+      "license": "MIT"
+    },
+    {
+      "name": "noxcturnal",
+      "version": "0.2.2",
+      "license": "MIT"
+    },
+    {
+      "name": "npm-package-arg",
+      "version": "11.0.3",
+      "license": "ISC"
+    },
+    {
+      "name": "nullthrows",
+      "version": "1.1.1",
+      "license": "MIT"
+    },
+    {
+      "name": "ob1",
+      "version": "0.87.3",
+      "license": "MIT"
+    },
+    {
+      "name": "ob1",
+      "version": "0.88.1",
+      "license": "MIT"
+    },
+    {
+      "name": "on-finished",
+      "version": "2.3.0",
+      "license": "MIT"
+    },
+    {
+      "name": "on-finished",
+      "version": "2.4.1",
+      "license": "MIT"
+    },
+    {
+      "name": "on-headers",
+      "version": "1.1.0",
+      "license": "MIT"
+    },
+    {
+      "name": "onetime",
+      "version": "2.0.1",
+      "license": "MIT"
+    },
+    {
+      "name": "open",
+      "version": "8.4.2",
+      "license": "MIT"
+    },
+    {
+      "name": "ora",
+      "version": "3.4.0",
+      "license": "MIT"
+    },
+    {
+      "name": "org.brotli:dec",
+      "version": "0.1.2",
+      "license": "MIT"
+    },
+    {
+      "name": "org.jetbrains:annotations",
+      "version": "23.0.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "org.jetbrains.kotlin:kotlin-annotations-jvm",
+      "version": "1.3.72",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "org.jetbrains.kotlin:kotlin-bom",
+      "version": "1.8.22",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "org.jetbrains.kotlin:kotlin-reflect",
+      "version": "2.1.20",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "org.jetbrains.kotlin:kotlin-stdlib",
+      "version": "2.2.20",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "org.jetbrains.kotlin:kotlin-stdlib-jdk7",
+      "version": "2.1.20",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "org.jetbrains.kotlin:kotlin-stdlib-jdk8",
+      "version": "1.8.22",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "org.jetbrains.kotlinx:kotlinx-coroutines-android",
+      "version": "1.10.2",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "org.jetbrains.kotlinx:kotlinx-coroutines-bom",
+      "version": "1.10.2",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "org.jetbrains.kotlinx:kotlinx-coroutines-core",
+      "version": "1.10.2",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm",
+      "version": "1.10.2",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "org.jetbrains.kotlinx:kotlinx-serialization-bom",
+      "version": "1.7.3",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "org.jetbrains.kotlinx:kotlinx-serialization-core",
+      "version": "1.7.3",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "org.jetbrains.kotlinx:kotlinx-serialization-core-jvm",
+      "version": "1.7.3",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "org.jspecify:jspecify",
+      "version": "1.0.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "p-limit",
+      "version": "4.0.0",
+      "license": "MIT"
+    },
+    {
+      "name": "p-locate",
+      "version": "6.0.0",
+      "license": "MIT"
+    },
+    {
+      "name": "parse-png",
+      "version": "2.1.0",
+      "license": "MIT"
+    },
+    {
+      "name": "parseurl",
+      "version": "1.3.3",
+      "license": "MIT"
+    },
+    {
+      "name": "path-key",
+      "version": "3.1.1",
+      "license": "MIT"
+    },
+    {
+      "name": "path-parse",
+      "version": "1.0.7",
+      "license": "MIT"
+    },
+    {
+      "name": "picocolors",
+      "version": "1.1.1",
+      "license": "ISC"
+    },
+    {
+      "name": "picomatch",
+      "version": "2.3.2",
+      "license": "MIT"
+    },
+    {
+      "name": "picomatch",
+      "version": "4.0.5",
+      "license": "MIT"
+    },
+    {
+      "name": "picomatch",
+      "version": "4.0.7",
+      "license": "MIT"
+    },
+    {
+      "name": "plist",
+      "version": "3.1.1",
+      "license": "MIT"
+    },
+    {
+      "name": "pngjs",
+      "version": "3.4.0",
+      "license": "MIT"
+    },
+    {
+      "name": "postcss",
+      "version": "8.5.25",
+      "license": "MIT"
+    },
+    {
+      "name": "pretty-format",
+      "version": "29.7.0",
+      "license": "MIT"
+    },
+    {
+      "name": "proc-log",
+      "version": "4.2.0",
+      "license": "ISC"
+    },
+    {
+      "name": "progress",
+      "version": "2.0.3",
+      "license": "MIT"
+    },
+    {
+      "name": "promise",
+      "version": "8.3.0",
+      "license": "MIT"
+    },
+    {
+      "name": "prompts",
+      "version": "2.4.2",
+      "license": "MIT"
+    },
+    {
+      "name": "quickjs-emscripten-core",
+      "version": "0.32.0",
+      "license": "MIT"
+    },
+    {
+      "name": "range-parser",
+      "version": "1.2.1",
+      "license": "MIT"
+    },
+    {
+      "name": "react",
+      "version": "19.3.0",
+      "license": "MIT"
+    },
+    {
+      "name": "react-devtools-core",
+      "version": "6.1.5",
+      "license": "MIT"
+    },
+    {
+      "name": "react-is",
+      "version": "18.3.1",
+      "license": "MIT"
+    },
+    {
+      "name": "react-native",
+      "version": "0.88.2",
+      "license": "MIT"
+    },
+    {
+      "name": "react-native-safe-area-context",
+      "version": "5.11.1",
+      "license": "MIT"
+    },
+    {
+      "name": "react-refresh",
+      "version": "0.14.2",
+      "license": "MIT"
+    },
+    {
+      "name": "regenerate",
+      "version": "1.4.2",
+      "license": "MIT"
+    },
+    {
+      "name": "regenerate-unicode-properties",
+      "version": "10.2.2",
+      "license": "MIT"
+    },
+    {
+      "name": "regenerator-runtime",
+      "version": "0.13.11",
+      "license": "MIT"
+    },
+    {
+      "name": "regexpu-core",
+      "version": "6.4.0",
+      "license": "MIT"
+    },
+    {
+      "name": "regjsgen",
+      "version": "0.8.0",
+      "license": "MIT"
+    },
+    {
+      "name": "regjsparser",
+      "version": "0.13.2",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "name": "require-directory",
+      "version": "2.1.1",
+      "license": "MIT"
+    },
+    {
+      "name": "resolve",
+      "version": "1.22.12",
+      "license": "MIT"
+    },
+    {
+      "name": "resolve-from",
+      "version": "5.0.0",
+      "license": "MIT"
+    },
+    {
+      "name": "resolve-workspace-root",
+      "version": "2.0.1",
+      "license": "MIT"
+    },
+    {
+      "name": "restore-cursor",
+      "version": "2.0.0",
+      "license": "MIT"
+    },
+    {
+      "name": "safe-buffer",
+      "version": "5.2.1",
+      "license": "MIT"
+    },
+    {
+      "name": "sandbox-cli-detector",
+      "version": "0.2.0",
+      "license": "MIT"
+    },
+    {
+      "name": "sax",
+      "version": "1.6.1",
+      "license": "BlueOak-1.0.0"
+    },
+    {
+      "name": "scheduler",
+      "version": "0.28.0",
+      "license": "MIT"
+    },
+    {
+      "name": "semver",
+      "version": "6.3.1",
+      "license": "ISC"
+    },
+    {
+      "name": "semver",
+      "version": "7.8.5",
+      "license": "ISC"
+    },
+    {
+      "name": "send",
+      "version": "0.19.2",
+      "license": "MIT"
+    },
+    {
+      "name": "serialize-error",
+      "version": "2.1.0",
+      "license": "MIT"
+    },
+    {
+      "name": "serve-static",
+      "version": "1.16.3",
+      "license": "MIT"
+    },
+    {
+      "name": "setprototypeof",
+      "version": "1.2.0",
+      "license": "ISC"
+    },
+    {
+      "name": "sf-symbols-typescript",
+      "version": "2.2.0",
+      "license": "MIT"
+    },
+    {
+      "name": "shebang-command",
+      "version": "2.0.0",
+      "license": "MIT"
+    },
+    {
+      "name": "shebang-regex",
+      "version": "3.0.0",
+      "license": "MIT"
+    },
+    {
+      "name": "shell-quote",
+      "version": "1.12.0",
+      "license": "MIT"
+    },
+    {
+      "name": "signal-exit",
+      "version": "3.0.7",
+      "license": "ISC"
+    },
+    {
+      "name": "simple-plist",
+      "version": "1.3.1",
+      "license": "MIT"
+    },
+    {
+      "name": "sisteransi",
+      "version": "1.0.5",
+      "license": "MIT"
+    },
+    {
+      "name": "slugify",
+      "version": "1.6.9",
+      "license": "MIT"
+    },
+    {
+      "name": "source-map",
+      "version": "0.5.7",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "source-map",
+      "version": "0.6.1",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "source-map-js",
+      "version": "1.3.0",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "source-map-support",
+      "version": "0.5.21",
+      "license": "MIT"
+    },
+    {
+      "name": "stackframe",
+      "version": "1.3.4",
+      "license": "MIT"
+    },
+    {
+      "name": "stacktrace-parser",
+      "version": "0.1.11",
+      "license": "MIT"
+    },
+    {
+      "name": "statuses",
+      "version": "1.5.0",
+      "license": "MIT"
+    },
+    {
+      "name": "statuses",
+      "version": "2.0.2",
+      "license": "MIT"
+    },
+    {
+      "name": "stream-buffers",
+      "version": "2.2.0",
+      "license": "Unlicense"
+    },
+    {
+      "name": "string-width",
+      "version": "4.2.3",
+      "license": "MIT"
+    },
+    {
+      "name": "strip-ansi",
+      "version": "5.2.0",
+      "license": "MIT"
+    },
+    {
+      "name": "strip-ansi",
+      "version": "6.0.1",
+      "license": "MIT"
+    },
+    {
+      "name": "structured-headers",
+      "version": "0.4.1",
+      "license": "MIT"
+    },
+    {
+      "name": "supports-color",
+      "version": "5.5.0",
+      "license": "MIT"
+    },
+    {
+      "name": "supports-color",
+      "version": "7.2.0",
+      "license": "MIT"
+    },
+    {
+      "name": "supports-color",
+      "version": "8.1.1",
+      "license": "MIT"
+    },
+    {
+      "name": "supports-hyperlinks",
+      "version": "2.3.0",
+      "license": "MIT"
+    },
+    {
+      "name": "supports-preserve-symlinks-flag",
+      "version": "1.0.0",
+      "license": "MIT"
+    },
+    {
+      "name": "terminal-link",
+      "version": "2.1.1",
+      "license": "MIT"
+    },
+    {
+      "name": "terser",
+      "version": "5.51.4",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "name": "throat",
+      "version": "5.0.0",
+      "license": "MIT"
+    },
+    {
+      "name": "tinyglobby",
+      "version": "0.2.17",
+      "license": "MIT"
+    },
+    {
+      "name": "toidentifier",
+      "version": "1.0.1",
+      "license": "MIT"
+    },
+    {
+      "name": "toqr",
+      "version": "0.1.1",
+      "license": "MIT"
+    },
+    {
+      "name": "type-fest",
+      "version": "0.21.3",
+      "license": "(MIT OR CC0-1.0)"
+    },
+    {
+      "name": "type-fest",
+      "version": "0.7.1",
+      "license": "(MIT OR CC0-1.0)"
+    },
+    {
+      "name": "typescript",
+      "version": "6.0.3",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "typescript",
+      "version": "7.0.2",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "undici-types",
+      "version": "8.9.0",
+      "license": "MIT"
+    },
+    {
+      "name": "unicode-canonical-property-names-ecmascript",
+      "version": "2.0.1",
+      "license": "MIT"
+    },
+    {
+      "name": "unicode-match-property-ecmascript",
+      "version": "2.0.0",
+      "license": "MIT"
+    },
+    {
+      "name": "unicode-match-property-value-ecmascript",
+      "version": "2.2.1",
+      "license": "MIT"
+    },
+    {
+      "name": "unicode-property-aliases-ecmascript",
+      "version": "2.2.0",
+      "license": "MIT"
+    },
+    {
+      "name": "unicorn-magic",
+      "version": "0.3.0",
+      "license": "MIT"
+    },
+    {
+      "name": "unpipe",
+      "version": "1.0.0",
+      "license": "MIT"
+    },
+    {
+      "name": "update-browserslist-db",
+      "version": "1.2.3",
+      "license": "MIT"
+    },
+    {
+      "name": "utils-merge",
+      "version": "1.0.1",
+      "license": "MIT"
+    },
+    {
+      "name": "validate-npm-package-name",
+      "version": "5.0.1",
+      "license": "ISC"
+    },
+    {
+      "name": "vary",
+      "version": "1.1.2",
+      "license": "MIT"
+    },
+    {
+      "name": "vlq",
+      "version": "1.0.1",
+      "license": "MIT"
+    },
+    {
+      "name": "wcwidth",
+      "version": "1.0.1",
+      "license": "MIT"
+    },
+    {
+      "name": "whatwg-fetch",
+      "version": "3.6.20",
+      "license": "MIT"
+    },
+    {
+      "name": "whatwg-url-minimum",
+      "version": "0.2.0",
+      "license": "MIT"
+    },
+    {
+      "name": "which",
+      "version": "2.0.2",
+      "license": "ISC"
+    },
+    {
+      "name": "wrap-ansi",
+      "version": "7.0.0",
+      "license": "MIT"
+    },
+    {
+      "name": "ws",
+      "version": "7.5.13",
+      "license": "MIT"
+    },
+    {
+      "name": "ws",
+      "version": "8.21.1",
+      "license": "MIT"
+    },
+    {
+      "name": "xcode",
+      "version": "4.0.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "xml2js",
+      "version": "0.6.0",
+      "license": "MIT"
+    },
+    {
+      "name": "xmlbuilder",
+      "version": "11.0.1",
+      "license": "MIT"
+    },
+    {
+      "name": "xmlbuilder",
+      "version": "15.1.1",
+      "license": "MIT"
+    },
+    {
+      "name": "y18n",
+      "version": "5.0.8",
+      "license": "ISC"
+    },
+    {
+      "name": "yallist",
+      "version": "3.1.1",
+      "license": "ISC"
+    },
+    {
+      "name": "yargs",
+      "version": "17.7.3",
+      "license": "MIT"
+    },
+    {
+      "name": "yargs-parser",
+      "version": "21.1.1",
+      "license": "ISC"
+    },
+    {
+      "name": "yocto-queue",
+      "version": "1.2.2",
+      "license": "MIT"
+    }
+  ]
 }

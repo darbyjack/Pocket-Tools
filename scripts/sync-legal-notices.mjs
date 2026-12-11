@@ -7,6 +7,7 @@ const repositoryRoot = dirname(dirname(fileURLToPath(import.meta.url)));
 const licensePath = join(repositoryRoot, "LICENSE");
 const noticesPath = join(repositoryRoot, "THIRD_PARTY_NOTICES.md");
 const outputPath = join(repositoryRoot, "apps", "mobile", "src", "generated", "legal-notices.json");
+const sbomPath = join(repositoryRoot, "licenses", "pocket-tools.spdx.json");
 const legacyOutputPath = join(
   repositoryRoot,
   "apps",
@@ -21,10 +22,12 @@ const [license, notices] = await Promise.all([
   readFile(licensePath, "utf8"),
   readFile(noticesPath, "utf8"),
 ]);
+const sbom = JSON.parse(await readFile(sbomPath, "utf8"));
 const output = `${JSON.stringify(
   {
     projectLicenseText: normalizeLineEndings(license),
     thirdPartyNoticesText: normalizeLineEndings(notices),
+    dependencyPackages: createPackageSummaries(sbom.packages),
   },
   null,
   2,
@@ -60,4 +63,40 @@ switch (command) {
 
 function normalizeLineEndings(value) {
   return value.replaceAll("\r\n", "\n").replaceAll("\r", "\n");
+}
+
+function createPackageSummaries(packages) {
+  if (!Array.isArray(packages))
+    throw new Error("LEGAL_NOTICES_SBOM_INVALID: packages are missing.");
+  return packages
+    .filter((entry) => isRecord(entry) && entry.name !== "Pocket Tools")
+    .map((entry) => {
+      if (
+        typeof entry.name !== "string" ||
+        typeof entry.versionInfo !== "string" ||
+        typeof entry.licenseDeclared !== "string" ||
+        typeof entry.licenseConcluded !== "string"
+      ) {
+        throw new Error("LEGAL_NOTICES_SBOM_INVALID: a package summary is incomplete.");
+      }
+      return {
+        name: entry.name,
+        version: entry.versionInfo,
+        license:
+          entry.licenseDeclared === entry.licenseConcluded
+            ? entry.licenseConcluded
+            : `${entry.licenseConcluded} (declared ${entry.licenseDeclared})`,
+        ...(typeof entry.copyrightText === "string" && entry.copyrightText !== "NOASSERTION"
+          ? { copyright: entry.copyrightText }
+          : {}),
+      };
+    })
+    .sort(
+      (first, second) =>
+        first.name.localeCompare(second.name) || first.version.localeCompare(second.version),
+    );
+}
+
+function isRecord(value) {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
 }

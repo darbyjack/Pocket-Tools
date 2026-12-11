@@ -14,7 +14,7 @@ export default defineMiniApp({
     name: "Tip Splitter",
     description: "Calculate a tip and split the total across a party.",
     icon: "calculator",
-    sdkVersion: "1.0",
+    sdkVersion: "1.2",
   },
 
   settings: {
@@ -54,8 +54,12 @@ export default defineMiniApp({
             title: "Inputs",
             children: [
               ui.numberInput({ setting: "billAmount" }),
-              ui.numberInput({ setting: "tipPercent" }),
-              ui.numberInput({ setting: "partySize" }),
+              ui.row({
+                children: [
+                  ui.numberInput({ setting: "tipPercent", step: 1 }),
+                  ui.numberInput({ setting: "partySize", step: 1 }),
+                ],
+              }),
             ],
           }),
           ui.section({
@@ -72,6 +76,7 @@ export default defineMiniApp({
                     label: "Per person",
                     value: perPerson,
                     format: "money",
+                    emphasis: "prominent",
                   }),
                 ],
               }),
@@ -90,8 +95,17 @@ export default defineMiniApp({
               }),
             ],
           }),
+          ui.button({ label: "Reset inputs", action: "resetInputs", tone: "secondary" }),
         ],
       });
+    },
+  },
+
+  actions: {
+    resetInputs(context) {
+      context.settings.set("billAmount", 80);
+      context.settings.set("tipPercent", 20);
+      context.settings.set("partySize", 2);
     },
   },
 });

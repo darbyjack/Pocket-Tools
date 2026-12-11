@@ -62,9 +62,9 @@ test("creates the production schema from a fresh schema-zero database", async ()
   const version = await migrateDatabase(database.asDatabase());
 
   assert.equal(version, CURRENT_DATABASE_SCHEMA_VERSION);
-  assert.equal(database.userVersion, 1);
-  assert.equal(database.transactionCount, 1);
-  assert.equal(await readDatabaseSchemaVersion(database.asDatabase()), 1);
+  assert.equal(database.userVersion, 2);
+  assert.equal(database.transactionCount, 2);
+  assert.equal(await readDatabaseSchemaVersion(database.asDatabase()), 2);
   const emittedSql = database.committedSql.join("\n");
   for (const table of [
     "settings",
@@ -76,7 +76,8 @@ test("creates the production schema from a fresh schema-zero database", async ()
   ]) {
     assert.match(emittedSql, new RegExp(`CREATE TABLE IF NOT EXISTS ${table}`));
   }
-  assert.match(emittedSql, /PRAGMA user_version = 1/);
+  assert.match(emittedSql, /is_pinned INTEGER NOT NULL DEFAULT 0 CHECK \(is_pinned IN \(0, 1\)\)/);
+  assert.match(emittedSql, /PRAGMA user_version = 2/);
 });
 
 test("loads and upgrades the representative schema-zero development fixture", async () => {
@@ -93,8 +94,8 @@ test("loads and upgrades the representative schema-zero development fixture", as
 
   await migrateDatabase(database.asDatabase());
 
-  assert.equal(database.userVersion, 1);
-  assert.equal(database.transactionCount, 2);
+  assert.equal(database.userVersion, 2);
+  assert.equal(database.transactionCount, 3);
 });
 
 test("current-schema startup is idempotent and performs no writes", async () => {
@@ -135,7 +136,7 @@ test("requires the exact current schema before normal database access", async ()
     /DATABASE_SCHEMA_NOT_READY/,
   );
   await assert.rejects(
-    assertCurrentDatabaseSchema(new FakeDatabase(2).asDatabase()),
+    assertCurrentDatabaseSchema(new FakeDatabase(3).asDatabase()),
     /DATABASE_SCHEMA_NEWER/,
   );
 });
@@ -145,4 +146,15 @@ test("schema-one SQL stays the complete first production baseline", () => {
   assert.match(DATABASE_SCHEMA_V1_SQL, /notification_registry_reconcile/);
   assert.match(DATABASE_SCHEMA_V1_SQL, /last_known_good_source TEXT NOT NULL/);
   assert.match(DATABASE_SCHEMA_V1_SQL, /request_json TEXT/);
+});
+
+test("schema-one installs retain data while receiving the default unpinned value", async () => {
+  const database = new FakeDatabase(1);
+  await migrateDatabase(database.asDatabase());
+  assert.equal(database.userVersion, 2);
+  assert.equal(database.transactionCount, 1);
+  assert.match(
+    database.committedSql.join("\n"),
+    /ALTER TABLE installed_mini_apps ADD COLUMN is_pinned INTEGER NOT NULL DEFAULT 0/,
+  );
 });

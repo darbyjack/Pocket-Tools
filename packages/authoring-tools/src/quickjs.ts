@@ -36,6 +36,15 @@ export interface InspectionRequest {
   readonly timers: Readonly<Record<string, never>>;
 }
 
+interface RenderRequest {
+  readonly mode: "render";
+  readonly now: string;
+  readonly screen: string;
+  readonly settings: Readonly<Record<string, unknown>>;
+  readonly records: Readonly<Record<string, readonly Record<string, unknown>[]>>;
+  readonly timers: Readonly<Record<string, unknown>>;
+}
+
 interface GuestResult {
   readonly ok: boolean;
   readonly value?: unknown;
@@ -65,9 +74,25 @@ export async function executeInspection(source: string): Promise<unknown> {
   return executeEmbeddedRuntime(source, request);
 }
 
+export async function executeMiniAppRender(
+  source: string,
+  settings: Readonly<Record<string, unknown>> = {},
+  records: Readonly<Record<string, readonly Record<string, unknown>[]>> = {},
+  timers: Readonly<Record<string, unknown>> = {},
+): Promise<unknown> {
+  return executeEmbeddedRuntime(source, {
+    mode: "render",
+    now: new Date(0).toISOString(),
+    screen: "home",
+    settings,
+    records,
+    timers,
+  });
+}
+
 async function executeEmbeddedRuntime(
   source: string,
-  request: InspectionRequest,
+  request: InspectionRequest | RenderRequest,
 ): Promise<unknown> {
   const initialization = await Promise.all([readEmbeddedRuntimeSources(), quickJsModule]).catch(
     (caught: unknown) => {

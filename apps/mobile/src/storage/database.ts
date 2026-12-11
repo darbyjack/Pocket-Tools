@@ -41,6 +41,7 @@ interface InstalledMiniAppRow {
   readonly last_known_good_source: string;
   readonly installed_at: string;
   readonly updated_at: string;
+  readonly is_pinned: number;
 }
 
 export interface InstalledMiniApp {
@@ -52,6 +53,7 @@ export interface InstalledMiniApp {
   readonly lastKnownGoodSource: string;
   readonly installedAt: string;
   readonly updatedAt: string;
+  readonly isPinned: boolean;
 }
 
 export interface BundledMiniAppSeed {
@@ -113,7 +115,7 @@ export async function listInstalledMiniApps(): Promise<readonly InstalledMiniApp
   const database = await getDatabase();
   const rows = await database.getAllAsync<InstalledMiniAppRow>(
     `SELECT app_id, name, description, icon, active_source,
-            last_known_good_source, installed_at, updated_at
+            last_known_good_source, installed_at, updated_at, is_pinned
      FROM installed_mini_apps
      ORDER BY name COLLATE NOCASE ASC, installed_at ASC`,
   );
@@ -124,12 +126,26 @@ export async function getInstalledMiniApp(appId: string): Promise<InstalledMiniA
   const database = await getDatabase();
   const row = await database.getFirstAsync<InstalledMiniAppRow>(
     `SELECT app_id, name, description, icon, active_source,
-            last_known_good_source, installed_at, updated_at
+            last_known_good_source, installed_at, updated_at, is_pinned
      FROM installed_mini_apps
      WHERE app_id = ?`,
     appId,
   );
   return row === null ? null : mapInstalledMiniApp(row);
+}
+
+export async function setMiniAppPinned(appId: string, isPinned: boolean): Promise<void> {
+  const database = await getDatabase();
+  const result = await runSerializedWrite(() =>
+    database.runAsync(
+      "UPDATE installed_mini_apps SET is_pinned = ? WHERE app_id = ?",
+      isPinned ? 1 : 0,
+      appId,
+    ),
+  );
+  if (result.changes !== 1) {
+    throw new Error(`MINI_APP_NOT_FOUND: ${appId} is not installed.`);
+  }
 }
 
 export async function installMiniApp(
@@ -620,6 +636,7 @@ function mapInstalledMiniApp(row: InstalledMiniAppRow): InstalledMiniApp {
     lastKnownGoodSource: row.last_known_good_source,
     installedAt: row.installed_at,
     updatedAt: row.updated_at,
+    isPinned: row.is_pinned === 1,
   };
 }
 

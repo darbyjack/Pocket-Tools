@@ -191,7 +191,7 @@ Pocket Tools does not modify Lightning CSS. When a Lightning CSS executable pack
 
 ## node-forge
 
-The locked JavaScript dependency graph includes `node-forge` version `1.4.0`. Upstream offers the package under either BSD-3-Clause or GPL-2.0 and permits recipients to choose either license without notification. Pocket Tools selects the BSD-3-Clause option.
+The locked JavaScript dependency graph includes `node-forge` version `1.4.4`. Upstream offers the package under either BSD-3-Clause or GPL-2.0 and permits recipients to choose either license without notification. Pocket Tools selects the BSD-3-Clause option.
 
 New BSD License (3-clause)
 Copyright (c) 2010, Digital Bazaar, Inc.
@@ -216,7 +216,7 @@ NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE,
 EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 Source and upstream dual-license statement:
-https://github.com/digitalbazaar/forge/tree/v1.4.0
+https://github.com/digitalbazaar/forge/tree/v1.4.4
 
 ## Bolts Tasks
 

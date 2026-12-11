@@ -80,13 +80,13 @@ test("fails closed on forbidden, unknown, and review-required licenses", () => {
 test("uses the reviewed BSD option for a dual-licensed npm package", () => {
   const inventory = normalizePnpmLicenseReport(
     {
-      "(BSD-3-Clause OR GPL-2.0)": [{ name: "node-forge", versions: ["1.4.0"] }],
+      "(BSD-3-Clause OR GPL-2.0)": [{ name: "node-forge", versions: ["1.4.4"] }],
     },
     policy,
     {
       schemaVersion: 1,
       packages: {
-        "npm:node-forge@1.4.0": {
+        "npm:node-forge@1.4.4": {
           declaredLicense: "BSD-3-Clause",
           concludedLicense: "BSD-3-Clause",
           reason: "Reviewed upstream dual-license grant and selected BSD-3-Clause.",
