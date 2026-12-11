@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { decideKeyboardResultsPlacement } from "./keyboard-results-visibility.ts";
+import {
+  decideKeyboardResultsPlacement,
+  isInlineRangeVisible,
+} from "./keyboard-results-visibility.ts";
 
 test("renders no results when the keyboard is closed, even with results and docking enabled", () => {
   assert.deepEqual(
@@ -119,5 +122,113 @@ test("falls back to the default docked strip height when the window height is un
       windowHeightDp: 0,
     }),
     { placement: "docked", maxHeightDp: 180 },
+  );
+});
+
+test("renders nothing when inline results are already inside the viewport", () => {
+  assert.deepEqual(
+    decideKeyboardResultsPlacement({
+      keyboardVisible: true,
+      resultCount: 2,
+      dockEnabled: true,
+      windowHeightDp: 800,
+      inlineResultsVisible: true,
+    }),
+    { placement: "none" },
+  );
+  // Long result sets do not dock either when the metrics are on screen.
+  assert.deepEqual(
+    decideKeyboardResultsPlacement({
+      keyboardVisible: true,
+      resultCount: 9,
+      dockEnabled: true,
+      windowHeightDp: 800,
+      inlineResultsVisible: true,
+    }),
+    { placement: "none" },
+  );
+});
+
+test("docks when inline results are outside the viewport or visibility is unknown", () => {
+  assert.deepEqual(
+    decideKeyboardResultsPlacement({
+      keyboardVisible: true,
+      resultCount: 2,
+      dockEnabled: true,
+      windowHeightDp: 800,
+      inlineResultsVisible: false,
+    }),
+    { placement: "docked" },
+  );
+  // (omitted field = unknown visibility)
+  assert.deepEqual(
+    decideKeyboardResultsPlacement({
+      keyboardVisible: true,
+      resultCount: 2,
+      dockEnabled: true,
+      windowHeightDp: 800,
+    }),
+    { placement: "docked" },
+  );
+});
+
+test("keeps results inline for non-docking hosts even when metrics are visible", () => {
+  assert.deepEqual(
+    decideKeyboardResultsPlacement({
+      keyboardVisible: true,
+      resultCount: 2,
+      dockEnabled: false,
+      windowHeightDp: 800,
+      inlineResultsVisible: true,
+    }),
+    { placement: "inline" },
+  );
+});
+
+test("isInlineRangeVisible uses any-overlap against the scrolled viewport", () => {
+  const base = { rangeTopDp: 500, rangeHeightDp: 100, viewportHeightDp: 400 };
+  // Fully below the fold.
+  assert.equal(isInlineRangeVisible({ ...base, scrollOffsetY: 0 }), false);
+  // Fully above the viewport after scrolling past.
+  assert.equal(isInlineRangeVisible({ ...base, scrollOffsetY: 700 }), false);
+  // Partial overlap at the bottom edge.
+  assert.equal(isInlineRangeVisible({ ...base, scrollOffsetY: 200 }), true);
+  // Partial overlap at the top edge.
+  assert.equal(isInlineRangeVisible({ ...base, scrollOffsetY: 550 }), true);
+  // Fully inside.
+  assert.equal(isInlineRangeVisible({ ...base, scrollOffsetY: 300 }), true);
+  // Exact boundary contact is not visible.
+  assert.equal(isInlineRangeVisible({ ...base, scrollOffsetY: 600 }), false);
+  assert.equal(isInlineRangeVisible({ ...base, scrollOffsetY: 100 }), false);
+});
+
+test("isInlineRangeVisible returns undefined for missing or degenerate inputs", () => {
+  assert.equal(isInlineRangeVisible({ rangeTopDp: 0, rangeHeightDp: 100 }), undefined);
+  assert.equal(
+    isInlineRangeVisible({
+      rangeTopDp: 0,
+      rangeHeightDp: 0,
+      scrollOffsetY: 0,
+      viewportHeightDp: 400,
+    }),
+    undefined,
+  );
+  assert.equal(
+    isInlineRangeVisible({
+      rangeTopDp: 0,
+      rangeHeightDp: 100,
+      scrollOffsetY: 0,
+      viewportHeightDp: 0,
+    }),
+    undefined,
+  );
+  assert.equal(
+    isInlineRangeVisible({
+      rangeTopDp: Number.NaN,
+      rangeHeightDp: 100,
+      scrollOffsetY: 0,
+      viewportHeightDp: 400,
+    }),
+    undefined,
   );
 });

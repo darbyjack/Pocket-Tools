@@ -172,7 +172,6 @@ export default defineMiniApp({
       return ui.page({
         title: "Trip history",
         children: [
-          ui.navigation({ label: "Back to timer", screen: "home" }),
           ui.list({
             title: "Recent trips",
             items: trips.map((trip) =>
@@ -209,7 +208,6 @@ export default defineMiniApp({
       return ui.page({
         title: "Pay settings",
         children: [
-          ui.navigation({ label: "Back to timer", screen: "home" }),
           ui.section({
             children: [
               ui.select({ setting: "payType" }),

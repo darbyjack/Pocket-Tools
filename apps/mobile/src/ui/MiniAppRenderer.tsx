@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Alert,
   Keyboard,
@@ -18,7 +18,7 @@ import type {
   TimerSnapshot,
 } from "../model.ts";
 import { formatDisplayValue, formatDuration } from "../runtime/display-format.ts";
-import { collectLiveMetrics } from "../runtime/keyboard-results.ts";
+import { collectLiveMetrics, firstLiveMetricTopLevelIndex } from "../runtime/keyboard-results.ts";
 import type { SettingChangeOptions } from "../runtime/setting-update-queue.ts";
 import { metricValue, settingIsVisible, timerElapsedSeconds } from "../runtime/protocol.ts";
 import {
@@ -38,10 +38,11 @@ import {
   progressVisualText,
 } from "../runtime/sdk12-progress.ts";
 import { HostIcon } from "./HostIcon.tsx";
-import type { KeyboardResultItem } from "./keyboard-results-visibility.ts";
+import type { InlineResultsLayout, KeyboardResultItem } from "./keyboard-results-visibility.ts";
 import { ListItemControl } from "./ListItemControl.tsx";
 import { layoutTitleLines } from "./responsive-loading-title.ts";
 import { SettingControl } from "./SettingControl.tsx";
+import { summaryEntryFlexBasis } from "./summary-layout.ts";
 import { useThemeStyles } from "./ThemeProvider.tsx";
 import { typography, type ThemeColors } from "./theme.ts";
 
@@ -52,6 +53,12 @@ interface MiniAppRendererProps {
   readonly timers: Readonly<Record<string, TimerSnapshot>>;
   /** Suppresses the inline results strip; the host docks it above the keyboard instead. */
   readonly hideKeyboardResultsStrip?: boolean;
+  /**
+   * Reports the layout of the container holding the first live metric so
+   * the host can dock results only while that container is off-screen.
+   * `null` means the page has no live metric. Omit to disable reporting.
+   */
+  readonly onInlineResultsLayout?: (layout: InlineResultsLayout | null) => void;
   readonly onAction: (action: string, input?: SerializableValue) => Promise<void>;
   readonly onNavigate: (screen: string, input?: SerializableValue) => Promise<void>;
   readonly onSettingChange: (
@@ -67,6 +74,7 @@ export function MiniAppRenderer({
   settingValues,
   timers,
   hideKeyboardResultsStrip,
+  onInlineResultsLayout,
   onAction,
   onNavigate,
   onSettingChange,
@@ -103,8 +111,36 @@ export function MiniAppRenderer({
 
   const liveMetrics = keyboardVisible ? collectLiveMetrics(page.children) : [];
 
+  const inlineLayoutReporting = onInlineResultsLayout !== undefined;
+  const probeIndex = inlineLayoutReporting ? firstLiveMetricTopLevelIndex(page.children) : -1;
+  const probeIndexRef = useRef(probeIndex);
+  probeIndexRef.current = probeIndex;
+  const pageTopRef = useRef<number | undefined>(undefined);
+  const probeLayoutRef = useRef<{ index: number; y: number; height: number } | null>(null);
+  const reportInlineLayout = useCallback(() => {
+    if (onInlineResultsLayout === undefined) return;
+    const pageTop = pageTopRef.current;
+    const probe = probeLayoutRef.current;
+    if (pageTop === undefined || probe === null || probe.index !== probeIndexRef.current) {
+      return;
+    }
+    onInlineResultsLayout({ topDp: pageTop + probe.y, heightDp: probe.height });
+  }, [onInlineResultsLayout]);
+
+  useEffect(() => {
+    if (inlineLayoutReporting && probeIndex === -1) {
+      onInlineResultsLayout?.(null);
+    }
+  }, [inlineLayoutReporting, onInlineResultsLayout, probeIndex]);
+
   return (
-    <View style={[styles.page, keyboardVisible ? styles.pageKeyboardVisible : null]}>
+    <View
+      onLayout={(event) => {
+        pageTopRef.current = event.nativeEvent.layout.y;
+        reportInlineLayout();
+      }}
+      style={[styles.page, keyboardVisible ? styles.pageKeyboardVisible : null]}
+    >
       {liveMetrics.length === 0 || hideKeyboardResultsStrip === true ? null : (
         <KeyboardResultsStrip
           items={liveMetrics.map((metric) => ({
@@ -119,20 +155,38 @@ export function MiniAppRenderer({
       <Text accessibilityLabel={page.title} accessibilityRole="header" style={styles.pageTitle}>
         {pageTitleLines}
       </Text>
-      {page.children.map((node, index) => (
-        <NodeView
-          key={`${node.type}-${index}`}
-          node={node as DormantRenderableNode}
-          settings={settings}
-          settingValues={settingValues}
-          timers={timers}
-          nowMilliseconds={nowMilliseconds}
-          onAction={onAction}
-          onNavigate={onNavigate}
-          onSettingChange={onSettingChange}
-          compactFields={keyboardVisible}
-        />
-      ))}
+      {page.children.map((node, index) => {
+        const nodeView = (
+          <NodeView
+            key={`${node.type}-${index}`}
+            node={node as DormantRenderableNode}
+            settings={settings}
+            settingValues={settingValues}
+            timers={timers}
+            nowMilliseconds={nowMilliseconds}
+            onAction={onAction}
+            onNavigate={onNavigate}
+            onSettingChange={onSettingChange}
+            compactFields={keyboardVisible}
+          />
+        );
+        if (!inlineLayoutReporting || index !== probeIndex) return nodeView;
+        return (
+          <View
+            key={`${node.type}-${index}-probe`}
+            onLayout={(event) => {
+              probeLayoutRef.current = {
+                index,
+                y: event.nativeEvent.layout.y,
+                height: event.nativeEvent.layout.height,
+              };
+              reportInlineLayout();
+            }}
+          >
+            {nodeView}
+          </View>
+        );
+      })}
     </View>
   );
 }
@@ -496,7 +550,10 @@ function NodeView(props: NodeViewProps) {
                   accessibilityLabel={`${entry.label}: ${formattedValue}`}
                   accessibilityRole="text"
                   key={entry.label}
-                  style={styles.summaryEntry}
+                  style={[
+                    styles.summaryEntry,
+                    { flexBasis: summaryEntryFlexBasis(node.values.length) },
+                  ]}
                 >
                   <Text style={styles.summaryLabel}>{entry.label}</Text>
                   <Text

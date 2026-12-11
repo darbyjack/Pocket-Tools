@@ -42,6 +42,9 @@ export function InstalledMiniAppRunner({
     [],
   );
 
+  const [scrollOffsetY, setScrollOffsetY] = useState(0);
+  const [viewportHeightDp, setViewportHeightDp] = useState<number | undefined>(undefined);
+
   const [dockedResults, setDockedResults] = useState<DockedKeyboardResults | null>(null);
   const handleDockedKeyboardResultsChange = useCallback((dock: DockedKeyboardResults | null) => {
     setDockedResults(dock);
@@ -72,6 +75,9 @@ export function InstalledMiniAppRunner({
       keyboardAware
       keyboardShouldPersistTaps="handled"
       nestedScrollEnabled
+      onLayout={(event) => setViewportHeightDp(event.nativeEvent.layout.height)}
+      onScroll={(event) => setScrollOffsetY(event.nativeEvent.contentOffset.y)}
+      scrollEventThrottle={16}
     >
       <View style={styles.toolbar}>
         <Pressable
@@ -99,6 +105,8 @@ export function InstalledMiniAppRunner({
 
       <MiniAppRuntimePanel
         dockKeyboardResults
+        keyboardResultsScrollOffsetY={scrollOffsetY}
+        keyboardResultsViewportHeightDp={viewportHeightDp}
         initialScreen={initialScreen}
         {...(initialScreenInput === undefined ? {} : { initialScreenInput })}
         onBack={onBack}
