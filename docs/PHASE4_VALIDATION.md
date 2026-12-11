@@ -478,3 +478,35 @@ Executed on the final integrated tree by the integrator (not a device run):
 - Native-resolution Light/Dark screenshots and a genuine real-time video walkthrough.
 - Signed evaluation APKs: production signing runs only from `main` with a release tag via the protected `release-draft` workflow (secrets-gated); test-key-signed evaluation builds require the Android SDK toolchain. PR CI artifacts are therefore the unsigned inspected intermediates.
 - Manual TalkBack traversal, maximum font/display scaling checks, soft-keyboard cursor/result-visibility checks on hardware.
+
+## 10. Final validation pass (PR #144, pre-device)
+
+- **Baseline correction:** the Phase 3 input-latency baseline used for Phase 4
+  comparison is the final rerun **p50 130 ms / p95 237 ms** (per coordinator),
+  superseding the pre-refresh 115.23/120.79 ms figures cited in §3 from the
+  PR #140 body. §3's Phase 3 column is retained as history; §8/§2 comparisons
+  must use 130/237.
+- **Dependency triage:** see `docs/PHASE4_VULN_TRIAGE.md`. Headline: **0/19
+  production-exposed** in the shipped app. Range-legal lockfile updates
+  (`nanoid`, `@xmldom/xmldom`, `js-yaml`, `ws`) were applied at integration;
+  `pnpm audit` now reports **5 moderate** remaining (`minimatch` via
+  `@expo/fingerprint` pin — Expo-aligned update required; `css-what` docs-only
+  via Astro/svgo). Legal/license/SBOM inventories regenerated; `pnpm check`
+  green (441 tests).
+- **Keyboard result visibility:** the live results strip is now docked in the
+  `ScreenScrollView` footer directly above the soft keyboard (single polite
+  live region, signature-guarded updates), suppressed inline in the runner;
+  closed-keyboard layout and editor preview are unchanged
+  (`keyboard-results-visibility.ts`). On-device confirmation pending (§8).
+- **Device harness:** `scripts/phase4-device-validation.sh` +
+  `docs/PHASE4_DEVICE_CHECKLIST.md` (startup trials, memory, instrumentation,
+  native-resolution screenshots, genuine `screenrecord`, perf-logcat clocks).
+- **Signed evaluation APKs:** produced with the repo's disposable test-key flow
+  (`release:android:test-key` + `release:android:sign`) over the CI-inspected
+  intermediates. This does **not** modify production signing: the production
+  keystore, alias, and `release-draft` workflow from `main`+tag are untouched,
+  and test-key APKs must not be published as releases.
+- **Device results (latency/startup/memory/rendering, TalkBack, scaling,
+  touch-target dimensions, Light/Dark screenshots, video):** filled in §11
+  from the emulator/device run when executed; anything the emulator cannot
+  verify stays checked against `docs/PHASE4_DEVICE_CHECKLIST.md` on hardware.

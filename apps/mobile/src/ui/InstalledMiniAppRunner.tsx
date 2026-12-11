@@ -3,6 +3,8 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import type { SerializableValue } from "../model";
 import type { InstalledMiniApp } from "../storage/database";
+import type { DockedKeyboardResults } from "./keyboard-results-visibility.ts";
+import { KeyboardResultsStrip } from "./MiniAppRenderer";
 import { MiniAppRuntimePanel } from "./MiniAppRuntimePanel";
 import { ScreenScrollView } from "./ScreenScrollView";
 import { useThemeStyles } from "./ThemeProvider";
@@ -40,6 +42,11 @@ export function InstalledMiniAppRunner({
     [],
   );
 
+  const [dockedResults, setDockedResults] = useState<DockedKeyboardResults | null>(null);
+  const handleDockedKeyboardResultsChange = useCallback((dock: DockedKeyboardResults | null) => {
+    setDockedResults(dock);
+  }, []);
+
   const leaveTool = useCallback((action: () => void) => {
     void (async () => {
       await flushPendingSettingUpdates.current();
@@ -50,6 +57,18 @@ export function InstalledMiniAppRunner({
   return (
     <ScreenScrollView
       contentContainerStyle={styles.content}
+      footer={
+        dockedResults === null ? undefined : (
+          <View style={styles.keyboardResultsDock}>
+            <KeyboardResultsStrip
+              items={dockedResults.items}
+              {...(dockedResults.maxHeightDp === undefined
+                ? {}
+                : { maxHeightDp: dockedResults.maxHeightDp })}
+            />
+          </View>
+        )
+      }
       keyboardAware
       keyboardShouldPersistTaps="handled"
       nestedScrollEnabled
@@ -79,9 +98,11 @@ export function InstalledMiniAppRunner({
       </View>
 
       <MiniAppRuntimePanel
+        dockKeyboardResults
         initialScreen={initialScreen}
         {...(initialScreenInput === undefined ? {} : { initialScreenInput })}
         onBack={onBack}
+        onDockedKeyboardResultsChange={handleDockedKeyboardResultsChange}
         onNavigationStateChange={onNavigationStateChange}
         onPageTitleChange={setPageTitle}
         source={app.activeSource}
@@ -97,6 +118,11 @@ function createStyles(colors: ThemeColors) {
       gap: spacing.item,
       padding: spacing.screen,
       paddingBottom: 48,
+    },
+    keyboardResultsDock: {
+      paddingBottom: 10,
+      paddingHorizontal: spacing.screen,
+      paddingTop: 8,
     },
     toolbar: {
       alignItems: "center",

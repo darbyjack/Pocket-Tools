@@ -1,4 +1,4 @@
-import type { ReactElement } from "react";
+import type { ReactElement, ReactNode } from "react";
 import {
   KeyboardAvoidingView,
   Platform,
@@ -9,9 +9,17 @@ import {
 
 export interface ScreenScrollViewProps extends ScrollViewProps {
   readonly keyboardAware?: boolean;
+  /**
+   * Rendered after the scroll view, inside the KeyboardAvoidingView when
+   * keyboardAware, so it stays docked directly above the soft keyboard
+   * instead of scrolling away with the content. Accessibility traversal
+   * follows tree order, so the footer is reached after all scroll content.
+   */
+  readonly footer?: ReactNode;
 }
 
 export function ScreenScrollView({
+  footer,
   keyboardAware = false,
   style,
   ...props
@@ -24,7 +32,16 @@ export function ScreenScrollView({
     />
   );
 
-  if (!keyboardAware) return scrollView;
+  if (!keyboardAware) {
+    return footer === undefined ? (
+      scrollView
+    ) : (
+      <>
+        {scrollView}
+        {footer}
+      </>
+    );
+  }
 
   return (
     <KeyboardAvoidingView
@@ -32,6 +49,7 @@ export function ScreenScrollView({
       style={styles.screen}
     >
       {scrollView}
+      {footer}
     </KeyboardAvoidingView>
   );
 }

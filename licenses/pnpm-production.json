@@ -1198,10 +1198,10 @@
     {
       "ecosystem": "npm",
       "name": "@xmldom/xmldom",
-      "version": "0.8.13",
+      "version": "0.8.15",
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
-      "purl": "pkg:npm/%40xmldom/xmldom@0.8.13"
+      "purl": "pkg:npm/%40xmldom/xmldom@0.8.15"
     },
     {
       "ecosystem": "npm",
@@ -2386,10 +2386,10 @@
     {
       "ecosystem": "npm",
       "name": "js-yaml",
-      "version": "4.3.1",
+      "version": "4.3.3",
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
-      "purl": "pkg:npm/js-yaml@4.3.1"
+      "purl": "pkg:npm/js-yaml@4.3.3"
     },
     {
       "ecosystem": "npm",
@@ -2830,10 +2830,10 @@
     {
       "ecosystem": "npm",
       "name": "nanoid",
-      "version": "3.3.16",
+      "version": "3.3.20",
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
-      "purl": "pkg:npm/nanoid@3.3.16"
+      "purl": "pkg:npm/nanoid@3.3.20"
     },
     {
       "ecosystem": "npm",
@@ -3778,18 +3778,18 @@
     {
       "ecosystem": "npm",
       "name": "ws",
-      "version": "7.5.13",
+      "version": "7.5.15",
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
-      "purl": "pkg:npm/ws@7.5.13"
+      "purl": "pkg:npm/ws@7.5.15"
     },
     {
       "ecosystem": "npm",
       "name": "ws",
-      "version": "8.21.1",
+      "version": "8.23.2",
       "declaredLicense": "MIT",
       "concludedLicense": "MIT",
-      "purl": "pkg:npm/ws@8.21.1"
+      "purl": "pkg:npm/ws@8.23.2"
     },
     {
       "ecosystem": "npm",

@@ -3,6 +3,7 @@ import {
   Alert,
   Keyboard,
   Pressable,
+  ScrollView,
   StyleSheet,
   Text,
   View,
@@ -37,6 +38,7 @@ import {
   progressVisualText,
 } from "../runtime/sdk12-progress.ts";
 import { HostIcon } from "./HostIcon.tsx";
+import type { KeyboardResultItem } from "./keyboard-results-visibility.ts";
 import { ListItemControl } from "./ListItemControl.tsx";
 import { layoutTitleLines } from "./responsive-loading-title.ts";
 import { SettingControl } from "./SettingControl.tsx";
@@ -48,6 +50,8 @@ interface MiniAppRendererProps {
   readonly settings: Readonly<Record<string, SettingDefinition>>;
   readonly settingValues: Readonly<Record<string, SerializableValue>>;
   readonly timers: Readonly<Record<string, TimerSnapshot>>;
+  /** Suppresses the inline results strip; the host docks it above the keyboard instead. */
+  readonly hideKeyboardResultsStrip?: boolean;
   readonly onAction: (action: string, input?: SerializableValue) => Promise<void>;
   readonly onNavigate: (screen: string, input?: SerializableValue) => Promise<void>;
   readonly onSettingChange: (
@@ -62,6 +66,7 @@ export function MiniAppRenderer({
   settings,
   settingValues,
   timers,
+  hideKeyboardResultsStrip,
   onAction,
   onNavigate,
   onSettingChange,
@@ -100,32 +105,16 @@ export function MiniAppRenderer({
 
   return (
     <View style={[styles.page, keyboardVisible ? styles.pageKeyboardVisible : null]}>
-      {liveMetrics.length === 0 ? null : (
-        <View accessibilityLiveRegion="polite" style={styles.keyboardResults}>
-          {liveMetrics.map((metric, index) => {
-            const value = metricValue(metric, timers, nowMilliseconds);
-            const formattedValue = formatDisplayValue(value, metric.format);
-            return (
-              <View
-                key={`${metric.label}-${index}`}
-                accessibilityLabel={`${metric.label}: ${formattedValue}`}
-                accessibilityRole="text"
-                style={styles.keyboardResult}
-              >
-                <Text style={styles.keyboardResultLabel}>{metric.label}</Text>
-                {/* Single-token values (money, counts) cannot wrap at word
-                    boundaries; cap font scaling so a large-scale value fits
-                    its tile instead of overflowing and clipping. */}
-                <Text
-                  maxFontSizeMultiplier={1.6}
-                  style={[styles.keyboardResultValue, styles.tabularNumbers]}
-                >
-                  {formattedValue}
-                </Text>
-              </View>
-            );
-          })}
-        </View>
+      {liveMetrics.length === 0 || hideKeyboardResultsStrip === true ? null : (
+        <KeyboardResultsStrip
+          items={liveMetrics.map((metric) => ({
+            formattedValue: formatDisplayValue(
+              metricValue(metric, timers, nowMilliseconds),
+              metric.format,
+            ),
+            label: metric.label,
+          }))}
+        />
       )}
       <Text accessibilityLabel={page.title} accessibilityRole="header" style={styles.pageTitle}>
         {pageTitleLines}
@@ -144,6 +133,56 @@ export function MiniAppRenderer({
           compactFields={keyboardVisible}
         />
       ))}
+    </View>
+  );
+}
+
+export interface KeyboardResultsStripProps {
+  readonly items: readonly KeyboardResultItem[];
+  /** Caps the strip height; tiles scroll within the strip instead of covering the screen. */
+  readonly maxHeightDp?: number;
+}
+
+export function KeyboardResultsStrip({ items, maxHeightDp }: KeyboardResultsStripProps) {
+  const styles = useThemeStyles(createStyles);
+  const tiles = items.map((item, index) => (
+    <View
+      key={`${item.label}-${index}`}
+      accessibilityLabel={`${item.label}: ${item.formattedValue}`}
+      accessibilityRole="text"
+      style={styles.keyboardResult}
+    >
+      <Text style={styles.keyboardResultLabel}>{item.label}</Text>
+      {/* Single-token values (money, counts) cannot wrap at word
+          boundaries; cap font scaling so a large-scale value fits
+          its tile instead of overflowing and clipping. */}
+      <Text maxFontSizeMultiplier={1.6} style={[styles.keyboardResultValue, styles.tabularNumbers]}>
+        {item.formattedValue}
+      </Text>
+    </View>
+  ));
+
+  if (maxHeightDp === undefined) {
+    return (
+      <View accessibilityLiveRegion="polite" style={styles.keyboardResults}>
+        {tiles}
+      </View>
+    );
+  }
+
+  return (
+    <View
+      accessibilityLiveRegion="polite"
+      style={[styles.keyboardResults, styles.keyboardResultsCapped]}
+    >
+      <ScrollView
+        contentContainerStyle={styles.keyboardResultsScrollContent}
+        keyboardShouldPersistTaps="handled"
+        nestedScrollEnabled
+        style={{ maxHeight: maxHeightDp }}
+      >
+        {tiles}
+      </ScrollView>
     </View>
   );
 }
@@ -549,6 +588,14 @@ function createStyles(colors: ThemeColors) {
       gap: 12,
       paddingHorizontal: 14,
       paddingVertical: 10,
+    },
+    keyboardResultsCapped: {
+      flexDirection: "column",
+    },
+    keyboardResultsScrollContent: {
+      flexDirection: "row",
+      flexWrap: "wrap",
+      gap: 12,
     },
     keyboardResult: {
       flexBasis: "42%",

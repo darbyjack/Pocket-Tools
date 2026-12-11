@@ -3,7 +3,7 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "Pocket Tools 0.1.0",
-  "documentNamespace": "https://github.com/darbyjack/Pocket-Tools/sbom/0.1.0/ca786203db261613481c1fc800b8f3c0f31bff28688794acc4569c9b5bfc607b",
+  "documentNamespace": "https://github.com/darbyjack/Pocket-Tools/sbom/0.1.0/568489d9b734cfbcad5ff026e6628e2679ab12ce2278760f4666c76350ab1f4b",
   "creationInfo": {
     "created": "1970-01-01T00:00:00.000Z",
     "creators": ["Tool: Pocket Tools deterministic license tooling"]
@@ -5682,9 +5682,9 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm--xmldom-xmldom-0.8.13-0cdd2c0670a6",
+      "SPDXID": "SPDXRef-npm--xmldom-xmldom-0.8.15-37bdd6f2911b",
       "name": "@xmldom/xmldom",
-      "versionInfo": "0.8.13",
+      "versionInfo": "0.8.15",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "MIT",
@@ -5694,7 +5694,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40xmldom/xmldom@0.8.13"
+          "referenceLocator": "pkg:npm/%40xmldom/xmldom@0.8.15"
         }
       ]
     },
@@ -8198,9 +8198,9 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm-js-yaml-4.3.1-361db4325a2e",
+      "SPDXID": "SPDXRef-npm-js-yaml-4.3.3-474aade1ac19",
       "name": "js-yaml",
-      "versionInfo": "4.3.1",
+      "versionInfo": "4.3.3",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "MIT",
@@ -8210,7 +8210,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/js-yaml@4.3.1"
+          "referenceLocator": "pkg:npm/js-yaml@4.3.3"
         }
       ]
     },
@@ -9133,9 +9133,9 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm-nanoid-3.3.16-80ad184a0e4c",
+      "SPDXID": "SPDXRef-npm-nanoid-3.3.20-f220b808b47a",
       "name": "nanoid",
-      "versionInfo": "3.3.16",
+      "versionInfo": "3.3.20",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "MIT",
@@ -9145,7 +9145,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/nanoid@3.3.16"
+          "referenceLocator": "pkg:npm/nanoid@3.3.20"
         }
       ]
     },
@@ -11139,9 +11139,9 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm-ws-7.5.13-6245cdcaebd0",
+      "SPDXID": "SPDXRef-npm-ws-7.5.15-3a09bf7e8fd1",
       "name": "ws",
-      "versionInfo": "7.5.13",
+      "versionInfo": "7.5.15",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "MIT",
@@ -11151,14 +11151,14 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/ws@7.5.13"
+          "referenceLocator": "pkg:npm/ws@7.5.15"
         }
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm-ws-8.21.1-05524ea30414",
+      "SPDXID": "SPDXRef-npm-ws-8.23.2-4dddb3a9ee1c",
       "name": "ws",
-      "versionInfo": "8.21.1",
+      "versionInfo": "8.23.2",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "MIT",
@@ -11168,7 +11168,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/ws@8.21.1"
+          "referenceLocator": "pkg:npm/ws@8.23.2"
         }
       ]
     },
@@ -12995,7 +12995,7 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm--xmldom-xmldom-0.8.13-0cdd2c0670a6"
+      "relatedSpdxElement": "SPDXRef-npm--xmldom-xmldom-0.8.15-37bdd6f2911b"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -13735,7 +13735,7 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-js-yaml-4.3.1-361db4325a2e"
+      "relatedSpdxElement": "SPDXRef-npm-js-yaml-4.3.3-474aade1ac19"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -14010,7 +14010,7 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-nanoid-3.3.16-80ad184a0e4c"
+      "relatedSpdxElement": "SPDXRef-npm-nanoid-3.3.20-f220b808b47a"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
@@ -14600,12 +14600,12 @@
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-ws-7.5.13-6245cdcaebd0"
+      "relatedSpdxElement": "SPDXRef-npm-ws-7.5.15-3a09bf7e8fd1"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-npm-ws-8.21.1-05524ea30414"
+      "relatedSpdxElement": "SPDXRef-npm-ws-8.23.2-4dddb3a9ee1c"
     },
     {
       "spdxElementId": "SPDXRef-Pocket-Tools",
