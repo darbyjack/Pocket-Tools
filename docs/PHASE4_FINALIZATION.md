@@ -93,9 +93,13 @@ documentation and the device-validation harness.
 
 ## Final validation (emulator, API 36 AVD — same device class as §11)
 
-All repository checks pass (`pnpm check`: 450 tests, including 10 new for
-summary layout, docked visibility, and the bundled back-button absence —
-the earlier count was 451 with the since-removed top-level-index helper).
+All repository checks pass (`pnpm check`: 450 tests on final `main`).
+Test-count reconciliation: 441 tests at the #144 head; finalization added
+9 net new tests (+4 summary-layout, +5 docked-visibility; the
+bundled back-button absence is an assertion inside an existing test) = 450. An intermediate count of 451 existed briefly within this PR when a
+now-removed probe-index helper still had its own test; removing that
+helper (superseded by the metric-range probe) returned the count to 450.
+Both 450 and 451 were correct at their respective commits.
 
 | Item                                                                                             | Result                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | ------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -159,3 +163,54 @@ SHA-256 first. Suggested order (~25 min):
 7. **Latency (if measuring):** §2 protocol on this device with a
    debug build for clock (a)/(b); report pixel presentation only from
    Perfetto/`gfxinfo framestats`, never from rAF timestamps.
+
+## Closeout (2026-12-11)
+
+- **Final Neon score: 84.85/100, fourth place, improving 26.05 points
+  over baseline.** This supersedes the interim 83.90/100 (+25.10) recorded
+  at the top of this document, which was the score after PR #144; the
+  finalization PR (#145) was then approved with no release-blocking
+  defects, closing the hillclimb at 84.85. Ranking held at fourth in
+  both readings. Scores are the reviewer's and are recorded as reported.
+- PR #145 merged to `main` as squash `b642a9d` after all required checks
+  passed at `0dceaaf`. This closeout section was then committed directly
+  to `main` (documentation only).
+- **`main` verification at closeout:** `pnpm check` 450/450 (see the
+  reconciliation above — 441 at #144, +4 summary-layout, +5
+  docked-visibility, −1 removed probe-index test = 450; the intermediate
+  451 was correct at its commit); Expo Doctor 20/20 run from
+  `apps/mobile` (invoking it from the repo root checks the wrong project
+  and misleadingly reports one failure); `expo install --check` up to
+  date; `pnpm audit` 5 moderate / 0 high (unchanged, upstream-blocked —
+  see limitations); **zero open Dependabot PRs**.
+- **Signed ARM64 evaluation APK from final `main`:** built from the
+  closeout head's CI intermediates and signed through the provenance
+  wrapper with the disposable test key (`CN=Pocket Tools Test Release`),
+  then provenance-inspected; SHA-256 and size are recorded in the review
+  thread attachment. Test-key evaluation artifact only — **no production
+  release was published**, and production signing remains untouched.
+
+### Known non-blocking limitations
+
+- **Transient bootstrap status-bar tint:** while the theme gate renders
+  nothing (pre-`ready` window, a few hundred ms on cold start), the
+  native window background and status/navigation bar follow the system
+  DayNight scheme. With Dark persisted on a light system, the status bar
+  can therefore show system/light tinting briefly before the app mounts
+  its own `StatusBar` in the persisted palette. JS-rendered surfaces
+  never flash the wrong palette (verified frame-by-frame); only the
+  native chrome during that first window is system-themed, like the
+  native splash. Closing it needs native splash/window theming work —
+  explicitly out of scope here, non-blocking.
+- **Upstream-blocked vulnerabilities (5 moderate):** `minimatch` ×2
+  awaits an Expo-aligned `@expo/fingerprint` adopting minimatch 11;
+  `css-what` ×3 is docs-build-only via Astro/svgo awaiting `css-what`
+  8 upstream. Neither is reachable from the shipped APK (0 of the
+  original 19 production-exposed); no overrides were forced. Revisit on
+  the next Expo SDK / Astro stack updates.
+- Everything in `PHASE4_VALIDATION.md` §11.5 and the concise
+  physical-device checklist above remains open for hardware execution
+  (TalkBack speech/voice, haptics feel, Reduce Motion visual
+  confirmation, pixel-presentation latency, notification permission
+  flows). The hillclimb is concluded; no Phase 5 is initiated by this
+  closeout.
