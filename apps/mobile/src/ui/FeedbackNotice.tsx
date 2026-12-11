@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import { useThemeStyles } from "./ThemeProvider";
-import { radii, spacing, type ThemeColors } from "./theme";
+import { radii, spacing, typography, type ThemeColors } from "./theme";
 
 export interface FeedbackNoticeProps {
   readonly message: string;
@@ -42,10 +42,12 @@ function createStyles(colors: ThemeColors) {
     message: {
       color: colors.success,
       flex: 1,
-      fontSize: 14,
+      fontSize: typography.label,
       fontWeight: "700",
     },
     dismiss: {
+      minWidth: 48,
+      minHeight: 48,
       borderColor: colors.successBorder,
       borderRadius: radii.button,
       borderWidth: 1,
@@ -57,7 +59,7 @@ function createStyles(colors: ThemeColors) {
     },
     dismissText: {
       color: colors.success,
-      fontSize: 13,
+      fontSize: typography.badge,
       fontWeight: "700",
     },
   });

@@ -42,7 +42,7 @@ export function DatabaseBootstrap() {
       <View style={styles.card}>
         {state.status !== "error" || !theme.ready ? (
           <>
-            <ActivityIndicator />
+            <ActivityIndicator color={theme.colors.brand} />
             <Text style={styles.title}>Preparing Pocket Tools</Text>
             <Text style={styles.message}>Checking your local data before startup.</Text>
           </>

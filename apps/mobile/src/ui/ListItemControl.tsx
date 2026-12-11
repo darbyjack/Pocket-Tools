@@ -143,6 +143,8 @@ function createStyles(colors: ThemeColors) {
       paddingTop: spacing.item,
     },
     primaryAction: {
+      minWidth: 48,
+      minHeight: 48,
       borderRadius: radii.button,
       marginHorizontal: -8,
       paddingHorizontal: 8,
@@ -213,6 +215,8 @@ function createStyles(colors: ThemeColors) {
       justifyContent: "flex-end",
     },
     listAction: {
+      minWidth: 48,
+      minHeight: 48,
       borderColor: colors.border,
       borderRadius: radii.button,
       borderWidth: 1,

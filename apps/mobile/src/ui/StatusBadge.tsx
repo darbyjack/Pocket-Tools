@@ -2,6 +2,7 @@ import { StyleSheet, Text, View } from "react-native";
 
 import { useTheme } from "./ThemeProvider.tsx";
 import { statusBadgePalette, type NotificationStatusTone } from "./status-badge.ts";
+import { radii, typography } from "./theme.ts";
 
 export function StatusBadge({
   label,
@@ -27,12 +28,12 @@ export function StatusBadge({
 const styles = StyleSheet.create({
   badge: {
     alignSelf: "flex-start",
-    borderRadius: 999,
+    borderRadius: radii.pill,
     paddingHorizontal: 10,
     paddingVertical: 5,
   },
   label: {
-    fontSize: 13,
+    fontSize: typography.badge,
     fontWeight: "700",
   },
 });

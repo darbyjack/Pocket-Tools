@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import { useThemeStyles } from "./ThemeProvider";
-import { radii, type ThemeColors } from "./theme";
+import { radii, spacing, typography, type ThemeColors } from "./theme";
 
 export interface ErrorNoticeProps {
   readonly detail: string;
@@ -44,32 +44,34 @@ function createStyles(colors: ThemeColors) {
       borderColor: colors.dangerBorder,
       borderRadius: radii.card,
       borderWidth: 1,
-      gap: 8,
+      gap: spacing.compact,
       padding: 16,
     },
     title: {
       color: colors.danger,
-      fontSize: 16,
+      fontSize: typography.body,
       fontWeight: "800",
     },
     message: {
       color: colors.danger,
-      fontSize: 14,
+      fontSize: typography.label,
       lineHeight: 20,
     },
     detailsButton: {
+      minWidth: 48,
+      minHeight: 48,
       alignSelf: "flex-start",
       paddingVertical: 4,
     },
     detailsButtonText: {
       color: colors.danger,
-      fontSize: 13,
+      fontSize: typography.badge,
       fontWeight: "700",
     },
     detail: {
       color: colors.danger,
       fontFamily: "monospace",
-      fontSize: 12,
+      fontSize: typography.caption,
       lineHeight: 18,
     },
   });

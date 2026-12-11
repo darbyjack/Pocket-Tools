@@ -1,14 +1,17 @@
-import { useMemo, useState } from "react";
-import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Animated, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 
 import type { InstalledMiniApp } from "../storage/database";
+import { triggerHaptic } from "../runtime/haptics.ts";
 import { MiniAppIcon } from "./HostIcon";
 import { libraryItemAccessibilityLabel } from "./library-item-accessibility.ts";
+import { MOTION_DURATIONS, easeOutCubic, entranceStartProgress, motionDuration } from "./motion.ts";
 import { StatusBadge } from "./StatusBadge";
 import { ProductHeader } from "./ProductHeader";
 import { ScreenScrollView } from "./ScreenScrollView";
 import { filterLibraryApps, partitionLibraryApps } from "./library-search.ts";
 import { useThemeStyles } from "./ThemeProvider";
+import { useReduceMotion } from "./use-reduce-motion.ts";
 import { radii, spacing, type ThemeColors } from "./theme";
 
 export interface MiniAppLibraryProps {
@@ -29,9 +32,10 @@ export function MiniAppLibrary({
   onSettings,
 }: MiniAppLibraryProps) {
   const styles = useThemeStyles(createStyles);
+  const reduceMotion = useReduceMotion();
   const [query, setQuery] = useState("");
   const filteredApps = useMemo(() => filterLibraryApps(apps, query), [apps, query]);
-  const groups = partitionLibraryApps(filteredApps);
+  const groups = useMemo(() => partitionLibraryApps(filteredApps), [filteredApps]);
 
   return (
     <ScreenScrollView contentContainerStyle={styles.content}>
@@ -88,6 +92,7 @@ export function MiniAppLibrary({
                   apps={groups.pinned}
                   onOpen={onOpen}
                   onTogglePinned={onTogglePinned}
+                  reduceMotion={reduceMotion}
                   title="Pinned"
                 />
               )}
@@ -97,6 +102,7 @@ export function MiniAppLibrary({
                   apps={groups.other}
                   onOpen={onOpen}
                   onTogglePinned={onTogglePinned}
+                  reduceMotion={reduceMotion}
                   title={groups.pinned.length > 0 ? "All tools" : undefined}
                 />
               )}
@@ -113,12 +119,14 @@ function LibrarySection({
   apps,
   onOpen,
   onTogglePinned,
+  reduceMotion,
   title,
 }: {
   readonly activeTimerAppIds: ReadonlySet<string>;
   readonly apps: readonly InstalledMiniApp[];
   readonly onOpen: (app: InstalledMiniApp) => void;
   readonly onTogglePinned: (app: InstalledMiniApp, isPinned: boolean) => void;
+  readonly reduceMotion: boolean;
   readonly title?: string | undefined;
 }) {
   const styles = useThemeStyles(createStyles);
@@ -127,44 +135,109 @@ function LibrarySection({
       {title === undefined ? null : <Text style={styles.sectionTitle}>{title}</Text>}
       <View style={styles.list}>
         {apps.map((app) => (
-          <View key={app.id} style={styles.card}>
-            <Pressable
-              accessibilityRole="button"
-              onPress={() => onOpen(app)}
-              accessibilityLabel={libraryItemAccessibilityLabel(
-                app.name,
-                app.description,
-                activeTimerAppIds.has(app.id),
-              )}
-              accessibilityHint="Opens this tool"
-              style={({ pressed }) => [styles.cardMain, pressed ? styles.cardPressed : null]}
-            >
-              <MiniAppIcon icon={app.icon} />
-              <View style={styles.cardCopy}>
-                <Text style={styles.cardTitle}>{app.name}</Text>
-                {app.description === undefined ? null : (
-                  <Text style={styles.cardDescription}>{app.description}</Text>
-                )}
-                {activeTimerAppIds.has(app.id) ? (
-                  <StatusBadge label="Timer running" tone="positive" />
-                ) : null}
-              </View>
-            </Pressable>
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={app.isPinned ? `Unpin ${app.name}` : `Pin ${app.name}`}
-              accessibilityState={{ selected: app.isPinned }}
-              onPress={() => onTogglePinned(app, !app.isPinned)}
-              style={({ pressed }) => [styles.pinButton, pressed ? styles.cardPressed : null]}
-            >
-              <Text style={[styles.pinText, app.isPinned ? styles.pinTextActive : null]}>
-                {app.isPinned ? "Pinned" : "Pin"}
-              </Text>
-            </Pressable>
-          </View>
+          <LibraryCard
+            app={app}
+            hasActiveTimer={activeTimerAppIds.has(app.id)}
+            key={app.id}
+            onOpen={onOpen}
+            onTogglePinned={onTogglePinned}
+            reduceMotion={reduceMotion}
+          />
         ))}
       </View>
     </View>
+  );
+}
+
+function LibraryCard({
+  app,
+  hasActiveTimer,
+  onOpen,
+  onTogglePinned,
+  reduceMotion,
+}: {
+  readonly app: InstalledMiniApp;
+  readonly hasActiveTimer: boolean;
+  readonly onOpen: (app: InstalledMiniApp) => void;
+  readonly onTogglePinned: (app: InstalledMiniApp, isPinned: boolean) => void;
+  readonly reduceMotion: boolean;
+}) {
+  const styles = useThemeStyles(createStyles);
+  const progress = useRef(new Animated.Value(entranceStartProgress(reduceMotion))).current;
+
+  // Cards fade/scale in on mount. This covers search filtering (newly
+  // matching cards animate in while survivors stay put) and pin toggles
+  // (the card remounts in its new section). Reduced motion rests at 1.
+  useEffect(() => {
+    if (reduceMotion) {
+      progress.setValue(1);
+      return;
+    }
+    progress.setValue(0);
+    const animation = Animated.timing(progress, {
+      duration: motionDuration(MOTION_DURATIONS.press, reduceMotion),
+      easing: easeOutCubic,
+      toValue: 1,
+      useNativeDriver: true,
+    });
+    animation.start();
+    return () => {
+      animation.stop();
+    };
+  }, [progress, reduceMotion]);
+
+  return (
+    <Animated.View
+      style={[
+        styles.card,
+        {
+          opacity: progress,
+          transform: [
+            {
+              scale: progress.interpolate({
+                inputRange: [0, 1],
+                outputRange: [0.98, 1],
+              }),
+            },
+          ],
+        },
+      ]}
+    >
+      <Pressable
+        accessibilityRole="button"
+        onPress={() => onOpen(app)}
+        accessibilityLabel={libraryItemAccessibilityLabel(
+          app.name,
+          app.description,
+          hasActiveTimer,
+        )}
+        accessibilityHint="Opens this tool"
+        style={({ pressed }) => [styles.cardMain, pressed ? styles.cardPressed : null]}
+      >
+        <MiniAppIcon icon={app.icon} />
+        <View style={styles.cardCopy}>
+          <Text style={styles.cardTitle}>{app.name}</Text>
+          {app.description === undefined ? null : (
+            <Text style={styles.cardDescription}>{app.description}</Text>
+          )}
+          {hasActiveTimer ? <StatusBadge label="Timer running" tone="positive" /> : null}
+        </View>
+      </Pressable>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={app.isPinned ? `Unpin ${app.name}` : `Pin ${app.name}`}
+        accessibilityState={{ selected: app.isPinned }}
+        onPress={() => {
+          triggerHaptic("pin");
+          onTogglePinned(app, !app.isPinned);
+        }}
+        style={({ pressed }) => [styles.pinButton, pressed ? styles.cardPressed : null]}
+      >
+        <Text style={[styles.pinText, app.isPinned ? styles.pinTextActive : null]}>
+          {app.isPinned ? "Pinned" : "Pin"}
+        </Text>
+      </Pressable>
+    </Animated.View>
   );
 }
 

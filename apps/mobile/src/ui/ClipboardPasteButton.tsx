@@ -49,6 +49,7 @@ export function ClipboardPasteButton({
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
     button: {
+      minWidth: 48,
       alignSelf: "flex-start",
       backgroundColor: colors.surface,
       borderColor: colors.border,

@@ -501,6 +501,7 @@ function createStyles(colors: ThemeColors) {
       minWidth: 120,
     },
     secondaryButton: {
+      minWidth: 48,
       backgroundColor: colors.surface,
       borderColor: colors.border,
       borderRadius: radii.button,
@@ -605,6 +606,7 @@ function createStyles(colors: ThemeColors) {
       gap: 6,
     },
     errorLineButton: {
+      minWidth: 48,
       alignSelf: "flex-start",
       minHeight: 48,
       justifyContent: "center",
@@ -617,6 +619,7 @@ function createStyles(colors: ThemeColors) {
       textDecorationLine: "underline",
     },
     wrapToggle: {
+      minWidth: 48,
       alignItems: "center",
       alignSelf: "flex-start",
       flexDirection: "row",

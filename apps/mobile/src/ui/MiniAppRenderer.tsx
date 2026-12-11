@@ -1,5 +1,13 @@
 import { useEffect, useState } from "react";
-import { Alert, Keyboard, Pressable, StyleSheet, Text, View } from "react-native";
+import {
+  Alert,
+  Keyboard,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+  useWindowDimensions,
+} from "react-native";
 
 import type {
   ActionControl,
@@ -30,9 +38,10 @@ import {
 } from "../runtime/sdk12-progress.ts";
 import { HostIcon } from "./HostIcon.tsx";
 import { ListItemControl } from "./ListItemControl.tsx";
+import { layoutTitleLines } from "./responsive-loading-title.ts";
 import { SettingControl } from "./SettingControl.tsx";
 import { useThemeStyles } from "./ThemeProvider.tsx";
-import type { ThemeColors } from "./theme.ts";
+import { typography, type ThemeColors } from "./theme.ts";
 
 interface MiniAppRendererProps {
   readonly page: PageNode;
@@ -58,8 +67,21 @@ export function MiniAppRenderer({
   onSettingChange,
 }: MiniAppRendererProps) {
   const styles = useThemeStyles(createStyles);
+  const { fontScale, width: windowWidth } = useWindowDimensions();
   const nowMilliseconds = useClock(Object.keys(timers).length > 0);
   const [keyboardVisible, setKeyboardVisible] = useState(false);
+
+  // Plan word-boundary breaks for the (30dp) page title so long titles wrap
+  // whole-word at large font scales instead of being crushed by their flex
+  // parent. The screen contributes 18dp padding per side in the runner
+  // shell; if a future host is narrower the platform still re-wraps the
+  // planned lines at word boundaries, and if it is wider the extra breaks
+  // are merely conservative, never mid-word.
+  const pageTitleLines = layoutTitleLines(page.title, {
+    availableWidthDp: Math.max(windowWidth - 36, 120),
+    fontSizeDp: 30,
+    fontScale,
+  }).join("\n");
 
   useEffect(() => {
     const showSubscription = Keyboard.addListener("keyboardDidShow", () =>
@@ -91,7 +113,13 @@ export function MiniAppRenderer({
                 style={styles.keyboardResult}
               >
                 <Text style={styles.keyboardResultLabel}>{metric.label}</Text>
-                <Text style={[styles.keyboardResultValue, styles.tabularNumbers]}>
+                {/* Single-token values (money, counts) cannot wrap at word
+                    boundaries; cap font scaling so a large-scale value fits
+                    its tile instead of overflowing and clipping. */}
+                <Text
+                  maxFontSizeMultiplier={1.6}
+                  style={[styles.keyboardResultValue, styles.tabularNumbers]}
+                >
                   {formattedValue}
                 </Text>
               </View>
@@ -99,7 +127,9 @@ export function MiniAppRenderer({
           })}
         </View>
       )}
-      <Text style={styles.pageTitle}>{page.title}</Text>
+      <Text accessibilityLabel={page.title} accessibilityRole="header" style={styles.pageTitle}>
+        {pageTitleLines}
+      </Text>
       {page.children.map((node, index) => (
         <NodeView
           key={`${node.type}-${index}`}
@@ -278,19 +308,24 @@ function NodeView(props: NodeViewProps) {
     }
     case "metric": {
       const value = metricValue(node, timers, nowMilliseconds);
+      const formattedValue = formatDisplayValue(value, node.format);
       return (
         <View
+          accessible
+          accessibilityLabel={`${node.label}: ${formattedValue}`}
+          accessibilityRole="text"
           style={[styles.metric, node.emphasis === "prominent" ? styles.metricProminent : null]}
         >
           <Text style={styles.metricLabel}>{node.label}</Text>
           <Text
+            maxFontSizeMultiplier={1.6}
             style={[
               styles.metricValue,
               styles.tabularNumbers,
               node.emphasis === "prominent" ? styles.metricValueProminent : null,
             ]}
           >
-            {formatDisplayValue(value, node.format)}
+            {formattedValue}
           </Text>
         </View>
       );
@@ -298,10 +333,19 @@ function NodeView(props: NodeViewProps) {
     case "timer": {
       const timer = timers[node.timerId];
       const elapsed = timerElapsedSeconds(timer, nowMilliseconds);
+      const timerText =
+        timer === undefined ? (node.emptyValue ?? formatDuration(0)) : formatDuration(elapsed);
       return (
-        <Text style={styles.timer}>
-          {timer === undefined ? (node.emptyValue ?? formatDuration(0)) : formatDuration(elapsed)}
-        </Text>
+        <View
+          accessible
+          accessibilityLabel={timerText}
+          accessibilityRole="text"
+          style={styles.timerContainer}
+        >
+          <Text maxFontSizeMultiplier={1.3} style={styles.timer}>
+            {timerText}
+          </Text>
+        </View>
       );
     }
     case "text-input":
@@ -348,8 +392,11 @@ function NodeView(props: NodeViewProps) {
       const destructive = tone === "destructive" || iconButton.intent === "destructive";
       const secondary = !destructive && tone === "secondary";
       const tertiary = !destructive && tone === "tertiary";
+      const buttonLabel =
+        iconButton.label.trim().length > 0 ? iconButton.label : (iconButton.icon ?? "Button");
       return (
         <Pressable
+          accessibilityLabel={buttonLabel}
           accessibilityRole="button"
           accessibilityState={{
             disabled: iconButton.disabled === true,
@@ -389,6 +436,7 @@ function NodeView(props: NodeViewProps) {
     case "navigation":
       return (
         <Pressable
+          accessibilityLabel={node.label}
           accessibilityRole="button"
           onPress={() => void onNavigate(node.screen, node.input)}
           style={styles.secondaryButton}
@@ -401,14 +449,26 @@ function NodeView(props: NodeViewProps) {
         <View style={styles.card}>
           <Text style={styles.cardTitle}>{node.title}</Text>
           <View style={styles.summaryRow}>
-            {node.values.map((entry) => (
-              <View key={entry.label} style={styles.summaryEntry}>
-                <Text style={styles.summaryLabel}>{entry.label}</Text>
-                <Text style={[styles.summaryValue, styles.tabularNumbers]}>
-                  {formatDisplayValue(entry.value, entry.format)}
-                </Text>
-              </View>
-            ))}
+            {node.values.map((entry) => {
+              const formattedValue = formatDisplayValue(entry.value, entry.format);
+              return (
+                <View
+                  accessible
+                  accessibilityLabel={`${entry.label}: ${formattedValue}`}
+                  accessibilityRole="text"
+                  key={entry.label}
+                  style={styles.summaryEntry}
+                >
+                  <Text style={styles.summaryLabel}>{entry.label}</Text>
+                  <Text
+                    maxFontSizeMultiplier={1.6}
+                    style={[styles.summaryValue, styles.tabularNumbers]}
+                  >
+                    {formattedValue}
+                  </Text>
+                </View>
+              );
+            })}
           </View>
         </View>
       );
@@ -508,8 +568,10 @@ function createStyles(colors: ThemeColors) {
     },
     pageTitle: {
       color: colors.text,
+      flexShrink: 1,
       fontSize: 30,
       fontWeight: "800",
+      minWidth: 0,
     },
     card: {
       backgroundColor: colors.surface,
@@ -519,8 +581,10 @@ function createStyles(colors: ThemeColors) {
     },
     cardTitle: {
       color: colors.text,
+      flexShrink: 1,
       fontSize: 18,
       fontWeight: "700",
+      minWidth: 0,
     },
     row: {
       alignItems: "stretch",
@@ -533,18 +597,24 @@ function createStyles(colors: ThemeColors) {
     },
     headingOne: {
       color: colors.text,
+      flexShrink: 1,
       fontSize: 28,
       fontWeight: "800",
+      minWidth: 0,
     },
     headingTwo: {
       color: colors.text,
+      flexShrink: 1,
       fontSize: 20,
       fontWeight: "700",
+      minWidth: 0,
     },
     headingThree: {
       color: colors.textMuted,
+      flexShrink: 1,
       fontSize: 17,
       fontWeight: "700",
+      minWidth: 0,
     },
     bodyText: {
       color: colors.textMuted,
@@ -603,6 +673,7 @@ function createStyles(colors: ThemeColors) {
     progressHeader: {
       alignItems: "baseline",
       flexDirection: "row",
+      flexWrap: "wrap",
       gap: 12,
       justifyContent: "space-between",
     },
@@ -611,6 +682,7 @@ function createStyles(colors: ThemeColors) {
       flexShrink: 1,
       fontSize: 14,
       fontWeight: "700",
+      minWidth: 0,
     },
     progressValue: {
       color: colors.textSubtle,
@@ -630,9 +702,12 @@ function createStyles(colors: ThemeColors) {
       borderRadius: 999,
       height: "100%",
     },
+    timerContainer: {
+      minWidth: 0,
+    },
     timer: {
       color: colors.text,
-      fontSize: 38,
+      fontSize: typography.timer,
       fontVariant: ["tabular-nums"],
       fontWeight: "800",
       letterSpacing: 1,
@@ -654,11 +729,11 @@ function createStyles(colors: ThemeColors) {
     },
     metricValue: {
       color: colors.text,
-      fontSize: 26,
+      fontSize: typography.metric,
       fontWeight: "800",
     },
     metricValueProminent: {
-      fontSize: 34,
+      fontSize: typography.metricProminent,
     },
     tabularNumbers: {
       fontVariant: ["tabular-nums"],
@@ -667,7 +742,9 @@ function createStyles(colors: ThemeColors) {
       alignItems: "center",
       backgroundColor: colors.brand,
       borderRadius: 14,
+      justifyContent: "center",
       minHeight: 48,
+      minWidth: 48,
       paddingHorizontal: 18,
       paddingVertical: 14,
     },
@@ -718,7 +795,9 @@ function createStyles(colors: ThemeColors) {
       borderColor: colors.border,
       borderRadius: 14,
       borderWidth: 1,
+      justifyContent: "center",
       minHeight: 48,
+      minWidth: 48,
       paddingHorizontal: 18,
       paddingVertical: 14,
     },

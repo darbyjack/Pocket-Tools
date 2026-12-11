@@ -7,6 +7,11 @@ test("omits the app toolbar title when the page already names the app", () => {
   assert.equal(shouldShowRunnerTitle("Tip Splitter", "Tip Splitter"), false);
 });
 
+test("ignores surrounding whitespace when comparing titles", () => {
+  assert.equal(shouldShowRunnerTitle("Tip Splitter", "  Tip Splitter  "), false);
+  assert.equal(shouldShowRunnerTitle("  Tip Splitter  ", "Tip Splitter"), false);
+});
+
 test("keeps the app title when the page is a distinct sub-screen", () => {
   assert.equal(shouldShowRunnerTitle("Tip Splitter", "History"), true);
 });

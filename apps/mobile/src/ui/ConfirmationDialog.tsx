@@ -1,5 +1,7 @@
+import { useEffect, useRef } from "react";
 import {
   AccessibilityInfo,
+  Animated,
   Modal,
   Pressable,
   ScrollView,
@@ -9,8 +11,11 @@ import {
   View,
 } from "react-native";
 
+import { triggerHaptic } from "../runtime/haptics.ts";
 import type { ConfirmationDialogConfig } from "./confirmation-dialog-actions";
+import { MOTION_DURATIONS, easeOutCubic, entranceStartProgress, motionDuration } from "./motion.ts";
 import { useThemeStyles } from "./ThemeProvider";
+import { useReduceMotion } from "./use-reduce-motion.ts";
 import { radii, spacing, type ThemeColors } from "./theme";
 
 export interface ConfirmationDialogProps {
@@ -21,6 +26,31 @@ export interface ConfirmationDialogProps {
 export function ConfirmationDialog({ confirmation, onDismiss }: ConfirmationDialogProps) {
   const { height } = useWindowDimensions();
   const styles = useThemeStyles(createStyles);
+  const reduceMotion = useReduceMotion();
+  const entrance = useRef(new Animated.Value(entranceStartProgress(reduceMotion))).current;
+  const isVisible = confirmation !== null;
+
+  // Card entrance sits on top of the Modal fade: a restrained scale/opacity
+  // settle. Reduced motion rests at progress 1 (Modal fade still applies
+  // at the platform level, independent of this value).
+  useEffect(() => {
+    if (!isVisible) return;
+    if (reduceMotion) {
+      entrance.setValue(1);
+      return;
+    }
+    entrance.setValue(0);
+    const animation = Animated.timing(entrance, {
+      duration: motionDuration(MOTION_DURATIONS.entrance, reduceMotion),
+      easing: easeOutCubic,
+      toValue: 1,
+      useNativeDriver: true,
+    });
+    animation.start();
+    return () => {
+      animation.stop();
+    };
+  }, [entrance, isVisible, reduceMotion]);
 
   const announceDialogTitle = () => {
     if (confirmation !== null) AccessibilityInfo.announceForAccessibility(confirmation.title);
@@ -36,10 +66,24 @@ export function ConfirmationDialog({ confirmation, onDismiss }: ConfirmationDial
     >
       <View style={styles.backdrop}>
         {confirmation === null ? null : (
-          <View
+          <Animated.View
             accessibilityViewIsModal
             importantForAccessibility="yes"
-            style={[styles.dialog, { maxHeight: height * 0.9 }]}
+            style={[
+              styles.dialog,
+              {
+                maxHeight: height * 0.9,
+                opacity: entrance,
+                transform: [
+                  {
+                    scale: entrance.interpolate({
+                      inputRange: [0, 1],
+                      outputRange: [0.97, 1],
+                    }),
+                  },
+                ],
+              },
+            ]}
           >
             <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
               <Text accessible accessibilityRole="header" style={styles.title}>
@@ -53,6 +97,9 @@ export function ConfirmationDialog({ confirmation, onDismiss }: ConfirmationDial
                     accessibilityRole="button"
                     key={action.label}
                     onPress={() => {
+                      if (action.intent === "destructive") {
+                        triggerHaptic("destructiveConfirm");
+                      }
                       onDismiss();
                       action.onPress();
                     }}
@@ -77,7 +124,7 @@ export function ConfirmationDialog({ confirmation, onDismiss }: ConfirmationDial
                 ))}
               </View>
             </ScrollView>
-          </View>
+          </Animated.View>
         )}
       </View>
     </Modal>

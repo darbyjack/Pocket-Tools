@@ -1,9 +1,11 @@
-import { useMemo, useState } from "react";
-import { FlatList, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Animated, FlatList, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 
 import legalNotices from "../generated/legal-notices.json";
 import { useTheme, useThemeStyles } from "./ThemeProvider";
 import { matchesLicenseSearch, parseLicenseNoticeSections } from "./license-notice-sections";
+import { MOTION_DURATIONS, easeOutCubic, entranceStartProgress, motionDuration } from "./motion.ts";
+import { useReduceMotion } from "./use-reduce-motion.ts";
 import { radii, spacing, typography, type ThemeColors } from "./theme";
 
 export interface OpenSourceLicensesProps {
@@ -19,6 +21,7 @@ interface LicenseListEntry {
 export function OpenSourceLicenses({ onBack }: OpenSourceLicensesProps) {
   const theme = useTheme();
   const styles = useThemeStyles(createStyles);
+  const reduceMotion = useReduceMotion();
   const [query, setQuery] = useState("");
   const [expanded, setExpanded] = useState<ReadonlySet<string>>(() => new Set());
   const entries = useMemo<readonly LicenseListEntry[]>(
@@ -41,7 +44,10 @@ export function OpenSourceLicenses({ onBack }: OpenSourceLicensesProps) {
     ],
     [],
   );
-  const filteredEntries = entries.filter((entry) => matchesLicenseSearch(entry, query));
+  const filteredEntries = useMemo(
+    () => entries.filter((entry) => matchesLicenseSearch(entry, query)),
+    [entries, query],
+  );
 
   const toggleEntry = (key: string) => {
     setExpanded((current) => {
@@ -105,40 +111,96 @@ export function OpenSourceLicenses({ onBack }: OpenSourceLicensesProps) {
           <Text style={styles.emptyStateText}>Clear search and show all licenses</Text>
         </Pressable>
       }
-      renderItem={({ item }) => {
-        const isExpanded = expanded.has(item.key);
-        return (
-          <View style={styles.section}>
-            <Pressable
-              accessibilityRole="button"
-              accessibilityState={{ expanded: isExpanded }}
-              onPress={() => toggleEntry(item.key)}
-              style={styles.sectionToggle}
-            >
-              <View style={styles.sectionTitleGroup}>
-                <Text style={styles.sectionTitle}>{item.title}</Text>
-                <Text style={styles.sectionHint}>
-                  {isExpanded ? "Hide license text" : "View license text and attribution"}
-                </Text>
-              </View>
-              <Text
-                accessibilityLabel={isExpanded ? "Expanded" : "Collapsed"}
-                style={styles.chevron}
-              >
-                {isExpanded ? "−" : "+"}
-              </Text>
-            </Pressable>
-            {isExpanded ? (
-              <View style={styles.licenseCard}>
-                <Text selectable style={styles.licenseText}>
-                  {item.text}
-                </Text>
-              </View>
-            ) : null}
-          </View>
-        );
-      }}
+      renderItem={({ item }) => (
+        <LicenseEntry
+          isExpanded={expanded.has(item.key)}
+          item={item}
+          onToggle={() => toggleEntry(item.key)}
+          reduceMotion={reduceMotion}
+          styles={styles}
+        />
+      )}
     />
+  );
+}
+
+function LicenseEntry({
+  isExpanded,
+  item,
+  onToggle,
+  reduceMotion,
+  styles,
+}: {
+  readonly isExpanded: boolean;
+  readonly item: LicenseListEntry;
+  readonly onToggle: () => void;
+  readonly reduceMotion: boolean;
+  readonly styles: ReturnType<typeof createStyles>;
+}) {
+  const progress = useRef(new Animated.Value(entranceStartProgress(reduceMotion))).current;
+
+  // Expansion fades/slides the license card in; collapsing unmounts it
+  // immediately (no exit animation). Reduced motion rests at progress 1.
+  useEffect(() => {
+    if (!isExpanded) return;
+    if (reduceMotion) {
+      progress.setValue(1);
+      return;
+    }
+    progress.setValue(0);
+    const animation = Animated.timing(progress, {
+      duration: motionDuration(MOTION_DURATIONS.expansion, reduceMotion),
+      easing: easeOutCubic,
+      toValue: 1,
+      useNativeDriver: true,
+    });
+    animation.start();
+    return () => {
+      animation.stop();
+    };
+  }, [isExpanded, progress, reduceMotion]);
+
+  return (
+    <View style={styles.section}>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityState={{ expanded: isExpanded }}
+        onPress={onToggle}
+        style={styles.sectionToggle}
+      >
+        <View style={styles.sectionTitleGroup}>
+          <Text style={styles.sectionTitle}>{item.title}</Text>
+          <Text style={styles.sectionHint}>
+            {isExpanded ? "Hide license text" : "View license text and attribution"}
+          </Text>
+        </View>
+        <Text accessibilityLabel={isExpanded ? "Expanded" : "Collapsed"} style={styles.chevron}>
+          {isExpanded ? "−" : "+"}
+        </Text>
+      </Pressable>
+      {isExpanded ? (
+        <Animated.View
+          style={[
+            styles.licenseCard,
+            {
+              opacity: progress,
+              transform: [
+                {
+                  translateY: progress.interpolate({
+                    inputRange: [0, 1],
+                    outputRange: [6, 0],
+                  }),
+                },
+              ],
+            },
+          ]}
+        >
+          <Text selectable style={styles.licenseText}>
+            {item.text}
+          </Text>
+        </Animated.View>
+      ) : null}
+    </View>
   );
 }
 
@@ -159,6 +221,7 @@ function createStyles(colors: ThemeColors) {
       gap: 14,
     },
     backButton: {
+      minWidth: 48,
       backgroundColor: colors.surface,
       borderColor: colors.border,
       borderRadius: radii.button,
@@ -205,6 +268,7 @@ function createStyles(colors: ThemeColors) {
       gap: 8,
     },
     sectionToggle: {
+      minWidth: 48,
       alignItems: "center",
       backgroundColor: colors.surface,
       borderColor: colors.border,
@@ -249,6 +313,7 @@ function createStyles(colors: ThemeColors) {
       lineHeight: 18,
     },
     emptyState: {
+      minWidth: 48,
       alignItems: "center",
       backgroundColor: colors.surface,
       borderColor: colors.border,

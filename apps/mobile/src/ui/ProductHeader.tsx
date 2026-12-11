@@ -16,7 +16,9 @@ export function ProductHeader({ onSettings }: { readonly onSettings: () => void 
         source={require("../../assets/icon.png")}
         style={styles.logo}
       />
-      <Text style={styles.title}>Pocket Tools</Text>
+      <Text accessibilityRole="header" style={styles.title}>
+        Pocket Tools
+      </Text>
       <Pressable
         accessibilityLabel="Settings"
         accessibilityRole="button"
@@ -49,16 +51,19 @@ function createStyles(colors: ThemeColors) {
       flexShrink: 1,
       fontSize: 28,
       fontWeight: "800",
-      minWidth: 160,
+      // No minWidth floor: at maximum font scaling the title must be free to
+      // shrink below 160dp and wrap "Pocket" / "Tools" at the word boundary
+      // (the container already wraps) instead of overflowing mid-word.
+      minWidth: 0,
     },
     settingsButton: {
       alignItems: "center",
       borderColor: colors.border,
       borderRadius: 14,
       borderWidth: 1,
-      height: 48,
       justifyContent: "center",
-      width: 48,
+      minHeight: 48,
+      minWidth: 48,
     },
     settingsPressed: {
       backgroundColor: colors.surfaceMuted,

@@ -2025,14 +2025,6 @@
     },
     {
       "ecosystem": "npm",
-      "name": "expo-system-ui",
-      "version": "58.0.7",
-      "declaredLicense": "MIT",
-      "concludedLicense": "MIT",
-      "purl": "pkg:npm/expo-system-ui@58.0.7"
-    },
-    {
-      "ecosystem": "npm",
       "name": "expo-updates-interface",
       "version": "58.0.1",
       "declaredLicense": "MIT",

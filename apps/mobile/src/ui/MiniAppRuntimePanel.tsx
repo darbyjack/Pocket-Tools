@@ -6,7 +6,7 @@ import { useMiniApp } from "../useMiniApp";
 import { ErrorNotice } from "./ErrorNotice";
 import { FeedbackNotice } from "./FeedbackNotice";
 import { MiniAppRenderer } from "./MiniAppRenderer";
-import { useThemeStyles } from "./ThemeProvider";
+import { useTheme, useThemeStyles } from "./ThemeProvider";
 import { spacing, type ThemeColors } from "./theme";
 
 export interface MiniAppRuntimePanelProps {
@@ -37,6 +37,7 @@ export function MiniAppRuntimePanel({
   onBack,
 }: MiniAppRuntimePanelProps) {
   const styles = useThemeStyles(createStyles);
+  const { colors } = useTheme();
   const {
     error,
     feedback,
@@ -94,7 +95,7 @@ export function MiniAppRuntimePanel({
   if (loading) {
     return (
       <View style={styles.centered}>
-        <ActivityIndicator size="large" />
+        <ActivityIndicator color={colors.brand} size="large" />
         <Text style={styles.loadingText}>Opening…</Text>
       </View>
     );

@@ -64,7 +64,7 @@ import { useTheme, useThemeStyles } from "./src/ui/ThemeProvider";
 import { radii, type ThemeColors } from "./src/ui/theme";
 
 export default function App() {
-  const { colorScheme } = useTheme();
+  const { colorScheme, colors } = useTheme();
   const styles = useThemeStyles(createStyles);
   const [apps, setApps] = useState<readonly InstalledMiniApp[]>([]);
   const [route, setRoute] = useState<AppRoute>({ name: "library" });
@@ -314,7 +314,7 @@ export default function App() {
   if (loading) {
     content = (
       <View style={styles.centered}>
-        <ActivityIndicator size="large" />
+        <ActivityIndicator color={colors.brand} size="large" />
         <Text style={styles.loadingText}>Opening Pocket Tools…</Text>
       </View>
     );

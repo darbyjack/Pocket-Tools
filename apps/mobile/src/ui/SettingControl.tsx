@@ -18,6 +18,7 @@ import {
 } from "../runtime/date-values.ts";
 import type { NumberInputDecimalPlaces } from "../runtime/sdk12-number-input-model.ts";
 import { moneyCurrencySymbol } from "../runtime/display-format.ts";
+import { triggerHaptic } from "../runtime/haptics.ts";
 import { normalizeMultiSelectValue, selectValueKey } from "../runtime/sdk12-multiselect.ts";
 import {
   DEFAULT_MULTILINE_LINES,
@@ -75,6 +76,9 @@ export function SettingControl({
           )}
         </View>
         <Switch
+          {...(definition.description === undefined
+            ? {}
+            : { accessibilityHint: definition.description })}
           accessibilityLabel={label}
           value={value === true}
           onValueChange={(nextValue) => void onChange(name, nextValue)}
@@ -99,7 +103,10 @@ export function SettingControl({
                 accessibilityLabel={`${label}: ${option.label}`}
                 accessibilityRole="button"
                 accessibilityState={{ selected }}
-                onPress={() => void onChange(name, option.value)}
+                onPress={() => {
+                  triggerHaptic("selection");
+                  void onChange(name, option.value);
+                }}
                 style={[styles.option, selected && styles.optionSelected]}
               >
                 <Text style={[styles.optionText, selected && styles.optionTextSelected]}>
@@ -235,7 +242,10 @@ function MultiSelectSetting({ name, definition, value, label, onChange }: MultiS
               accessibilityRole="checkbox"
               accessibilityState={{ checked: selected, disabled }}
               disabled={disabled}
-              onPress={() => toggle(key, selected)}
+              onPress={() => {
+                triggerHaptic("selection");
+                toggle(key, selected);
+              }}
               style={[
                 styles.option,
                 selected && styles.optionSelected,
@@ -251,6 +261,7 @@ function MultiSelectSetting({ name, definition, value, label, onChange }: MultiS
       </View>
       <View style={styles.multiSelectActions}>
         <Pressable
+          accessibilityLabel="Discard changes"
           accessibilityRole="button"
           accessibilityState={{ disabled: !changed }}
           disabled={!changed}
@@ -261,6 +272,7 @@ function MultiSelectSetting({ name, definition, value, label, onChange }: MultiS
         </Pressable>
         <Pressable
           accessibilityHint={valid ? "Save selected options" : selectionHint}
+          accessibilityLabel="Apply selected options"
           accessibilityRole="button"
           accessibilityState={{ disabled: !changed || !valid }}
           disabled={!changed || !valid}
@@ -418,8 +430,13 @@ function TextSetting({
       <TextInput
         {...(multiline ? { accessibilityHint: "Enter multiple lines of text" } : {})}
         accessibilityLabel={label}
+        // Multiline: the return key inserts a newline instead of submitting
+        // and blurring. Single-line: "done" submits and commits on blur,
+        // which keeps the focused-state bookkeeping below consistent.
+        {...(multiline ? { blurOnSubmit: false } : {})}
         {...(definition.maxLength === undefined ? {} : { maxLength: definition.maxLength })}
         multiline={multiline}
+        returnKeyType={multiline ? "default" : "done"}
         {...(multiline ? { numberOfLines: visibleLines, scrollEnabled: true } : {})}
         onBlur={commit}
         onChangeText={(nextDraft) => {
@@ -511,6 +528,7 @@ function NumberSetting({
       setDraft(formatNumberInputValue(value, decimalPlaces));
       return;
     }
+    triggerHaptic("stepper");
     publish(nextValue);
   };
 
@@ -532,8 +550,11 @@ function NumberSetting({
     <TextInput
       accessibilityHint={accessibilityHint}
       accessibilityLabel={label}
+      autoCapitalize="none"
+      autoCorrect={false}
       inputMode={decimalPlaces === 0 ? "numeric" : "decimal"}
       keyboardType={decimalPlaces === 0 ? "number-pad" : "decimal-pad"}
+      returnKeyType="done"
       onBlur={commit}
       onChangeText={(nextDraft) => {
         setDraft(nextDraft);
@@ -562,7 +583,13 @@ function NumberSetting({
   );
 
   return (
-    <View style={[styles.field, compact ? styles.compactField : null]}>
+    <View
+      style={[
+        styles.field,
+        compact ? styles.compactField : null,
+        compact && styles.compactNumberField,
+      ]}
+    >
       <Text style={styles.label}>{label}</Text>
       {definition.description === undefined ? null : (
         <Text style={styles.description}>{definition.description}</Text>
@@ -617,6 +644,13 @@ function createStyles(colors: ThemeColors) {
       flexGrow: 1,
       minWidth: 150,
     },
+    // A compact number row needs 48dp stepper + gap + a three-digit value at
+    // large font scales + gap + 48dp stepper (~196dp). Below that floor the
+    // field stacks full-width (parent row wraps) instead of crushing the
+    // input or the stepper touch targets.
+    compactNumberField: {
+      minWidth: 200,
+    },
     toggleRow: {
       alignItems: "center",
       flexDirection: "row",
@@ -626,6 +660,7 @@ function createStyles(colors: ThemeColors) {
     copy: {
       flex: 1,
       gap: 4,
+      minWidth: 0,
     },
     label: {
       color: colors.text,
@@ -660,11 +695,17 @@ function createStyles(colors: ThemeColors) {
     numberInputRow: {
       alignItems: "stretch",
       flexDirection: "row",
+      // If a parent ever forces this row narrower than steppers + a
+      // three-digit value, a stepper wraps intact to the next line rather
+      // than the value input being crushed below a usable width.
+      flexWrap: "wrap",
       gap: 8,
     },
     numberInput: {
       flex: 1,
-      minWidth: 48,
+      // Room for three digits plus padding at 100% font scale; the
+      // TextInput scrolls horizontally past this instead of clipping.
+      minWidth: 64,
     },
     moneyInput: {
       alignItems: "center",
@@ -716,6 +757,7 @@ function createStyles(colors: ThemeColors) {
       borderRadius: radii.button,
       borderWidth: 1,
       minHeight: 48,
+      minWidth: 48,
       paddingHorizontal: 14,
       paddingVertical: 13,
     },
@@ -734,7 +776,11 @@ function createStyles(colors: ThemeColors) {
       borderColor: colors.border,
       borderRadius: radii.button,
       borderWidth: 1,
+      // A short chip label plus padding could otherwise be under 48dp wide.
+      flexShrink: 1,
+      maxWidth: "100%",
       minHeight: 48,
+      minWidth: 48,
       paddingHorizontal: 14,
       paddingVertical: 11,
     },
@@ -756,6 +802,7 @@ function createStyles(colors: ThemeColors) {
     },
     multiSelectActions: {
       flexDirection: "row",
+      flexWrap: "wrap",
       gap: 8,
       justifyContent: "flex-end",
     },
@@ -765,6 +812,7 @@ function createStyles(colors: ThemeColors) {
       borderRadius: radii.button,
       borderWidth: 1,
       minHeight: 48,
+      minWidth: 48,
       paddingHorizontal: 14,
       paddingVertical: 10,
     },
@@ -778,11 +826,12 @@ function createStyles(colors: ThemeColors) {
       backgroundColor: colors.brand,
       borderRadius: radii.button,
       minHeight: 48,
+      minWidth: 48,
       paddingHorizontal: 14,
       paddingVertical: 10,
     },
     applyActionText: {
-      color: colors.surface,
+      color: colors.onBrand,
       fontSize: 14,
       fontWeight: "700",
     },

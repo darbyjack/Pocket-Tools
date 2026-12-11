@@ -235,6 +235,7 @@ function createStyles(colors: ThemeColors) {
       fontWeight: "800",
     },
     secondaryButton: {
+      minWidth: 48,
       backgroundColor: colors.surface,
       borderColor: colors.border,
       borderRadius: radii.button,
@@ -267,6 +268,7 @@ function createStyles(colors: ThemeColors) {
       gap: 9,
     },
     actionButton: {
+      minWidth: 48,
       backgroundColor: colors.surface,
       borderColor: colors.border,
       borderRadius: radii.button,
