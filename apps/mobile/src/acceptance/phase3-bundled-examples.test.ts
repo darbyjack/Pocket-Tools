@@ -31,6 +31,10 @@ test("Bathroom Pay demonstrates compact steppers and semantic active button styl
   assert.match(source, /emphasis: "prominent"/u);
   assert.match(source, /tone: activeTrip === null \? "primary" : "secondary"/u);
   assert.match(source, /active: activeTrip !== null/u);
+  // Host Previous/Back (and hardware Back) own navigation back; in-page
+  // "Back to timer" navigation buttons were redundant, so they are gone
+  // from the bundled script (generic ui.navigation stays available).
+  assert.doesNotMatch(source, /Back to timer/u);
 });
 
 test("embedded QuickJS renders SDK 1.2 tones and active action state in both bundled tools", async () => {

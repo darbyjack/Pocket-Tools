@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ElementRef, type RefObject } from "react";
 import {
   Alert,
   Keyboard,
@@ -38,10 +38,11 @@ import {
   progressVisualText,
 } from "../runtime/sdk12-progress.ts";
 import { HostIcon } from "./HostIcon.tsx";
-import type { KeyboardResultItem } from "./keyboard-results-visibility.ts";
+import type { InlineResultsLayout, KeyboardResultItem } from "./keyboard-results-visibility.ts";
 import { ListItemControl } from "./ListItemControl.tsx";
 import { layoutTitleLines } from "./responsive-loading-title.ts";
 import { SettingControl } from "./SettingControl.tsx";
+import { summaryEntryFlexBasis } from "./summary-layout.ts";
 import { useThemeStyles } from "./ThemeProvider.tsx";
 import { typography, type ThemeColors } from "./theme.ts";
 
@@ -52,6 +53,12 @@ interface MiniAppRendererProps {
   readonly timers: Readonly<Record<string, TimerSnapshot>>;
   /** Suppresses the inline results strip; the host docks it above the keyboard instead. */
   readonly hideKeyboardResultsStrip?: boolean;
+  /**
+   * Reports the layout of the container holding the first live metric so
+   * the host can dock results only while that container is off-screen.
+   * `null` means the page has no live metric. Omit to disable reporting.
+   */
+  readonly onInlineResultsLayout?: (layout: InlineResultsLayout | null) => void;
   readonly onAction: (action: string, input?: SerializableValue) => Promise<void>;
   readonly onNavigate: (screen: string, input?: SerializableValue) => Promise<void>;
   readonly onSettingChange: (
@@ -67,6 +74,7 @@ export function MiniAppRenderer({
   settingValues,
   timers,
   hideKeyboardResultsStrip,
+  onInlineResultsLayout,
   onAction,
   onNavigate,
   onSettingChange,
@@ -103,8 +111,77 @@ export function MiniAppRenderer({
 
   const liveMetrics = keyboardVisible ? collectLiveMetrics(page.children) : [];
 
+  const inlineLayoutReporting = onInlineResultsLayout !== undefined;
+  const allLiveMetrics = inlineLayoutReporting ? collectLiveMetrics(page.children) : [];
+  const firstLiveMetric = allLiveMetrics[0];
+  const lastLiveMetric = allLiveMetrics.at(-1);
+  const pageRef = useRef<ElementRef<typeof View>>(null);
+  const pageTopRef = useRef<number | undefined>(undefined);
+  const firstMetricRef = useRef<ElementRef<typeof Text> | null>(null);
+  const lastMetricRef = useRef<ElementRef<typeof Text> | null>(null);
+  const measureInlineResults = useCallback(() => {
+    if (onInlineResultsLayout === undefined) return;
+    const pageNode = pageRef.current;
+    const firstNode = firstMetricRef.current;
+    if (pageNode === null || firstNode === null) return;
+    firstNode.measureLayout(
+      pageNode,
+      (_x, y, _width, height) => {
+        const finish = (bottomDp: number) => {
+          const pageTop = pageTopRef.current;
+          if (pageTop === undefined) return;
+          onInlineResultsLayout({ topDp: pageTop + y, heightDp: Math.max(bottomDp - y, 0) });
+        };
+        const lastNode = lastMetricRef.current;
+        if (lastNode === null || lastNode === firstNode) {
+          finish(y + height);
+          return;
+        }
+        lastNode.measureLayout(
+          pageNode,
+          (_lx, ly, _lw, lh) => finish(ly + lh),
+          () => undefined,
+        );
+      },
+      () => undefined,
+    );
+  }, [onInlineResultsLayout]);
+
+  useEffect(() => {
+    if (!inlineLayoutReporting) return;
+    if (firstLiveMetric === undefined) {
+      onInlineResultsLayout?.(null);
+      return;
+    }
+    measureInlineResults();
+  }, [
+    firstLiveMetric,
+    inlineLayoutReporting,
+    keyboardVisible,
+    lastLiveMetric,
+    measureInlineResults,
+    onInlineResultsLayout,
+    page,
+  ]);
+
+  const probeRefs = inlineLayoutReporting
+    ? {
+        firstRef: firstMetricRef,
+        lastRef: lastMetricRef,
+        firstNode: firstLiveMetric,
+        lastNode: lastLiveMetric,
+      }
+    : undefined;
+
   return (
-    <View style={[styles.page, keyboardVisible ? styles.pageKeyboardVisible : null]}>
+    <View
+      onLayout={(event) => {
+        pageTopRef.current = event.nativeEvent.layout.y;
+        measureInlineResults();
+      }}
+      ref={pageRef}
+      style={[styles.page, keyboardVisible ? styles.pageKeyboardVisible : null]}
+    >
       {liveMetrics.length === 0 || hideKeyboardResultsStrip === true ? null : (
         <KeyboardResultsStrip
           items={liveMetrics.map((metric) => ({
@@ -131,6 +208,7 @@ export function MiniAppRenderer({
           onNavigate={onNavigate}
           onSettingChange={onSettingChange}
           compactFields={keyboardVisible}
+          probeRefs={probeRefs}
         />
       ))}
     </View>
@@ -198,8 +276,16 @@ function useClock(active: boolean): number {
   return now;
 }
 
+interface MetricProbeRefs {
+  readonly firstRef: RefObject<ElementRef<typeof Text> | null>;
+  readonly lastRef: RefObject<ElementRef<typeof Text> | null>;
+  readonly firstNode: unknown;
+  readonly lastNode: unknown;
+}
+
 interface NodeViewProps {
   readonly node: DormantRenderableNode;
+  readonly probeRefs?: MetricProbeRefs | undefined;
   readonly settings: Readonly<Record<string, SettingDefinition>>;
   readonly settingValues: Readonly<Record<string, SerializableValue>>;
   readonly timers: Readonly<Record<string, TimerSnapshot>>;
@@ -226,6 +312,7 @@ function NodeView(props: NodeViewProps) {
     onNavigate,
     onSettingChange,
     compactFields,
+    probeRefs,
   } = props;
 
   const renderChildren = (
@@ -244,6 +331,7 @@ function NodeView(props: NodeViewProps) {
         onNavigate={onNavigate}
         onSettingChange={onSettingChange}
         compactFields={childCompactFields}
+        probeRefs={probeRefs}
       />
     ));
 
@@ -358,6 +446,13 @@ function NodeView(props: NodeViewProps) {
           <Text style={styles.metricLabel}>{node.label}</Text>
           <Text
             maxFontSizeMultiplier={1.6}
+            ref={
+              probeRefs !== undefined && node === probeRefs.firstNode
+                ? probeRefs.firstRef
+                : probeRefs !== undefined && node === probeRefs.lastNode
+                  ? probeRefs.lastRef
+                  : undefined
+            }
             style={[
               styles.metricValue,
               styles.tabularNumbers,
@@ -496,7 +591,10 @@ function NodeView(props: NodeViewProps) {
                   accessibilityLabel={`${entry.label}: ${formattedValue}`}
                   accessibilityRole="text"
                   key={entry.label}
-                  style={styles.summaryEntry}
+                  style={[
+                    styles.summaryEntry,
+                    { flexBasis: summaryEntryFlexBasis(node.values.length) },
+                  ]}
                 >
                   <Text style={styles.summaryLabel}>{entry.label}</Text>
                   <Text

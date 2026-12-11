@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
   BackHandler,
@@ -18,7 +18,9 @@ import { ErrorNotice } from "./ErrorNotice";
 import { FeedbackNotice } from "./FeedbackNotice";
 import {
   decideKeyboardResultsPlacement,
+  isInlineRangeVisible,
   type DockedKeyboardResults,
+  type InlineResultsLayout,
 } from "./keyboard-results-visibility";
 import { MiniAppRenderer } from "./MiniAppRenderer";
 import { useTheme, useThemeStyles } from "./ThemeProvider";
@@ -45,6 +47,15 @@ export interface MiniAppRuntimePanelProps {
    */
   readonly dockKeyboardResults?: boolean;
   readonly onDockedKeyboardResultsChange?: (dock: DockedKeyboardResults | null) => void;
+  /**
+   * Scroll viewport of the host ScrollView in content coordinates (dp).
+   * Together with the reported inline-results layout this decides whether
+   * the inline metrics are already visible, in which case nothing docks.
+   * Omit (editor previews) to keep the dock-whenever-keyboard-is-up
+   * behaviour.
+   */
+  readonly keyboardResultsScrollOffsetY?: number | undefined;
+  readonly keyboardResultsViewportHeightDp?: number | undefined;
 }
 
 export function MiniAppRuntimePanel({
@@ -59,6 +70,8 @@ export function MiniAppRuntimePanel({
   onBack,
   dockKeyboardResults,
   onDockedKeyboardResultsChange,
+  keyboardResultsScrollOffsetY,
+  keyboardResultsViewportHeightDp,
 }: MiniAppRuntimePanelProps) {
   const styles = useThemeStyles(createStyles);
   const { colors } = useTheme();
@@ -136,11 +149,26 @@ export function MiniAppRuntimePanel({
       keyboardVisible &&
       dockLiveMetrics.some((metric) => metric.liveTimer !== undefined),
   );
+  const [inlineResultsLayout, setInlineResultsLayout] = useState<InlineResultsLayout | null>(null);
+  const [panelTopDp, setPanelTopDp] = useState<number | null>(null);
+  const handleInlineResultsLayout = useCallback((layout: InlineResultsLayout | null) => {
+    setInlineResultsLayout(layout);
+  }, []);
+  const inlineResultsVisible =
+    inlineResultsLayout === null || panelTopDp === null
+      ? undefined
+      : isInlineRangeVisible({
+          rangeTopDp: panelTopDp + inlineResultsLayout.topDp,
+          rangeHeightDp: inlineResultsLayout.heightDp,
+          scrollOffsetY: keyboardResultsScrollOffsetY,
+          viewportHeightDp: keyboardResultsViewportHeightDp,
+        });
   const dockDecision = decideKeyboardResultsPlacement({
     keyboardVisible,
     resultCount: dockLiveMetrics.length,
     dockEnabled: dockKeyboardResults === true,
     windowHeightDp: windowHeight,
+    inlineResultsVisible,
   });
   const dockPayload: DockedKeyboardResults | null =
     dockDecision.placement === "docked"
@@ -200,7 +228,7 @@ export function MiniAppRuntimePanel({
   }
 
   return (
-    <View style={styles.runtime}>
+    <View onLayout={(event) => setPanelTopDp(event.nativeEvent.layout.y)} style={styles.runtime}>
       {feedback === null ? null : <FeedbackNotice message={feedback} onDismiss={dismissFeedback} />}
       <MiniAppRenderer
         page={page}
@@ -208,6 +236,7 @@ export function MiniAppRuntimePanel({
         settingValues={snapshot.settings}
         timers={snapshot.timers}
         hideKeyboardResultsStrip={dockKeyboardResults === true}
+        onInlineResultsLayout={handleInlineResultsLayout}
         onAction={invokeAction}
         onNavigate={navigate}
         onSettingChange={updateSetting}

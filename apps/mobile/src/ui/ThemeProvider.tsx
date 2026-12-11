@@ -82,6 +82,11 @@ export function ThemeProvider({ children }: { readonly children: ReactNode }) {
     [colorScheme, error, mode, ready, setMode],
   );
 
+  // Until the persisted mode settles, the resolved palette is the system
+  // scheme; rendering children now would flash the wrong palette on
+  // cold start when the persisted preference differs from the system.
+  if (!ready) return null;
+
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }
 
