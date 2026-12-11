@@ -74,3 +74,5 @@ diagnostic-exports/
 *.iml
 .DS_Store
 Thumbs.db
+
+phase4-results/

@@ -12,7 +12,7 @@ import {
 import { ErrorNotice } from "./ErrorNotice.tsx";
 import { ScreenScrollView } from "./ScreenScrollView.tsx";
 import { StatusBadge } from "./StatusBadge.tsx";
-import { useThemeStyles } from "./ThemeProvider.tsx";
+import { useTheme, useThemeStyles } from "./ThemeProvider.tsx";
 import { radii, spacing, typography, type ThemeColors } from "./theme.ts";
 
 export interface NotificationSettingsProps {
@@ -21,6 +21,7 @@ export interface NotificationSettingsProps {
 
 export function NotificationSettings({ onBack }: NotificationSettingsProps) {
   const styles = useThemeStyles(createStyles);
+  const { colors } = useTheme();
   const [status, setStatus] = useState<HostNotificationStatus | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -76,7 +77,7 @@ export function NotificationSettings({ onBack }: NotificationSettingsProps) {
 
       {status === null && busy ? (
         <View style={styles.loading}>
-          <ActivityIndicator />
+          <ActivityIndicator color={colors.brand} />
           <Text style={styles.muted}>Checking Android notification settings…</Text>
         </View>
       ) : null}
@@ -226,6 +227,7 @@ function createStyles(colors: ThemeColors) {
       gap: 14,
     },
     backButton: {
+      minWidth: 48,
       backgroundColor: colors.surface,
       borderColor: colors.border,
       borderRadius: radii.button,
@@ -285,6 +287,7 @@ function createStyles(colors: ThemeColors) {
       gap: 9,
     },
     actionButton: {
+      minWidth: 48,
       backgroundColor: colors.surface,
       borderColor: colors.border,
       borderRadius: radii.button,

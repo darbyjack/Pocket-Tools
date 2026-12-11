@@ -1,12 +1,27 @@
-import { useEffect } from "react";
-import { ActivityIndicator, BackHandler, StyleSheet, Text, View } from "react-native";
+import { useEffect, useRef, useState } from "react";
+import {
+  ActivityIndicator,
+  BackHandler,
+  Keyboard,
+  StyleSheet,
+  Text,
+  View,
+  useWindowDimensions,
+} from "react-native";
 
 import type { MiniAppInspection, SerializableValue } from "../model";
+import { formatDisplayValue } from "../runtime/display-format";
+import { collectLiveMetrics } from "../runtime/keyboard-results";
+import { metricValue } from "../runtime/protocol";
 import { useMiniApp } from "../useMiniApp";
 import { ErrorNotice } from "./ErrorNotice";
 import { FeedbackNotice } from "./FeedbackNotice";
+import {
+  decideKeyboardResultsPlacement,
+  type DockedKeyboardResults,
+} from "./keyboard-results-visibility";
 import { MiniAppRenderer } from "./MiniAppRenderer";
-import { useThemeStyles } from "./ThemeProvider";
+import { useTheme, useThemeStyles } from "./ThemeProvider";
 import { spacing, type ThemeColors } from "./theme";
 
 export interface MiniAppRuntimePanelProps {
@@ -23,6 +38,13 @@ export interface MiniAppRuntimePanelProps {
     flushPendingSettingUpdates: () => Promise<void>,
   ) => void;
   readonly onBack?: () => void;
+  /**
+   * Reports live keyboard results for the host to dock above the soft
+   * keyboard (outside the scroll content) instead of showing them inline
+   * at the top of the page, where they scroll off-screen mid-page.
+   */
+  readonly dockKeyboardResults?: boolean;
+  readonly onDockedKeyboardResultsChange?: (dock: DockedKeyboardResults | null) => void;
 }
 
 export function MiniAppRuntimePanel({
@@ -35,8 +57,11 @@ export function MiniAppRuntimePanel({
   onPageTitleChange,
   onNavigationStateChange,
   onBack,
+  dockKeyboardResults,
+  onDockedKeyboardResultsChange,
 }: MiniAppRuntimePanelProps) {
   const styles = useThemeStyles(createStyles);
+  const { colors } = useTheme();
   const {
     error,
     feedback,
@@ -89,12 +114,66 @@ export function MiniAppRuntimePanel({
     return () => subscription.remove();
   }, [canGoBack, flushPendingSettingUpdates, goBack, onBack, source]);
 
+  const { height: windowHeight } = useWindowDimensions();
+  const [keyboardVisible, setKeyboardVisible] = useState(false);
+
+  useEffect(() => {
+    const showSubscription = Keyboard.addListener("keyboardDidShow", () =>
+      setKeyboardVisible(true),
+    );
+    const hideSubscription = Keyboard.addListener("keyboardDidHide", () =>
+      setKeyboardVisible(false),
+    );
+    return () => {
+      showSubscription.remove();
+      hideSubscription.remove();
+    };
+  }, []);
+
+  const dockLiveMetrics = page === null ? [] : collectLiveMetrics(page.children);
+  const nowMilliseconds = useDockClock(
+    dockKeyboardResults === true &&
+      keyboardVisible &&
+      dockLiveMetrics.some((metric) => metric.liveTimer !== undefined),
+  );
+  const dockDecision = decideKeyboardResultsPlacement({
+    keyboardVisible,
+    resultCount: dockLiveMetrics.length,
+    dockEnabled: dockKeyboardResults === true,
+    windowHeightDp: windowHeight,
+  });
+  const dockPayload: DockedKeyboardResults | null =
+    dockDecision.placement === "docked"
+      ? {
+          items: dockLiveMetrics.map((metric) => ({
+            formattedValue: formatDisplayValue(
+              metricValue(metric, snapshot?.timers ?? {}, nowMilliseconds),
+              metric.format,
+            ),
+            label: metric.label,
+          })),
+          ...(dockDecision.maxHeightDp === undefined
+            ? {}
+            : { maxHeightDp: dockDecision.maxHeightDp }),
+        }
+      : null;
+  const dockKey = dockPayload === null ? "" : JSON.stringify(dockPayload);
+  const reportedDockKey = useRef("");
+
+  // Report each distinct docked result set once; the signature guard keeps
+  // re-renders (including the host echoing the payload back) from looping.
+  useEffect(() => {
+    if (reportedDockKey.current === dockKey) return;
+    reportedDockKey.current = dockKey;
+    onDockedKeyboardResultsChange?.(dockPayload);
+  }, [dockKey, dockPayload, onDockedKeyboardResultsChange]);
+
   if (source === null) return null;
 
   if (loading) {
     return (
       <View style={styles.centered}>
-        <ActivityIndicator size="large" />
+        <ActivityIndicator color={colors.brand} size="large" />
         <Text style={styles.loadingText}>Opening…</Text>
       </View>
     );
@@ -128,12 +207,24 @@ export function MiniAppRuntimePanel({
         settings={inspection.settings}
         settingValues={snapshot.settings}
         timers={snapshot.timers}
+        hideKeyboardResultsStrip={dockKeyboardResults === true}
         onAction={invokeAction}
         onNavigate={navigate}
         onSettingChange={updateSetting}
       />
     </View>
   );
+}
+
+function useDockClock(active: boolean): number {
+  const [now, setNow] = useState(Date.now());
+  useEffect(() => {
+    setNow(Date.now());
+    if (!active) return undefined;
+    const interval = setInterval(() => setNow(Date.now()), 1_000);
+    return () => clearInterval(interval);
+  }, [active]);
+  return now;
 }
 
 function createStyles(colors: ThemeColors) {

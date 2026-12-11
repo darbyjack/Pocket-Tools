@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 
 import type { MiniAppInspection, PageNode, RuntimeSnapshot, SerializableValue } from "./model";
 import { completeRuntimeAction } from "./runtime/feedback";
+import { triggerHaptic } from "./runtime/haptics";
 import { performHostOutput } from "./runtime/host-output";
 import {
   formatMiniAppError,
@@ -140,6 +141,10 @@ export function useMiniApp(
     if (trace === null) return;
     pendingInputPerformanceCommit.current = null;
     trace.commit();
+    // Metric (b), measured separately from the commit above: schedule a
+    // frame now that React has committed and record when its rAF callback
+    // fires. This observes frame scheduling only — never pixel presentation.
+    trace.scheduleFrame();
   }, [page, snapshot]);
 
   useEffect(() => {
@@ -235,7 +240,15 @@ export function useMiniApp(
         const response = await invokeMiniAppAction(actionSource, actionSnapshot);
         const message = await completeRuntimeAction(
           response.value,
-          (operations) => applyRuntimeOperations(inspection, storageId, operations),
+          async (operations) => {
+            await applyRuntimeOperations(inspection, storageId, operations);
+            // Timer haptics fire only after the serialized transaction has
+            // committed successfully — never inside it.
+            for (const operation of operations) {
+              if (operation.type === "timer-start") triggerHaptic("timerStart");
+              else if (operation.type === "timer-stop") triggerHaptic("timerCancel");
+            }
+          },
           async () => {
             const rendered = await render(inspection, screen, screenInput);
             if (!isCurrent()) return;

@@ -149,6 +149,7 @@ function createStyles(colors: ThemeColors) {
       gap: 14,
     },
     backButton: {
+      minWidth: 48,
       backgroundColor: colors.surface,
       borderColor: colors.border,
       borderRadius: radii.button,
@@ -186,6 +187,7 @@ function createStyles(colors: ThemeColors) {
       overflow: "hidden",
     },
     row: {
+      minWidth: 48,
       alignItems: "center",
       borderBottomColor: colors.border,
       borderBottomWidth: StyleSheet.hairlineWidth,

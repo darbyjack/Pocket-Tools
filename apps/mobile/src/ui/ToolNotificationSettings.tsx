@@ -11,7 +11,7 @@ import type { NotificationRegistryEntry } from "../storage/notification-registry
 import { ErrorNotice } from "./ErrorNotice.tsx";
 import { ScreenScrollView } from "./ScreenScrollView.tsx";
 import { StatusBadge } from "./StatusBadge.tsx";
-import { useThemeStyles } from "./ThemeProvider.tsx";
+import { useTheme, useThemeStyles } from "./ThemeProvider.tsx";
 import { radii, spacing, typography, type ThemeColors } from "./theme.ts";
 
 export interface ToolNotificationSettingsProps {
@@ -21,6 +21,7 @@ export interface ToolNotificationSettingsProps {
 
 export function ToolNotificationSettings({ app, onBack }: ToolNotificationSettingsProps) {
   const styles = useThemeStyles(createStyles);
+  const { colors } = useTheme();
   const [entries, setEntries] = useState<readonly NotificationRegistryEntry[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -85,7 +86,7 @@ export function ToolNotificationSettings({ app, onBack }: ToolNotificationSettin
 
       {loading ? (
         <View style={styles.loading}>
-          <ActivityIndicator />
+          <ActivityIndicator color={colors.brand} />
           <Text style={styles.muted}>Loading reminders…</Text>
         </View>
       ) : null}
@@ -161,6 +162,7 @@ function createStyles(colors: ThemeColors) {
       gap: 14,
     },
     backButton: {
+      minWidth: 48,
       backgroundColor: colors.surface,
       borderColor: colors.border,
       borderRadius: radii.button,
@@ -241,6 +243,7 @@ function createStyles(colors: ThemeColors) {
       lineHeight: 19,
     },
     cancelButton: {
+      minWidth: 48,
       alignSelf: "flex-start",
       backgroundColor: colors.surface,
       borderColor: colors.danger,

@@ -10,7 +10,7 @@ import {
 } from "../diagnostics/lifecycle";
 import type { DiagnosticCheck, TimerRecoveryCheckpoint } from "../diagnostics/types";
 import { ScreenScrollView } from "./ScreenScrollView";
-import { useThemeStyles } from "./ThemeProvider";
+import { useTheme, useThemeStyles } from "./ThemeProvider";
 import { type ThemeColors } from "./theme";
 
 export interface LifecycleDiagnosticsProps {
@@ -19,6 +19,7 @@ export interface LifecycleDiagnosticsProps {
 
 export function LifecycleDiagnostics({ onBack }: LifecycleDiagnosticsProps) {
   const styles = useThemeStyles(createStyles);
+  const { colors } = useTheme();
   const [checks, setChecks] = useState<readonly DiagnosticCheck[]>([]);
   const [checkpoint, setCheckpoint] = useState<TimerRecoveryCheckpoint | null>(null);
   const [loading, setLoading] = useState(true);
@@ -129,7 +130,7 @@ export function LifecycleDiagnostics({ onBack }: LifecycleDiagnosticsProps) {
 
       {loading ? (
         <View style={styles.loadingRow}>
-          <ActivityIndicator />
+          <ActivityIndicator color={colors.brand} />
           <Text style={styles.mutedText}>Reading diagnostic state…</Text>
         </View>
       ) : null}
@@ -191,7 +192,7 @@ export function LifecycleDiagnostics({ onBack }: LifecycleDiagnosticsProps) {
 
       {busy ? (
         <View style={styles.loadingRow}>
-          <ActivityIndicator />
+          <ActivityIndicator color={colors.brand} />
           <Text style={styles.mutedText}>Running diagnostics…</Text>
         </View>
       ) : null}
@@ -295,6 +296,8 @@ function createStyles(colors: ThemeColors) {
       fontWeight: "800",
     },
     secondaryButton: {
+      minWidth: 48,
+      minHeight: 48,
       backgroundColor: colors.surface,
       borderColor: colors.border,
       borderRadius: 10,
@@ -344,13 +347,14 @@ function createStyles(colors: ThemeColors) {
       lineHeight: 20,
     },
     actionButton: {
+      minWidth: 48,
       alignItems: "center",
       backgroundColor: colors.surface,
       borderColor: colors.border,
       borderRadius: 11,
       borderWidth: 1,
       justifyContent: "center",
-      minHeight: 44,
+      minHeight: 48,
       paddingHorizontal: 14,
     },
     primaryButton: {

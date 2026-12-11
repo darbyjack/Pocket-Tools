@@ -35,12 +35,13 @@ export const palettes: Readonly<Record<ColorScheme, ThemeColors>> = {
   light: {
     background: "#f3f6fb",
     surface: "#ffffff",
-    surfaceMuted: "#edf2f8",
+    surfaceMuted: "#e8eff6",
     surfaceRaised: "#ffffff",
     text: "#17263f",
     textMuted: "#51627b",
-    textSubtle: "#65758b",
-    border: "#d4deeb",
+    // Darkened from #65758b so small text on surfaceMuted/background meets WCAG AA (>=4.5:1).
+    textSubtle: "#55657d",
+    border: "#c4d2e6",
     brand: "#173b78",
     brandPressed: "#102d5f",
     brandTint: "#e8effa",
@@ -70,7 +71,7 @@ export const palettes: Readonly<Record<ColorScheme, ThemeColors>> = {
     text: "#f0f5fc",
     textMuted: "#c0cde0",
     textSubtle: "#9aabc3",
-    border: "#35465d",
+    border: "#3d526c",
     brand: "#8bb8ff",
     brandPressed: "#b4d1ff",
     brandTint: "#203756",
@@ -110,6 +111,11 @@ export const spacing = {
   item: 14,
   compact: 8,
   control: 12,
+  // Stacked-input layout: label/description stack gap and field-to-control gap.
+  fieldLabel: 4,
+  field: 8,
+  // Bottom scroll padding repeated across screens so lists clear the gesture area.
+  screenBottom: 48,
 } as const;
 
 export const typography = {
@@ -119,4 +125,12 @@ export const typography = {
   body: 16,
   label: 14,
   caption: 12,
+  // Badge/button-adjacent small emphasis (matches existing 13px badge text).
+  badge: 13,
+  // Text/picker input text (matches existing 17px input controls).
+  input: 17,
+  // Host-rendered metric values; prominent metrics and the live timer sit above display.
+  metric: 26,
+  metricProminent: 34,
+  timer: 38,
 } as const;
