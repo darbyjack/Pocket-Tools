@@ -393,3 +393,28 @@ grep -rn "nanoid|@xmldom|js-yaml|minimatch|css-what|require('ws')" apps/mobile/s
 # node_modules/@expo/metro-config/node_modules/postcss/package.json, node_modules/{react-native,@react-native/dev-middleware,metro,react-devtools-core,svgo,css-select}/package.json
 # lockfile copies: pnpm-lock.yaml packages nanoid@{3.3.16,3.3.20}, @xmldom/xmldom@{0.8.13,0.9.12}, ws@{7.5.13,8.21.1}
 ```
+
+## Addendum — re-audit 2026-12-11 (finalization)
+
+Fresh `pnpm audit` on `main` after #144 merged: **5 vulnerabilities
+found — Severity: 5 moderate** (0 high/critical). This matches the §10
+prediction exactly: the 14 class-(a) entries (nanoid, @xmldom/xmldom,
+js-yaml, ws×2 lines) were remediated by the range-legal lockfile updates
+in #144 and are verified resolved in `main`'s lockfile
+(nanoid@3.3.20, @xmldom/xmldom@0.8.15, js-yaml@4.3.3, ws@7.5.15 +
+ws@8.23.2). The 5 remaining entries are unchanged and still blocked
+upstream, with no parameter change since the triage above:
+
+| Package            | Entries    | Class | Blocker (verified 2026-12-11)                                                                                                      |
+| ------------------ | ---------- | ----- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `minimatch@10.2.6` | 2 moderate | (b)   | `@expo/fingerprint@0.22.0` requires `^10.2.6`; fixes need `>=11.0.8`. Awaits Expo-aligned fingerprint/SDK update; do not override. |
+| `css-what@7.0.0`   | 3 moderate | (c)   | Docs-only (Astro→svgo→css-select, both `^7.0.0`); fix `>=8.1.0` rides an Astro/svgo stack bump. Never shipped.                     |
+
+Exposure conclusion unchanged: **0 production-exposed in the shipped
+app**; residual surface is developer/CI tooling only. Supporting checks,
+also 2026-12-11: Expo Doctor 20/20, `expo install --check` up to date,
+`pnpm outdated` shows only `pnpm` itself (12.28.0 → 12.29.0 available;
+repo pins 12.28.0). Dependabot PRs #141/#143 auto-closed after #144;
+#142 closed as superseded (target version already in `main`). No
+lockfile change was needed for finalization, so license inventories and
+the SPDX SBOM were not regenerated (their checks pass unchanged).
